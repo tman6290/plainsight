@@ -1,0 +1,47 @@
+Plain Sight
+Copyright 2026 Tofarati Farinu and Bunmi Farinu (Team Farinu)
+
+Code in this repository is licensed under the Apache License, Version 2.0.
+See the LICENSE file.
+
+Documentation and the team's own datasets are licensed under Creative
+Commons Attribution 4.0 International (CC BY 4.0), unless a file states
+otherwise.
+
+Third-party material
+--------------------
+
+#AI4Elections Hackathon public repository, Rise Networks
+https://github.com/Rise-Networks-AI-Labs/-AI4Elections-Hackathon
+Copied at commit 47ea94a (21 Nov 2026). The organisers' README states:
+code under the MIT License; documentation and synthetic data under CC BY 4.0.
+
+  - data/starter/incident_reports_synthetic.csv
+  - data/starter/polling_units_synthetic.csv
+  - data/starter/logistics_deliveries_synthetic.csv
+  - data/starter/DATA_DICTIONARY.md
+    Unchanged copies. All data is fictional.
+
+  - docs/MODEL_CARD.md, docs/SAFETY_AND_LIMITATIONS.md, docs/DATASHEET.md,
+    docs/EVALUATION_REPORT.md, docs/API_REFERENCE.md
+    Section headings and prompts from the organisers' templates
+    (docs/05_templates), with the team's content added.
+
+  - README.md, docs/ARCHITECTURE.md, CONTRIBUTING.md
+    Structure follows the organisers' templates.
+
+Fonts (design/fonts)
+--------------------
+
+  - Andika, Copyright (c) 2004-2022 SIL International.
+    SIL Open Font License 1.1. Licence text: design/fonts/OFL-Andika.txt
+  - Bricolage Grotesque, by its authors (see the licence file).
+    SIL Open Font License 1.1. Licence text: design/fonts/OFL-BricolageGrotesque.txt
+    Font files taken from the Fontsource packages @fontsource/andika 5.3.0
+    and @fontsource/bricolage-grotesque 5.3.0.
+
+Models, speech corpora and software dependencies
+------------------------------------------------
+
+To complete in prompt 08 (licence audit): each model, each corpus and each
+dependency with its licence and required attribution.

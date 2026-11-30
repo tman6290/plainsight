@@ -1,0 +1,100 @@
+<!doctype html>
+<!-- Plain Sight design reference: Observer: new report on a desktop.
+     Exported on 30 Nov 2026 from the Claude Design canvas "Plain Sight: app screens".
+     Fluid page. Resize the window to see the phone layout.
+     Sample data is fictional. Tokens and rules: design/DESIGN.md. -->
+<html lang="en">
+<head>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width, initial-scale=1">
+<title>New report on a desktop · Plain Sight design reference</title>
+<link rel="stylesheet" href="../fonts/fonts.css">
+<style>
+body{margin:0;font-family:Andika,"Noto Sans","Segoe UI",system-ui,sans-serif;color:#10231A;-webkit-font-smoothing:antialiased}
+a{color:#006B40}a:hover{color:#0B3D2A}
+button{font:inherit;cursor:pointer}
+.num{font-family:"Bricolage Grotesque",Andika,"Segoe UI",sans-serif}
+.weave{background-color:#0B3D2A;background-image:linear-gradient(45deg,rgba(255,255,255,.06) 25%,transparent 25%,transparent 75%,rgba(255,255,255,.06) 75%),linear-gradient(45deg,rgba(255,255,255,.06) 25%,transparent 25%,transparent 75%,rgba(255,255,255,.06) 75%);background-size:28px 28px;background-position:0 0,14px 14px}
+
+</style>
+</head>
+<body>
+<div style="min-height: 100vh; box-sizing: border-box; display: flex; flex-direction: column; background: #F6F5EF">
+  <div aria-hidden="true" style="height: 6px; flex: none; background: repeating-linear-gradient(90deg, #008751 0 14px, #FFFFFF 14px 22px)"></div>
+  <div style="flex: 1; display: flex; flex-wrap: wrap">
+
+    <aside class="weave" style="flex: 1 1 220px; box-sizing: border-box; padding: 24px 16px; display: flex; flex-direction: column; gap: 24px; color: #FFFFFF">
+      <div style="display: flex; align-items: center; gap: 10px; padding: 0 8px">
+        <svg width="34" height="34" viewBox="0 0 32 32" role="img" aria-label="Plain Sight"><rect width="32" height="32" rx="9" fill="#FFFFFF"/><path d="M5 16c3-5 7-7.5 11-7.5S24 11 27 16c-3 5-7 7.5-11 7.5S8 21 5 16Z" fill="#006B40"/><circle cx="16" cy="16" r="4.2" fill="#FFFFFF"/></svg>
+        <span class="num" style="font-size: 20px; font-weight: 800; letter-spacing: -0.01em">Plain Sight</span>
+      </div>
+      <nav aria-label="Main" style="display: flex; flex-direction: column; gap: 4px">
+        <a href="#report" aria-current="page" style="display: flex; align-items: center; gap: 12px; min-height: 48px; padding: 0 12px; border-radius: 12px; background: #FFFFFF; color: #0B3D2A; font-size: 15px; font-weight: 700; text-decoration: none">
+          <svg width="20" height="20" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><path d="M12 2a3 3 0 0 0-3 3v7a3 3 0 0 0 6 0V5a3 3 0 0 0-3-3Z"/><path d="M19 10v2a7 7 0 0 1-14 0v-2"/><path d="M12 19v3"/></svg>
+          Report
+        </a>
+        <a href="#my-reports" style="display: flex; align-items: center; gap: 12px; min-height: 48px; padding: 0 12px; border-radius: 12px; color: #FFFFFF; font-size: 15px; font-weight: 700; text-decoration: none">
+          <svg width="20" height="20" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><path d="M8 6h13M8 12h13M8 18h13M3 6h.01M3 12h.01M3 18h.01"/></svg>
+          My reports
+        </a>
+        <a href="#settings" style="display: flex; align-items: center; gap: 12px; min-height: 48px; padding: 0 12px; border-radius: 12px; color: #FFFFFF; font-size: 15px; font-weight: 700; text-decoration: none">
+          <svg width="20" height="20" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><path d="M4 21v-7M4 10V3M12 21v-9M12 8V3M20 21v-5M20 12V3M1 14h6M9 8h6M17 16h6"/></svg>
+          Settings
+        </a>
+      </nav>
+      <div role="status" style="margin-top: auto; display: flex; align-items: center; gap: 8px; padding: 10px 12px; border-radius: 12px; background: #FFFFFF; color: #0B3D2A; font-size: 13px; font-weight: 700">
+        <svg width="16" height="16" viewBox="0 0 24 24" fill="none" stroke="#006B40" stroke-width="2.6" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><path d="M20 6 9 17l-5-5"/></svg>
+        Online · all reports sent
+      </div>
+    </aside>
+
+    <main style="flex: 999 1 560px; min-width: 0; box-sizing: border-box; padding: 40px clamp(16px, 4vw, 48px)">
+      <div style="max-width: 980px; margin: 0 auto; display: grid; grid-template-columns: repeat(auto-fit, minmax(min(340px, 100%), 1fr)); gap: 24px; align-items: start">
+
+        <section style="display: flex; flex-direction: column; align-items: center; gap: 16px; padding: 32px; border-radius: 20px; background: #FFFFFF; border: 1px solid #D5DDD7; text-align: center">
+          <a href="#polling-unit" style="align-self: stretch; display: flex; align-items: center; justify-content: space-between; gap: 12px; min-height: 48px; padding: 0 16px; border-radius: 12px; background: #EEF6F1; color: #10231A; text-decoration: none; font-size: 15px; text-align: left">
+            <span>Polling unit: <strong>SIM-00317 · Kano L1-W1</strong></span>
+            <span style="font-weight: 700; color: #006B40">Change</span>
+          </a>
+          <h1 style="margin: 12px 0 0; font-size: 30px; line-height: 36px; font-weight: 700">What did you see?</h1>
+          <p style="margin: 0; font-size: 16px; line-height: 24px; color: #44554C">Say it in your own words, in your own language.</p>
+          <button type="button" aria-label="Start recording" style="width: 168px; height: 168px; border-radius: 50%; border: 0; background: #006B40; box-shadow: 0 0 0 12px #DCEFE4; display: flex; align-items: center; justify-content: center; color: #FFFFFF; margin: 20px 0 12px">
+            <svg width="64" height="64" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.8" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><path d="M12 2a3 3 0 0 0-3 3v7a3 3 0 0 0 6 0V5a3 3 0 0 0-3-3Z"/><path d="M19 10v2a7 7 0 0 1-14 0v-2"/><path d="M12 19v3"/></svg>
+          </button>
+          <div style="font-size: 18px; font-weight: 700">Click to record</div>
+          <div style="font-size: 14px; color: #44554C">Or press the space bar. Up to 2 minutes.</div>
+          <div style="align-self: stretch; display: flex; flex-wrap: wrap; gap: 10px; margin-top: 12px">
+            <button type="button" style="flex: 1 1 180px; min-height: 48px; padding: 0 16px; border-radius: 12px; background: #FFFFFF; border: 1px solid #D5DDD7; color: #10231A; font-size: 15px">Language: <strong>Hausa</strong></button>
+            <button type="button" style="flex: 1 1 180px; min-height: 48px; padding: 0 16px; border-radius: 12px; background: transparent; border: 1.5px solid #006B40; color: #006B40; font-size: 15px; font-weight: 700">Type a report instead</button>
+          </div>
+        </section>
+
+        <div style="display: flex; flex-direction: column; gap: 16px">
+          <section style="display: flex; flex-direction: column; gap: 4px; padding: 20px 24px; border-radius: 20px; background: #FFFFFF; border: 1px solid #D5DDD7">
+            <h2 style="margin: 0 0 6px; font-size: 17px; font-weight: 700">Recent reports</h2>
+            <div style="display: flex; align-items: center; justify-content: space-between; gap: 12px; padding: 10px 0; border-bottom: 1px solid #E6EBE7">
+              <span style="font-size: 15px">Voice · 0:52 <span style="color: #44554C">· 09:20</span></span>
+              <span style="padding: 4px 10px; border-radius: 999px; background: #DCEFE4; color: #0B3D2A; font-size: 13px; font-weight: 700">Confirmed</span>
+            </div>
+            <div style="display: flex; align-items: center; justify-content: space-between; gap: 12px; padding: 10px 0; border-bottom: 1px solid #E6EBE7">
+              <span style="font-size: 15px">Typed <span style="color: #44554C">· 08:47</span></span>
+              <span style="padding: 4px 10px; border-radius: 999px; background: #E6EEF8; color: #1D4E89; font-size: 13px; font-weight: 700">In review</span>
+            </div>
+            <div style="display: flex; align-items: center; justify-content: space-between; gap: 12px; padding: 10px 0">
+              <span style="font-size: 15px">Voice · 0:21 <span style="color: #44554C">· 08:05</span></span>
+              <span style="padding: 4px 10px; border-radius: 999px; background: #E6EBE7; color: #10231A; font-size: 13px; font-weight: 700">Not accepted</span>
+            </div>
+            <a href="#my-reports" style="display: flex; align-items: center; min-height: 44px; font-size: 15px; font-weight: 700; text-decoration: none">All my reports</a>
+          </section>
+          <p style="margin: 0; display: flex; align-items: flex-start; gap: 8px; padding: 0 8px; font-size: 14px; line-height: 21px; color: #44554C">
+            <svg width="18" height="18" viewBox="0 0 24 24" fill="none" stroke="#006B40" stroke-width="2" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true" style="flex: none; margin-top: 2px"><rect x="3" y="11" width="18" height="11" rx="2"/><path d="M7 11V7a5 5 0 0 1 10 0v4"/></svg>
+            <span>No name. No location. Each report is signed on this device and you keep a receipt.</span>
+          </p>
+        </div>
+
+      </div>
+    </main>
+  </div>
+</div>
+</body>
+</html>

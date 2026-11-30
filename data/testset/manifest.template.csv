@@ -1,0 +1,2 @@
+clip_id,language,source,speaker_code,consent_public,audio_file,input_mode,variation,reference_transcript,reference_translation_en,category,severity_0_4,pu_id,mentions_party,mentions_person,notes
+en-000,en,recorded,S00,no,audio/en-000.webm,voice,plain,"The card reader stopped working around ten and people are still waiting.","The card reader stopped working around ten and people are still waiting.",equipment_failure,3,SIM-00412,no,no,Example row. Delete it before use.

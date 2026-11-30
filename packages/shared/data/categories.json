@@ -1,0 +1,56 @@
+{
+  "version": 1,
+  "status": "draft",
+  "note": "Category ids and typical severities come from the organisers' starter data (commit 47ea94a). Labels, descriptions and the severity wording are drafts for Bunmi to confirm. She may add up to three categories from real observer practice.",
+  "categories": [
+    {
+      "id": "logistics_delay",
+      "label": "Logistics delay",
+      "description": "Materials or officials arrived late, or materials were missing or incomplete.",
+      "typical_severity": 2
+    },
+    {
+      "id": "equipment_failure",
+      "label": "Equipment failure",
+      "description": "Accreditation or other election equipment stopped working or malfunctioned.",
+      "typical_severity": 3
+    },
+    {
+      "id": "queue_management",
+      "label": "Queue management",
+      "description": "Long queues, crowding or poor conditions for people waiting.",
+      "typical_severity": 1
+    },
+    {
+      "id": "accessibility_barrier",
+      "label": "Accessibility barrier",
+      "description": "The polling unit or its process blocked or hindered voters with disabilities, older voters or others who needed assistance.",
+      "typical_severity": 3
+    },
+    {
+      "id": "information_gap",
+      "label": "Information gap",
+      "description": "Voters lacked the information they needed, such as which unit to attend or what to bring.",
+      "typical_severity": 2
+    },
+    {
+      "id": "intimidation",
+      "label": "Intimidation",
+      "description": "Voters, officials or observers faced threats, harassment or pressure at or near the polling unit.",
+      "typical_severity": 4
+    },
+    {
+      "id": "positive_practice",
+      "label": "Positive practice",
+      "description": "Officials or others handled the process well. Worth recording as good practice.",
+      "typical_severity": 0
+    }
+  ],
+  "severity": [
+    { "level": 0, "label": "None", "description": "No problem. Good practice or a routine observation." },
+    { "level": 1, "label": "Minor", "description": "An inconvenience. Voting continues." },
+    { "level": 2, "label": "Moderate", "description": "Delay or confusion that affects some voters." },
+    { "level": 3, "label": "Serious", "description": "Some voters cannot vote, or the process at the unit breaks down for a time." },
+    { "level": 4, "label": "Critical", "description": "People's safety is at risk or voting has stopped. Needs attention now." }
+  ]
+}

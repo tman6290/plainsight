@@ -1,0 +1,70 @@
+# Secrets and local config
+.env
+.env.*
+!.env.example
+*.pem
+*.key
+var/
+
+# Node
+node_modules/
+dist/
+build/
+coverage/
+*.tsbuildinfo
+.vite/
+dev-dist/
+
+# Python
+.venv/
+venv/
+__pycache__/
+*.pyc
+.pytest_cache/
+.ruff_cache/
+.mypy_cache/
+
+# Models and caches: weights stay out of git
+models/
+*.safetensors
+*.gguf
+*.onnx
+*.pt
+*.pth
+*.ckpt
+.cache/
+
+# Audio: no recording enters git without the speaker's written agreement
+# to publication (see data/testset/README.md)
+data/testset/audio/
+eval/**/audio/
+*.wav
+*.webm
+*.mp3
+*.m4a
+*.mp4
+*.ogg
+*.opus
+*.flac
+
+# Database dumps
+*.dump
+*.sql.gz
+
+# Logs and OS files
+*.log
+logs/
+.DS_Store
+Thumbs.db
+desktop.ini
+
+# Editors
+.idea/
+.vscode/*
+!.vscode/extensions.json
+
+# Claude Code local settings
+.claude/settings.local.json
+
+# Files the Claude app saves into this folder
+Claude outputs/

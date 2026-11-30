@@ -1,0 +1,11 @@
+{
+  "version": 1,
+  "note": "Display labels need sign-off from a native speaker of each language before the submission.",
+  "languages": [
+    { "code": "ha", "name": "Hausa", "label": "Hausa", "label_reviewed": false },
+    { "code": "yo", "name": "Yorùbá", "label": "Yorùbá", "label_reviewed": false },
+    { "code": "ig", "name": "Igbo", "label": "Igbo", "label_reviewed": false },
+    { "code": "pcm", "name": "Nigerian Pidgin", "label": "Pidgin", "label_reviewed": false },
+    { "code": "en", "name": "English", "label": "English", "label_reviewed": true }
+  ]
+}

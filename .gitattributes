@@ -1,0 +1,18 @@
+# LF line endings in the repo and the working tree, on Windows too
+* text=auto eol=lf
+
+# Organisers' starter data: keep the bytes as published (CRLF), so checksums hold
+data/starter/*.csv -text
+
+# Binary files
+*.png binary
+*.jpg binary
+*.jpeg binary
+*.webp binary
+*.ico binary
+*.woff2 binary
+*.pdf binary
+*.wav binary
+*.webm binary
+*.mp4 binary
+*.ogg binary

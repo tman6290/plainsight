@@ -1,0 +1,114 @@
+<!doctype html>
+<!-- Plain Sight design reference: Dashboard: review desk on a phone.
+     Exported on 30 Nov 2026 from the Claude Design canvas "Plain Sight: app screens".
+     Fixed 390 px phone frame for reference. Build the real screen fluid: see design/DESIGN.md, section 6.
+     Sample data is fictional. Tokens and rules: design/DESIGN.md. -->
+<html lang="en">
+<head>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width, initial-scale=1">
+<title>Review desk on a phone · Plain Sight design reference</title>
+<link rel="stylesheet" href="../fonts/fonts.css">
+<style>
+body{margin:0;font-family:Andika,"Noto Sans","Segoe UI",system-ui,sans-serif;color:#10231A;-webkit-font-smoothing:antialiased}
+a{color:#006B40}a:hover{color:#0B3D2A}
+button{font:inherit;cursor:pointer}
+.num{font-family:"Bricolage Grotesque",Andika,"Segoe UI",sans-serif}
+.card{display:flex;flex-direction:column;gap:10px;padding:16px;border-radius:16px;background:#FFFFFF;border:1px solid #D5DDD7}
+.meta{font-size:13px;line-height:19px;color:#44554C}
+.h2{margin:0;font-size:15px;font-weight:700}
+html{background:#E6EBE7}body{display:flex;justify-content:center}
+</style>
+</head>
+<body>
+<div style="width: 390px; height: 1900px; box-sizing: border-box; display: flex; flex-direction: column; background: #F6F5EF">
+  <div aria-hidden="true" style="height: 6px; flex: none; background: repeating-linear-gradient(90deg, #008751 0 14px, #FFFFFF 14px 22px)"></div>
+
+  <header style="flex: none; display: flex; align-items: center; justify-content: space-between; padding: 8px 12px; background: #0B3D2A; color: #FFFFFF">
+    <button type="button" aria-label="Open menu" style="width: 44px; height: 44px; border: 0; border-radius: 12px; background: transparent; color: #FFFFFF; display: flex; align-items: center; justify-content: center">
+      <svg width="24" height="24" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" aria-hidden="true"><path d="M4 6h16M4 12h16M4 18h16"/></svg>
+    </button>
+    <span class="num" style="font-size: 18px; font-weight: 800">Plain Sight</span>
+    <span style="padding: 4px 10px; border-radius: 999px; background: #FFFFFF; color: #0B3D2A; font-size: 13px; font-weight: 700">12 waiting</span>
+  </header>
+
+  <main style="display: flex; flex-direction: column; gap: 14px; padding: 8px 16px 24px">
+    <div style="display: flex; flex-direction: column; gap: 2px">
+      <a href="#queue" style="display: flex; align-items: center; gap: 4px; min-height: 44px; font-size: 14px; font-weight: 700; text-decoration: none">
+        <svg width="18" height="18" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2.2" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><path d="m15 18-6-6 6-6"/></svg>
+        Queue · 1 of 12
+      </a>
+      <h1 style="margin: 0; font-size: 22px; line-height: 28px; font-weight: 700">Report from SIM-00317</h1>
+      <span class="meta">Kano · Kano L1-W1 · Hausa · Voice 0:38 · received 09:21</span>
+    </div>
+
+    <section class="card">
+      <h2 class="h2">Audio</h2>
+      <div style="display: flex; align-items: center; gap: 12px">
+        <button type="button" aria-label="Play audio" style="width: 52px; height: 52px; border-radius: 50%; border: 0; background: #006B40; color: #FFFFFF; display: flex; align-items: center; justify-content: center; flex: none">
+          <svg width="22" height="22" viewBox="0 0 24 24" fill="currentColor" aria-hidden="true"><path d="M8 5v14l11-7L8 5Z"/></svg>
+        </button>
+        <svg viewBox="0 0 200 40" preserveAspectRatio="none" aria-hidden="true" style="flex: 1; min-width: 0; height: 40px" fill="none" stroke="#008751" stroke-width="3" stroke-linecap="round"><path d="M4 16v8M12 10v20M20 14v12M28 6v28M36 12v16M44 17v6M52 9v22M60 13v14M68 4v32M76 11v18M84 15v10M92 8v24M100 14v12M108 18v4M116 10v20M124 6v28M132 13v14M140 16v8M148 9v22M156 14v12M164 18v4M172 12v16M180 15v10M188 17v6M196 18v4"/></svg>
+        <span class="num" style="font-size: 17px; font-weight: 700">0:38</span>
+      </div>
+    </section>
+
+    <section class="card">
+      <h2 class="h2">In English <span class="meta" style="font-weight: 400">· machine translation</span></h2>
+      <p style="margin: 0; font-size: 17px; line-height: 26px">Men near the entrance are telling people to go home. Some voters have left. The officials are still inside and the queue is getting shorter.</p>
+    </section>
+
+    <section class="card">
+      <h2 class="h2">What the observer said <span class="meta" style="font-weight: 400">· Hausa</span></h2>
+      <p lang="ha" style="margin: 0; font-size: 17px; line-height: 26px">[HAUSA TRANSCRIPT, WORD FOR WORD. A NATIVE SPEAKER SUPPLIES THE SAMPLE TEXT.]</p>
+    </section>
+
+    <section class="card" style="border: 2px dashed #44554C; background: #F6F5EF">
+      <div style="display: flex; align-items: center; justify-content: space-between; gap: 8px">
+        <h2 class="h2">AI suggestion</h2>
+        <span style="padding: 4px 10px; border-radius: 999px; background: #FBEBD0; color: #7A4300; font-size: 13px; font-weight: 700">Not reviewed</span>
+      </div>
+      <div style="display: flex; align-items: center; gap: 12px">
+        <span class="num" aria-label="Severity 4, critical" style="width: 52px; height: 52px; border-radius: 14px; background: #6B3600; color: #FFFFFF; display: flex; align-items: center; justify-content: center; font-size: 24px; font-weight: 800; flex: none">4</span>
+        <span style="display: flex; flex-direction: column"><strong style="font-size: 19px">Intimidation</strong><span class="meta">Severity 4, critical · 86% confident</span></span>
+      </div>
+      <p style="margin: 0; font-size: 15px; line-height: 22px">Reason: the report describes people pressuring voters to leave the polling unit.</p>
+    </section>
+
+    <section class="card" style="gap: 12px">
+      <h2 class="h2">Your decision</h2>
+      <div style="display: flex; flex-direction: column; gap: 6px">
+        <span id="m-cat" style="font-size: 14px">Category</span>
+        <button type="button" aria-labelledby="m-cat" style="display: flex; align-items: center; justify-content: space-between; min-height: 48px; padding: 0 14px; border-radius: 12px; border: 1px solid #D5DDD7; background: #FFFFFF; color: #10231A; font-size: 16px; text-align: left">Intimidation
+          <svg width="18" height="18" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2.2" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><path d="m6 9 6 6 6-6"/></svg>
+        </button>
+      </div>
+      <div style="display: flex; flex-direction: column; gap: 6px">
+        <span style="font-size: 14px">Severity</span>
+        <div role="group" aria-label="Severity" style="display: grid; grid-template-columns: repeat(5, minmax(0, 1fr)); gap: 6px">
+          <button type="button" aria-pressed="false" class="num" style="min-height: 48px; border-radius: 12px; border: 1px solid #D5DDD7; background: #FFFFFF; color: #10231A; font-size: 18px; font-weight: 700">0</button>
+          <button type="button" aria-pressed="false" class="num" style="min-height: 48px; border-radius: 12px; border: 1px solid #D5DDD7; background: #FFFFFF; color: #10231A; font-size: 18px; font-weight: 700">1</button>
+          <button type="button" aria-pressed="false" class="num" style="min-height: 48px; border-radius: 12px; border: 1px solid #D5DDD7; background: #FFFFFF; color: #10231A; font-size: 18px; font-weight: 700">2</button>
+          <button type="button" aria-pressed="false" class="num" style="min-height: 48px; border-radius: 12px; border: 1px solid #D5DDD7; background: #FFFFFF; color: #10231A; font-size: 18px; font-weight: 700">3</button>
+          <button type="button" aria-pressed="true" class="num" style="min-height: 48px; border-radius: 12px; border: 2px solid #10231A; background: #6B3600; color: #FFFFFF; font-size: 18px; font-weight: 800">4</button>
+        </div>
+      </div>
+      <button type="button" style="min-height: 56px; border-radius: 14px; border: 0; background: #006B40; color: #FFFFFF; font-size: 17px; font-weight: 700">Confirm</button>
+      <button type="button" style="min-height: 48px; border-radius: 12px; border: 1.5px solid #006B40; background: transparent; color: #006B40; font-size: 15px; font-weight: 700">Save correction</button>
+      <button type="button" style="min-height: 48px; border-radius: 12px; border: 1.5px solid #006B40; background: transparent; color: #006B40; font-size: 15px; font-weight: 700">Merge with a linked report</button>
+      <button type="button" style="min-height: 48px; border-radius: 12px; border: 1.5px solid #6B3600; background: transparent; color: #6B3600; font-size: 15px; font-weight: 700">Reject with a reason</button>
+      <span class="meta">Reports stay on record. The observer sees the outcome.</span>
+    </section>
+
+    <a href="#linked" style="display: flex; align-items: center; justify-content: space-between; gap: 12px; min-height: 56px; padding: 0 16px; border-radius: 16px; background: #E6EEF8; color: #1D4E89; font-size: 15px; font-weight: 700; text-decoration: none">2 other reports from this unit in the last hour
+      <svg width="20" height="20" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2.2" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true" style="flex: none"><path d="m9 18 6-6-6-6"/></svg>
+    </a>
+
+    <div role="status" style="display: flex; align-items: center; gap: 10px; padding: 12px 14px; border-radius: 14px; background: #DCEFE4; color: #0B3D2A; font-size: 14px; line-height: 20px">
+      <svg width="20" height="20" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true" style="flex: none"><path d="M12 2 4 5v6c0 5 3.5 9 8 11 4.5-2 8-6 8-11V5l-8-3Z"/><path d="m9 12 2 2 4-4"/></svg>
+      <span><strong>Signature valid.</strong> Log entry #412. Stored record matches the signed original.</span>
+    </div>
+  </main>
+</div>
+</body>
+</html>

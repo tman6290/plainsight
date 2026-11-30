@@ -1,0 +1,80 @@
+[
+  {
+    "file": "observer-01-join.html",
+    "title": "Observer: join by invite",
+    "width": 390,
+    "height": 844
+  },
+  {
+    "file": "observer-02-polling-unit.html",
+    "title": "Observer: choose a polling unit",
+    "width": 390,
+    "height": 844
+  },
+  {
+    "file": "observer-03-new-report.html",
+    "title": "Observer: new report",
+    "width": 390,
+    "height": 844
+  },
+  {
+    "file": "observer-04-check-and-send.html",
+    "title": "Observer: check and send",
+    "width": 390,
+    "height": 844
+  },
+  {
+    "file": "observer-05-my-reports.html",
+    "title": "Observer: my reports",
+    "width": 390,
+    "height": 844
+  },
+  {
+    "file": "observer-06-receipt.html",
+    "title": "Observer: receipt",
+    "width": 390,
+    "height": 844
+  },
+  {
+    "file": "observer-07-new-report-desktop.html",
+    "title": "Observer: new report on a desktop",
+    "width": 1280,
+    "height": 800
+  },
+  {
+    "file": "dashboard-01-sign-in.html",
+    "title": "Dashboard: sign in",
+    "width": 1440,
+    "height": 860
+  },
+  {
+    "file": "dashboard-02-queue.html",
+    "title": "Dashboard: review queue",
+    "width": 1440,
+    "height": 1000
+  },
+  {
+    "file": "dashboard-03-review.html",
+    "title": "Dashboard: review desk",
+    "width": 1440,
+    "height": 1120
+  },
+  {
+    "file": "dashboard-04-invites-devices.html",
+    "title": "Dashboard: invites and devices",
+    "width": 1440,
+    "height": 1000
+  },
+  {
+    "file": "dashboard-05-integrity.html",
+    "title": "Dashboard: integrity (alert state)",
+    "width": 1440,
+    "height": 1000
+  },
+  {
+    "file": "dashboard-06-review-phone.html",
+    "title": "Dashboard: review desk on a phone",
+    "width": 390,
+    "height": 1900
+  }
+]
