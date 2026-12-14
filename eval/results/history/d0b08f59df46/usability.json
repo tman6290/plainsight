@@ -1,0 +1,21 @@
+{
+  "suite": "usability",
+  "status": "waiting_for_data",
+  "note": "",
+  "seed": 20261207,
+  "git_commit": "d0b08f59df46b60e69987b91be55b9ea4d0d11a4",
+  "models": [],
+  "hardware": {
+    "os": "Windows 11",
+    "machine": "AMD64",
+    "cpu": "Intel64 Family 6 Model 183 Stepping 1, GenuineIntel",
+    "cpu_count": 32,
+    "python": "3.15.0",
+    "gpu": "NVIDIA GeForce RTX 5070 Laptop GPU, 8151 MiB"
+  },
+  "run_seconds": 0.0,
+  "finished_at": "2026-12-02T10:58:53Z",
+  "data": {
+    "rows": []
+  }
+}

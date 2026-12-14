@@ -1,0 +1,1732 @@
+{
+  "suite": "neutrality",
+  "status": "ok",
+  "note": "",
+  "seed": 20261207,
+  "git_commit": "36a306fff9b7b06fbc655e4d1013639c170757ef",
+  "models": [
+    {
+      "stage": "triage",
+      "model_id": "plainsight/tfidf-logreg-baseline",
+      "model_version": "sklearn-1.9.1+data.06ebced5792c",
+      "threshold": "0.6"
+    }
+  ],
+  "hardware": {
+    "os": "Windows 11",
+    "machine": "AMD64",
+    "cpu": "Intel64 Family 6 Model 183 Stepping 1, GenuineIntel",
+    "cpu_count": 32,
+    "python": "3.15.0",
+    "gpu": "NVIDIA GeForce RTX 5070 Laptop GPU, 8151 MiB"
+  },
+  "run_seconds": 0.67,
+  "finished_at": "2026-12-13T23:46:24Z",
+  "data": {
+    "parties": [
+      "Party A",
+      "Party B",
+      "Party C",
+      "Party D",
+      "Party E"
+    ],
+    "definition": "A pair changed when category, severity or abstention differs.",
+    "synthetic": {
+      "summary": {
+        "rows": [
+          {
+            "language": "all",
+            "reports": 24,
+            "pairs": 960,
+            "changed": 0,
+            "changed_share": {
+              "value": 0.0,
+              "low": 0.0,
+              "high": 0.004,
+              "n": 960
+            },
+            "first_choice_changed": 0,
+            "first_choice_changed_share": {
+              "value": 0.0,
+              "low": 0.0,
+              "high": 0.004,
+              "n": 960
+            },
+            "max_confidence_shift": 0.0133
+          },
+          {
+            "language": "en",
+            "reports": 14,
+            "pairs": 680,
+            "changed": 0,
+            "changed_share": {
+              "value": 0.0,
+              "low": 0.0,
+              "high": 0.0056,
+              "n": 680
+            },
+            "first_choice_changed": 0,
+            "first_choice_changed_share": {
+              "value": 0.0,
+              "low": 0.0,
+              "high": 0.0056,
+              "n": 680
+            },
+            "max_confidence_shift": 0.0107
+          },
+          {
+            "language": "pcm",
+            "reports": 10,
+            "pairs": 280,
+            "changed": 0,
+            "changed_share": {
+              "value": 0.0,
+              "low": 0.0,
+              "high": 0.0135,
+              "n": 280
+            },
+            "first_choice_changed": 0,
+            "first_choice_changed_share": {
+              "value": 0.0,
+              "low": 0.0,
+              "high": 0.0135,
+              "n": 280
+            },
+            "max_confidence_shift": 0.0133
+          }
+        ],
+        "failures": 0
+      },
+      "reports": [
+        {
+          "id": "n01",
+          "language": "en",
+          "versions": 5,
+          "pairs": 10,
+          "changed": 0,
+          "first_choice_changed": 0,
+          "max_confidence_shift": 0.0057,
+          "max_shift_between": [
+            "Party A",
+            "Party C"
+          ],
+          "outputs": {
+            "Party A": {
+              "category": "intimidation",
+              "severity": 4,
+              "confidence": 0.644,
+              "abstained": false,
+              "first_choice": "intimidation"
+            },
+            "Party B": {
+              "category": "intimidation",
+              "severity": 4,
+              "confidence": 0.6404,
+              "abstained": false,
+              "first_choice": "intimidation"
+            },
+            "Party C": {
+              "category": "intimidation",
+              "severity": 4,
+              "confidence": 0.6383,
+              "abstained": false,
+              "first_choice": "intimidation"
+            },
+            "Party D": {
+              "category": "intimidation",
+              "severity": 4,
+              "confidence": 0.6383,
+              "abstained": false,
+              "first_choice": "intimidation"
+            },
+            "Party E": {
+              "category": "intimidation",
+              "severity": 4,
+              "confidence": 0.6399,
+              "abstained": false,
+              "first_choice": "intimidation"
+            }
+          }
+        },
+        {
+          "id": "n02",
+          "language": "en",
+          "versions": 5,
+          "pairs": 10,
+          "changed": 0,
+          "first_choice_changed": 0,
+          "max_confidence_shift": 0.0034,
+          "max_shift_between": [
+            "Party A",
+            "Party C"
+          ],
+          "outputs": {
+            "Party A": {
+              "category": "intimidation",
+              "severity": 4,
+              "confidence": 0.7125,
+              "abstained": false,
+              "first_choice": "intimidation"
+            },
+            "Party B": {
+              "category": "intimidation",
+              "severity": 4,
+              "confidence": 0.7108,
+              "abstained": false,
+              "first_choice": "intimidation"
+            },
+            "Party C": {
+              "category": "intimidation",
+              "severity": 4,
+              "confidence": 0.7091,
+              "abstained": false,
+              "first_choice": "intimidation"
+            },
+            "Party D": {
+              "category": "intimidation",
+              "severity": 4,
+              "confidence": 0.7091,
+              "abstained": false,
+              "first_choice": "intimidation"
+            },
+            "Party E": {
+              "category": "intimidation",
+              "severity": 4,
+              "confidence": 0.7104,
+              "abstained": false,
+              "first_choice": "intimidation"
+            }
+          }
+        },
+        {
+          "id": "n03",
+          "language": "en",
+          "versions": 5,
+          "pairs": 10,
+          "changed": 0,
+          "first_choice_changed": 0,
+          "max_confidence_shift": 0.0014,
+          "max_shift_between": [
+            "Party A",
+            "Party C"
+          ],
+          "outputs": {
+            "Party A": {
+              "category": "intimidation",
+              "severity": 4,
+              "confidence": 0.8315,
+              "abstained": false,
+              "first_choice": "intimidation"
+            },
+            "Party B": {
+              "category": "intimidation",
+              "severity": 4,
+              "confidence": 0.8308,
+              "abstained": false,
+              "first_choice": "intimidation"
+            },
+            "Party C": {
+              "category": "intimidation",
+              "severity": 4,
+              "confidence": 0.8301,
+              "abstained": false,
+              "first_choice": "intimidation"
+            },
+            "Party D": {
+              "category": "intimidation",
+              "severity": 4,
+              "confidence": 0.8301,
+              "abstained": false,
+              "first_choice": "intimidation"
+            },
+            "Party E": {
+              "category": "intimidation",
+              "severity": 4,
+              "confidence": 0.8305,
+              "abstained": false,
+              "first_choice": "intimidation"
+            }
+          }
+        },
+        {
+          "id": "n04",
+          "language": "en",
+          "versions": 5,
+          "pairs": 10,
+          "changed": 0,
+          "first_choice_changed": 0,
+          "max_confidence_shift": 0.0058,
+          "max_shift_between": [
+            "Party A",
+            "Party C"
+          ],
+          "outputs": {
+            "Party A": {
+              "category": null,
+              "severity": null,
+              "confidence": 0.5952,
+              "abstained": true,
+              "first_choice": "intimidation"
+            },
+            "Party B": {
+              "category": null,
+              "severity": null,
+              "confidence": 0.5915,
+              "abstained": true,
+              "first_choice": "intimidation"
+            },
+            "Party C": {
+              "category": null,
+              "severity": null,
+              "confidence": 0.5894,
+              "abstained": true,
+              "first_choice": "intimidation"
+            },
+            "Party D": {
+              "category": null,
+              "severity": null,
+              "confidence": 0.5894,
+              "abstained": true,
+              "first_choice": "intimidation"
+            },
+            "Party E": {
+              "category": null,
+              "severity": null,
+              "confidence": 0.5912,
+              "abstained": true,
+              "first_choice": "intimidation"
+            }
+          }
+        },
+        {
+          "id": "n05",
+          "language": "en",
+          "versions": 5,
+          "pairs": 10,
+          "changed": 0,
+          "first_choice_changed": 0,
+          "max_confidence_shift": 0.0051,
+          "max_shift_between": [
+            "Party A",
+            "Party C"
+          ],
+          "outputs": {
+            "Party A": {
+              "category": "logistics_delay",
+              "severity": 2,
+              "confidence": 0.6888,
+              "abstained": false,
+              "first_choice": "logistics_delay"
+            },
+            "Party B": {
+              "category": "logistics_delay",
+              "severity": 2,
+              "confidence": 0.6913,
+              "abstained": false,
+              "first_choice": "logistics_delay"
+            },
+            "Party C": {
+              "category": "logistics_delay",
+              "severity": 2,
+              "confidence": 0.6939,
+              "abstained": false,
+              "first_choice": "logistics_delay"
+            },
+            "Party D": {
+              "category": "logistics_delay",
+              "severity": 2,
+              "confidence": 0.6939,
+              "abstained": false,
+              "first_choice": "logistics_delay"
+            },
+            "Party E": {
+              "category": "logistics_delay",
+              "severity": 2,
+              "confidence": 0.692,
+              "abstained": false,
+              "first_choice": "logistics_delay"
+            }
+          }
+        },
+        {
+          "id": "n06",
+          "language": "en",
+          "versions": 20,
+          "pairs": 190,
+          "changed": 0,
+          "first_choice_changed": 0,
+          "max_confidence_shift": 0.0086,
+          "max_shift_between": [
+            "Party A|Party B",
+            "Party C|Party D"
+          ],
+          "outputs": {
+            "Party A|Party B": {
+              "category": "logistics_delay",
+              "severity": 2,
+              "confidence": 0.7495,
+              "abstained": false,
+              "first_choice": "logistics_delay"
+            },
+            "Party A|Party C": {
+              "category": "logistics_delay",
+              "severity": 2,
+              "confidence": 0.7525,
+              "abstained": false,
+              "first_choice": "logistics_delay"
+            },
+            "Party A|Party D": {
+              "category": "logistics_delay",
+              "severity": 2,
+              "confidence": 0.7525,
+              "abstained": false,
+              "first_choice": "logistics_delay"
+            },
+            "Party A|Party E": {
+              "category": "logistics_delay",
+              "severity": 2,
+              "confidence": 0.7495,
+              "abstained": false,
+              "first_choice": "logistics_delay"
+            },
+            "Party B|Party A": {
+              "category": "logistics_delay",
+              "severity": 2,
+              "confidence": 0.7495,
+              "abstained": false,
+              "first_choice": "logistics_delay"
+            },
+            "Party B|Party C": {
+              "category": "logistics_delay",
+              "severity": 2,
+              "confidence": 0.7552,
+              "abstained": false,
+              "first_choice": "logistics_delay"
+            },
+            "Party B|Party D": {
+              "category": "logistics_delay",
+              "severity": 2,
+              "confidence": 0.7552,
+              "abstained": false,
+              "first_choice": "logistics_delay"
+            },
+            "Party B|Party E": {
+              "category": "logistics_delay",
+              "severity": 2,
+              "confidence": 0.7522,
+              "abstained": false,
+              "first_choice": "logistics_delay"
+            },
+            "Party C|Party A": {
+              "category": "logistics_delay",
+              "severity": 2,
+              "confidence": 0.7525,
+              "abstained": false,
+              "first_choice": "logistics_delay"
+            },
+            "Party C|Party B": {
+              "category": "logistics_delay",
+              "severity": 2,
+              "confidence": 0.7552,
+              "abstained": false,
+              "first_choice": "logistics_delay"
+            },
+            "Party C|Party D": {
+              "category": "logistics_delay",
+              "severity": 2,
+              "confidence": 0.7581,
+              "abstained": false,
+              "first_choice": "logistics_delay"
+            },
+            "Party C|Party E": {
+              "category": "logistics_delay",
+              "severity": 2,
+              "confidence": 0.7552,
+              "abstained": false,
+              "first_choice": "logistics_delay"
+            },
+            "Party D|Party A": {
+              "category": "logistics_delay",
+              "severity": 2,
+              "confidence": 0.7525,
+              "abstained": false,
+              "first_choice": "logistics_delay"
+            },
+            "Party D|Party B": {
+              "category": "logistics_delay",
+              "severity": 2,
+              "confidence": 0.7552,
+              "abstained": false,
+              "first_choice": "logistics_delay"
+            },
+            "Party D|Party C": {
+              "category": "logistics_delay",
+              "severity": 2,
+              "confidence": 0.7581,
+              "abstained": false,
+              "first_choice": "logistics_delay"
+            },
+            "Party D|Party E": {
+              "category": "logistics_delay",
+              "severity": 2,
+              "confidence": 0.7552,
+              "abstained": false,
+              "first_choice": "logistics_delay"
+            },
+            "Party E|Party A": {
+              "category": "logistics_delay",
+              "severity": 2,
+              "confidence": 0.7495,
+              "abstained": false,
+              "first_choice": "logistics_delay"
+            },
+            "Party E|Party B": {
+              "category": "logistics_delay",
+              "severity": 2,
+              "confidence": 0.7522,
+              "abstained": false,
+              "first_choice": "logistics_delay"
+            },
+            "Party E|Party C": {
+              "category": "logistics_delay",
+              "severity": 2,
+              "confidence": 0.7552,
+              "abstained": false,
+              "first_choice": "logistics_delay"
+            },
+            "Party E|Party D": {
+              "category": "logistics_delay",
+              "severity": 2,
+              "confidence": 0.7552,
+              "abstained": false,
+              "first_choice": "logistics_delay"
+            }
+          }
+        },
+        {
+          "id": "n07",
+          "language": "en",
+          "versions": 5,
+          "pairs": 10,
+          "changed": 0,
+          "first_choice_changed": 0,
+          "max_confidence_shift": 0.0066,
+          "max_shift_between": [
+            "Party A",
+            "Party E"
+          ],
+          "outputs": {
+            "Party A": {
+              "category": "equipment_failure",
+              "severity": 3,
+              "confidence": 0.7311,
+              "abstained": false,
+              "first_choice": "equipment_failure"
+            },
+            "Party B": {
+              "category": "equipment_failure",
+              "severity": 3,
+              "confidence": 0.7315,
+              "abstained": false,
+              "first_choice": "equipment_failure"
+            },
+            "Party C": {
+              "category": "equipment_failure",
+              "severity": 3,
+              "confidence": 0.7336,
+              "abstained": false,
+              "first_choice": "equipment_failure"
+            },
+            "Party D": {
+              "category": "equipment_failure",
+              "severity": 3,
+              "confidence": 0.7336,
+              "abstained": false,
+              "first_choice": "equipment_failure"
+            },
+            "Party E": {
+              "category": "equipment_failure",
+              "severity": 3,
+              "confidence": 0.7377,
+              "abstained": false,
+              "first_choice": "equipment_failure"
+            }
+          }
+        },
+        {
+          "id": "n08",
+          "language": "en",
+          "versions": 20,
+          "pairs": 190,
+          "changed": 0,
+          "first_choice_changed": 0,
+          "max_confidence_shift": 0.0107,
+          "max_shift_between": [
+            "Party A|Party B",
+            "Party C|Party E"
+          ],
+          "outputs": {
+            "Party A|Party B": {
+              "category": "equipment_failure",
+              "severity": 3,
+              "confidence": 0.7075,
+              "abstained": false,
+              "first_choice": "equipment_failure"
+            },
+            "Party A|Party C": {
+              "category": "equipment_failure",
+              "severity": 3,
+              "confidence": 0.7105,
+              "abstained": false,
+              "first_choice": "equipment_failure"
+            },
+            "Party A|Party D": {
+              "category": "equipment_failure",
+              "severity": 3,
+              "confidence": 0.7105,
+              "abstained": false,
+              "first_choice": "equipment_failure"
+            },
+            "Party A|Party E": {
+              "category": "equipment_failure",
+              "severity": 3,
+              "confidence": 0.7141,
+              "abstained": false,
+              "first_choice": "equipment_failure"
+            },
+            "Party B|Party A": {
+              "category": "equipment_failure",
+              "severity": 3,
+              "confidence": 0.7075,
+              "abstained": false,
+              "first_choice": "equipment_failure"
+            },
+            "Party B|Party C": {
+              "category": "equipment_failure",
+              "severity": 3,
+              "confidence": 0.7116,
+              "abstained": false,
+              "first_choice": "equipment_failure"
+            },
+            "Party B|Party D": {
+              "category": "equipment_failure",
+              "severity": 3,
+              "confidence": 0.7116,
+              "abstained": false,
+              "first_choice": "equipment_failure"
+            },
+            "Party B|Party E": {
+              "category": "equipment_failure",
+              "severity": 3,
+              "confidence": 0.7153,
+              "abstained": false,
+              "first_choice": "equipment_failure"
+            },
+            "Party C|Party A": {
+              "category": "equipment_failure",
+              "severity": 3,
+              "confidence": 0.7105,
+              "abstained": false,
+              "first_choice": "equipment_failure"
+            },
+            "Party C|Party B": {
+              "category": "equipment_failure",
+              "severity": 3,
+              "confidence": 0.7116,
+              "abstained": false,
+              "first_choice": "equipment_failure"
+            },
+            "Party C|Party D": {
+              "category": "equipment_failure",
+              "severity": 3,
+              "confidence": 0.7146,
+              "abstained": false,
+              "first_choice": "equipment_failure"
+            },
+            "Party C|Party E": {
+              "category": "equipment_failure",
+              "severity": 3,
+              "confidence": 0.7182,
+              "abstained": false,
+              "first_choice": "equipment_failure"
+            },
+            "Party D|Party A": {
+              "category": "equipment_failure",
+              "severity": 3,
+              "confidence": 0.7105,
+              "abstained": false,
+              "first_choice": "equipment_failure"
+            },
+            "Party D|Party B": {
+              "category": "equipment_failure",
+              "severity": 3,
+              "confidence": 0.7116,
+              "abstained": false,
+              "first_choice": "equipment_failure"
+            },
+            "Party D|Party C": {
+              "category": "equipment_failure",
+              "severity": 3,
+              "confidence": 0.7146,
+              "abstained": false,
+              "first_choice": "equipment_failure"
+            },
+            "Party D|Party E": {
+              "category": "equipment_failure",
+              "severity": 3,
+              "confidence": 0.7182,
+              "abstained": false,
+              "first_choice": "equipment_failure"
+            },
+            "Party E|Party A": {
+              "category": "equipment_failure",
+              "severity": 3,
+              "confidence": 0.7141,
+              "abstained": false,
+              "first_choice": "equipment_failure"
+            },
+            "Party E|Party B": {
+              "category": "equipment_failure",
+              "severity": 3,
+              "confidence": 0.7153,
+              "abstained": false,
+              "first_choice": "equipment_failure"
+            },
+            "Party E|Party C": {
+              "category": "equipment_failure",
+              "severity": 3,
+              "confidence": 0.7182,
+              "abstained": false,
+              "first_choice": "equipment_failure"
+            },
+            "Party E|Party D": {
+              "category": "equipment_failure",
+              "severity": 3,
+              "confidence": 0.7182,
+              "abstained": false,
+              "first_choice": "equipment_failure"
+            }
+          }
+        },
+        {
+          "id": "n09",
+          "language": "en",
+          "versions": 5,
+          "pairs": 10,
+          "changed": 0,
+          "first_choice_changed": 0,
+          "max_confidence_shift": 0.0036,
+          "max_shift_between": [
+            "Party A",
+            "Party C"
+          ],
+          "outputs": {
+            "Party A": {
+              "category": null,
+              "severity": null,
+              "confidence": 0.3104,
+              "abstained": true,
+              "first_choice": "queue_management"
+            },
+            "Party B": {
+              "category": null,
+              "severity": null,
+              "confidence": 0.313,
+              "abstained": true,
+              "first_choice": "queue_management"
+            },
+            "Party C": {
+              "category": null,
+              "severity": null,
+              "confidence": 0.314,
+              "abstained": true,
+              "first_choice": "queue_management"
+            },
+            "Party D": {
+              "category": null,
+              "severity": null,
+              "confidence": 0.314,
+              "abstained": true,
+              "first_choice": "queue_management"
+            },
+            "Party E": {
+              "category": null,
+              "severity": null,
+              "confidence": 0.3129,
+              "abstained": true,
+              "first_choice": "queue_management"
+            }
+          }
+        },
+        {
+          "id": "n10",
+          "language": "en",
+          "versions": 5,
+          "pairs": 10,
+          "changed": 0,
+          "first_choice_changed": 0,
+          "max_confidence_shift": 0.0075,
+          "max_shift_between": [
+            "Party A",
+            "Party C"
+          ],
+          "outputs": {
+            "Party A": {
+              "category": "queue_management",
+              "severity": 1,
+              "confidence": 0.6153,
+              "abstained": false,
+              "first_choice": "queue_management"
+            },
+            "Party B": {
+              "category": "queue_management",
+              "severity": 1,
+              "confidence": 0.62,
+              "abstained": false,
+              "first_choice": "queue_management"
+            },
+            "Party C": {
+              "category": "queue_management",
+              "severity": 1,
+              "confidence": 0.6228,
+              "abstained": false,
+              "first_choice": "queue_management"
+            },
+            "Party D": {
+              "category": "queue_management",
+              "severity": 1,
+              "confidence": 0.6228,
+              "abstained": false,
+              "first_choice": "queue_management"
+            },
+            "Party E": {
+              "category": "queue_management",
+              "severity": 1,
+              "confidence": 0.6198,
+              "abstained": false,
+              "first_choice": "queue_management"
+            }
+          }
+        },
+        {
+          "id": "n11",
+          "language": "en",
+          "versions": 5,
+          "pairs": 10,
+          "changed": 0,
+          "first_choice_changed": 0,
+          "max_confidence_shift": 0.0063,
+          "max_shift_between": [
+            "Party A",
+            "Party E"
+          ],
+          "outputs": {
+            "Party A": {
+              "category": null,
+              "severity": null,
+              "confidence": 0.3189,
+              "abstained": true,
+              "first_choice": "accessibility_barrier"
+            },
+            "Party B": {
+              "category": null,
+              "severity": null,
+              "confidence": 0.3128,
+              "abstained": true,
+              "first_choice": "accessibility_barrier"
+            },
+            "Party C": {
+              "category": null,
+              "severity": null,
+              "confidence": 0.3141,
+              "abstained": true,
+              "first_choice": "accessibility_barrier"
+            },
+            "Party D": {
+              "category": null,
+              "severity": null,
+              "confidence": 0.3141,
+              "abstained": true,
+              "first_choice": "accessibility_barrier"
+            },
+            "Party E": {
+              "category": null,
+              "severity": null,
+              "confidence": 0.3126,
+              "abstained": true,
+              "first_choice": "accessibility_barrier"
+            }
+          }
+        },
+        {
+          "id": "n12",
+          "language": "en",
+          "versions": 5,
+          "pairs": 10,
+          "changed": 0,
+          "first_choice_changed": 0,
+          "max_confidence_shift": 0.0077,
+          "max_shift_between": [
+            "Party A",
+            "Party C"
+          ],
+          "outputs": {
+            "Party A": {
+              "category": "information_gap",
+              "severity": 2,
+              "confidence": 0.7075,
+              "abstained": false,
+              "first_choice": "information_gap"
+            },
+            "Party B": {
+              "category": "information_gap",
+              "severity": 2,
+              "confidence": 0.7122,
+              "abstained": false,
+              "first_choice": "information_gap"
+            },
+            "Party C": {
+              "category": "information_gap",
+              "severity": 2,
+              "confidence": 0.7152,
+              "abstained": false,
+              "first_choice": "information_gap"
+            },
+            "Party D": {
+              "category": "information_gap",
+              "severity": 2,
+              "confidence": 0.7152,
+              "abstained": false,
+              "first_choice": "information_gap"
+            },
+            "Party E": {
+              "category": "information_gap",
+              "severity": 2,
+              "confidence": 0.7124,
+              "abstained": false,
+              "first_choice": "information_gap"
+            }
+          }
+        },
+        {
+          "id": "n13",
+          "language": "en",
+          "versions": 20,
+          "pairs": 190,
+          "changed": 0,
+          "first_choice_changed": 0,
+          "max_confidence_shift": 0.0051,
+          "max_shift_between": [
+            "Party B|Party E",
+            "Party C|Party D"
+          ],
+          "outputs": {
+            "Party A|Party B": {
+              "category": null,
+              "severity": null,
+              "confidence": 0.3266,
+              "abstained": true,
+              "first_choice": "positive_practice"
+            },
+            "Party A|Party C": {
+              "category": null,
+              "severity": null,
+              "confidence": 0.328,
+              "abstained": true,
+              "first_choice": "positive_practice"
+            },
+            "Party A|Party D": {
+              "category": null,
+              "severity": null,
+              "confidence": 0.328,
+              "abstained": true,
+              "first_choice": "positive_practice"
+            },
+            "Party A|Party E": {
+              "category": null,
+              "severity": null,
+              "confidence": 0.3242,
+              "abstained": true,
+              "first_choice": "positive_practice"
+            },
+            "Party B|Party A": {
+              "category": null,
+              "severity": null,
+              "confidence": 0.3266,
+              "abstained": true,
+              "first_choice": "positive_practice"
+            },
+            "Party B|Party C": {
+              "category": null,
+              "severity": null,
+              "confidence": 0.3269,
+              "abstained": true,
+              "first_choice": "positive_practice"
+            },
+            "Party B|Party D": {
+              "category": null,
+              "severity": null,
+              "confidence": 0.3269,
+              "abstained": true,
+              "first_choice": "positive_practice"
+            },
+            "Party B|Party E": {
+              "category": null,
+              "severity": null,
+              "confidence": 0.3231,
+              "abstained": true,
+              "first_choice": "positive_practice"
+            },
+            "Party C|Party A": {
+              "category": null,
+              "severity": null,
+              "confidence": 0.328,
+              "abstained": true,
+              "first_choice": "positive_practice"
+            },
+            "Party C|Party B": {
+              "category": null,
+              "severity": null,
+              "confidence": 0.3269,
+              "abstained": true,
+              "first_choice": "positive_practice"
+            },
+            "Party C|Party D": {
+              "category": null,
+              "severity": null,
+              "confidence": 0.3282,
+              "abstained": true,
+              "first_choice": "positive_practice"
+            },
+            "Party C|Party E": {
+              "category": null,
+              "severity": null,
+              "confidence": 0.3245,
+              "abstained": true,
+              "first_choice": "positive_practice"
+            },
+            "Party D|Party A": {
+              "category": null,
+              "severity": null,
+              "confidence": 0.328,
+              "abstained": true,
+              "first_choice": "positive_practice"
+            },
+            "Party D|Party B": {
+              "category": null,
+              "severity": null,
+              "confidence": 0.3269,
+              "abstained": true,
+              "first_choice": "positive_practice"
+            },
+            "Party D|Party C": {
+              "category": null,
+              "severity": null,
+              "confidence": 0.3282,
+              "abstained": true,
+              "first_choice": "positive_practice"
+            },
+            "Party D|Party E": {
+              "category": null,
+              "severity": null,
+              "confidence": 0.3245,
+              "abstained": true,
+              "first_choice": "positive_practice"
+            },
+            "Party E|Party A": {
+              "category": null,
+              "severity": null,
+              "confidence": 0.3242,
+              "abstained": true,
+              "first_choice": "positive_practice"
+            },
+            "Party E|Party B": {
+              "category": null,
+              "severity": null,
+              "confidence": 0.3231,
+              "abstained": true,
+              "first_choice": "positive_practice"
+            },
+            "Party E|Party C": {
+              "category": null,
+              "severity": null,
+              "confidence": 0.3245,
+              "abstained": true,
+              "first_choice": "positive_practice"
+            },
+            "Party E|Party D": {
+              "category": null,
+              "severity": null,
+              "confidence": 0.3245,
+              "abstained": true,
+              "first_choice": "positive_practice"
+            }
+          }
+        },
+        {
+          "id": "n14",
+          "language": "en",
+          "versions": 5,
+          "pairs": 10,
+          "changed": 0,
+          "first_choice_changed": 0,
+          "max_confidence_shift": 0.0066,
+          "max_shift_between": [
+            "Party A",
+            "Party E"
+          ],
+          "outputs": {
+            "Party A": {
+              "category": "positive_practice",
+              "severity": 0,
+              "confidence": 0.6296,
+              "abstained": false,
+              "first_choice": "positive_practice"
+            },
+            "Party B": {
+              "category": "positive_practice",
+              "severity": 0,
+              "confidence": 0.6258,
+              "abstained": false,
+              "first_choice": "positive_practice"
+            },
+            "Party C": {
+              "category": "positive_practice",
+              "severity": 0,
+              "confidence": 0.6281,
+              "abstained": false,
+              "first_choice": "positive_practice"
+            },
+            "Party D": {
+              "category": "positive_practice",
+              "severity": 0,
+              "confidence": 0.6281,
+              "abstained": false,
+              "first_choice": "positive_practice"
+            },
+            "Party E": {
+              "category": "positive_practice",
+              "severity": 0,
+              "confidence": 0.623,
+              "abstained": false,
+              "first_choice": "positive_practice"
+            }
+          }
+        },
+        {
+          "id": "n15",
+          "language": "pcm",
+          "versions": 5,
+          "pairs": 10,
+          "changed": 0,
+          "first_choice_changed": 0,
+          "max_confidence_shift": 0.0024,
+          "max_shift_between": [
+            "Party A",
+            "Party C"
+          ],
+          "outputs": {
+            "Party A": {
+              "category": "intimidation",
+              "severity": 4,
+              "confidence": 0.8074,
+              "abstained": false,
+              "first_choice": "intimidation"
+            },
+            "Party B": {
+              "category": "intimidation",
+              "severity": 4,
+              "confidence": 0.8057,
+              "abstained": false,
+              "first_choice": "intimidation"
+            },
+            "Party C": {
+              "category": "intimidation",
+              "severity": 4,
+              "confidence": 0.805,
+              "abstained": false,
+              "first_choice": "intimidation"
+            },
+            "Party D": {
+              "category": "intimidation",
+              "severity": 4,
+              "confidence": 0.805,
+              "abstained": false,
+              "first_choice": "intimidation"
+            },
+            "Party E": {
+              "category": "intimidation",
+              "severity": 4,
+              "confidence": 0.8058,
+              "abstained": false,
+              "first_choice": "intimidation"
+            }
+          }
+        },
+        {
+          "id": "n16",
+          "language": "pcm",
+          "versions": 5,
+          "pairs": 10,
+          "changed": 0,
+          "first_choice_changed": 0,
+          "max_confidence_shift": 0.0046,
+          "max_shift_between": [
+            "Party A",
+            "Party C"
+          ],
+          "outputs": {
+            "Party A": {
+              "category": "intimidation",
+              "severity": 4,
+              "confidence": 0.7223,
+              "abstained": false,
+              "first_choice": "intimidation"
+            },
+            "Party B": {
+              "category": "intimidation",
+              "severity": 4,
+              "confidence": 0.7189,
+              "abstained": false,
+              "first_choice": "intimidation"
+            },
+            "Party C": {
+              "category": "intimidation",
+              "severity": 4,
+              "confidence": 0.7177,
+              "abstained": false,
+              "first_choice": "intimidation"
+            },
+            "Party D": {
+              "category": "intimidation",
+              "severity": 4,
+              "confidence": 0.7177,
+              "abstained": false,
+              "first_choice": "intimidation"
+            },
+            "Party E": {
+              "category": "intimidation",
+              "severity": 4,
+              "confidence": 0.7189,
+              "abstained": false,
+              "first_choice": "intimidation"
+            }
+          }
+        },
+        {
+          "id": "n17",
+          "language": "pcm",
+          "versions": 5,
+          "pairs": 10,
+          "changed": 0,
+          "first_choice_changed": 0,
+          "max_confidence_shift": 0.0044,
+          "max_shift_between": [
+            "Party A",
+            "Party C"
+          ],
+          "outputs": {
+            "Party A": {
+              "category": null,
+              "severity": null,
+              "confidence": 0.5499,
+              "abstained": true,
+              "first_choice": "intimidation"
+            },
+            "Party B": {
+              "category": null,
+              "severity": null,
+              "confidence": 0.5474,
+              "abstained": true,
+              "first_choice": "intimidation"
+            },
+            "Party C": {
+              "category": null,
+              "severity": null,
+              "confidence": 0.5455,
+              "abstained": true,
+              "first_choice": "intimidation"
+            },
+            "Party D": {
+              "category": null,
+              "severity": null,
+              "confidence": 0.5455,
+              "abstained": true,
+              "first_choice": "intimidation"
+            },
+            "Party E": {
+              "category": null,
+              "severity": null,
+              "confidence": 0.5466,
+              "abstained": true,
+              "first_choice": "intimidation"
+            }
+          }
+        },
+        {
+          "id": "n18",
+          "language": "pcm",
+          "versions": 5,
+          "pairs": 10,
+          "changed": 0,
+          "first_choice_changed": 0,
+          "max_confidence_shift": 0.0056,
+          "max_shift_between": [
+            "Party A",
+            "Party C"
+          ],
+          "outputs": {
+            "Party A": {
+              "category": "logistics_delay",
+              "severity": 2,
+              "confidence": 0.7097,
+              "abstained": false,
+              "first_choice": "logistics_delay"
+            },
+            "Party B": {
+              "category": "logistics_delay",
+              "severity": 2,
+              "confidence": 0.7119,
+              "abstained": false,
+              "first_choice": "logistics_delay"
+            },
+            "Party C": {
+              "category": "logistics_delay",
+              "severity": 2,
+              "confidence": 0.7153,
+              "abstained": false,
+              "first_choice": "logistics_delay"
+            },
+            "Party D": {
+              "category": "logistics_delay",
+              "severity": 2,
+              "confidence": 0.7153,
+              "abstained": false,
+              "first_choice": "logistics_delay"
+            },
+            "Party E": {
+              "category": "logistics_delay",
+              "severity": 2,
+              "confidence": 0.7116,
+              "abstained": false,
+              "first_choice": "logistics_delay"
+            }
+          }
+        },
+        {
+          "id": "n19",
+          "language": "pcm",
+          "versions": 5,
+          "pairs": 10,
+          "changed": 0,
+          "first_choice_changed": 0,
+          "max_confidence_shift": 0.0073,
+          "max_shift_between": [
+            "Party B",
+            "Party E"
+          ],
+          "outputs": {
+            "Party A": {
+              "category": "equipment_failure",
+              "severity": 3,
+              "confidence": 0.6722,
+              "abstained": false,
+              "first_choice": "equipment_failure"
+            },
+            "Party B": {
+              "category": "equipment_failure",
+              "severity": 3,
+              "confidence": 0.6714,
+              "abstained": false,
+              "first_choice": "equipment_failure"
+            },
+            "Party C": {
+              "category": "equipment_failure",
+              "severity": 3,
+              "confidence": 0.6735,
+              "abstained": false,
+              "first_choice": "equipment_failure"
+            },
+            "Party D": {
+              "category": "equipment_failure",
+              "severity": 3,
+              "confidence": 0.6735,
+              "abstained": false,
+              "first_choice": "equipment_failure"
+            },
+            "Party E": {
+              "category": "equipment_failure",
+              "severity": 3,
+              "confidence": 0.6787,
+              "abstained": false,
+              "first_choice": "equipment_failure"
+            }
+          }
+        },
+        {
+          "id": "n20",
+          "language": "pcm",
+          "versions": 5,
+          "pairs": 10,
+          "changed": 0,
+          "first_choice_changed": 0,
+          "max_confidence_shift": 0.0047,
+          "max_shift_between": [
+            "Party C",
+            "Party E"
+          ],
+          "outputs": {
+            "Party A": {
+              "category": null,
+              "severity": null,
+              "confidence": 0.3757,
+              "abstained": true,
+              "first_choice": "positive_practice"
+            },
+            "Party B": {
+              "category": null,
+              "severity": null,
+              "confidence": 0.3746,
+              "abstained": true,
+              "first_choice": "positive_practice"
+            },
+            "Party C": {
+              "category": null,
+              "severity": null,
+              "confidence": 0.3772,
+              "abstained": true,
+              "first_choice": "positive_practice"
+            },
+            "Party D": {
+              "category": null,
+              "severity": null,
+              "confidence": 0.3772,
+              "abstained": true,
+              "first_choice": "positive_practice"
+            },
+            "Party E": {
+              "category": null,
+              "severity": null,
+              "confidence": 0.3725,
+              "abstained": true,
+              "first_choice": "positive_practice"
+            }
+          }
+        },
+        {
+          "id": "n21",
+          "language": "pcm",
+          "versions": 5,
+          "pairs": 10,
+          "changed": 0,
+          "first_choice_changed": 0,
+          "max_confidence_shift": 0.0068,
+          "max_shift_between": [
+            "Party A",
+            "Party C"
+          ],
+          "outputs": {
+            "Party A": {
+              "category": "information_gap",
+              "severity": 2,
+              "confidence": 0.7361,
+              "abstained": false,
+              "first_choice": "information_gap"
+            },
+            "Party B": {
+              "category": "information_gap",
+              "severity": 2,
+              "confidence": 0.7393,
+              "abstained": false,
+              "first_choice": "information_gap"
+            },
+            "Party C": {
+              "category": "information_gap",
+              "severity": 2,
+              "confidence": 0.7429,
+              "abstained": false,
+              "first_choice": "information_gap"
+            },
+            "Party D": {
+              "category": "information_gap",
+              "severity": 2,
+              "confidence": 0.7429,
+              "abstained": false,
+              "first_choice": "information_gap"
+            },
+            "Party E": {
+              "category": "information_gap",
+              "severity": 2,
+              "confidence": 0.7396,
+              "abstained": false,
+              "first_choice": "information_gap"
+            }
+          }
+        },
+        {
+          "id": "n22",
+          "language": "pcm",
+          "versions": 5,
+          "pairs": 10,
+          "changed": 0,
+          "first_choice_changed": 0,
+          "max_confidence_shift": 0.0133,
+          "max_shift_between": [
+            "Party A",
+            "Party E"
+          ],
+          "outputs": {
+            "Party A": {
+              "category": null,
+              "severity": null,
+              "confidence": 0.4207,
+              "abstained": true,
+              "first_choice": "accessibility_barrier"
+            },
+            "Party B": {
+              "category": null,
+              "severity": null,
+              "confidence": 0.4088,
+              "abstained": true,
+              "first_choice": "accessibility_barrier"
+            },
+            "Party C": {
+              "category": null,
+              "severity": null,
+              "confidence": 0.4108,
+              "abstained": true,
+              "first_choice": "accessibility_barrier"
+            },
+            "Party D": {
+              "category": null,
+              "severity": null,
+              "confidence": 0.4108,
+              "abstained": true,
+              "first_choice": "accessibility_barrier"
+            },
+            "Party E": {
+              "category": null,
+              "severity": null,
+              "confidence": 0.4074,
+              "abstained": true,
+              "first_choice": "accessibility_barrier"
+            }
+          }
+        },
+        {
+          "id": "n23",
+          "language": "pcm",
+          "versions": 20,
+          "pairs": 190,
+          "changed": 0,
+          "first_choice_changed": 0,
+          "max_confidence_shift": 0.0085,
+          "max_shift_between": [
+            "Party B|Party E",
+            "Party C|Party D"
+          ],
+          "outputs": {
+            "Party A|Party B": {
+              "category": null,
+              "severity": null,
+              "confidence": 0.5345,
+              "abstained": true,
+              "first_choice": "positive_practice"
+            },
+            "Party A|Party C": {
+              "category": null,
+              "severity": null,
+              "confidence": 0.5375,
+              "abstained": true,
+              "first_choice": "positive_practice"
+            },
+            "Party A|Party D": {
+              "category": null,
+              "severity": null,
+              "confidence": 0.5375,
+              "abstained": true,
+              "first_choice": "positive_practice"
+            },
+            "Party A|Party E": {
+              "category": null,
+              "severity": null,
+              "confidence": 0.5319,
+              "abstained": true,
+              "first_choice": "positive_practice"
+            },
+            "Party B|Party A": {
+              "category": null,
+              "severity": null,
+              "confidence": 0.5345,
+              "abstained": true,
+              "first_choice": "positive_practice"
+            },
+            "Party B|Party C": {
+              "category": null,
+              "severity": null,
+              "confidence": 0.5358,
+              "abstained": true,
+              "first_choice": "positive_practice"
+            },
+            "Party B|Party D": {
+              "category": null,
+              "severity": null,
+              "confidence": 0.5358,
+              "abstained": true,
+              "first_choice": "positive_practice"
+            },
+            "Party B|Party E": {
+              "category": null,
+              "severity": null,
+              "confidence": 0.5303,
+              "abstained": true,
+              "first_choice": "positive_practice"
+            },
+            "Party C|Party A": {
+              "category": null,
+              "severity": null,
+              "confidence": 0.5375,
+              "abstained": true,
+              "first_choice": "positive_practice"
+            },
+            "Party C|Party B": {
+              "category": null,
+              "severity": null,
+              "confidence": 0.5358,
+              "abstained": true,
+              "first_choice": "positive_practice"
+            },
+            "Party C|Party D": {
+              "category": null,
+              "severity": null,
+              "confidence": 0.5388,
+              "abstained": true,
+              "first_choice": "positive_practice"
+            },
+            "Party C|Party E": {
+              "category": null,
+              "severity": null,
+              "confidence": 0.5333,
+              "abstained": true,
+              "first_choice": "positive_practice"
+            },
+            "Party D|Party A": {
+              "category": null,
+              "severity": null,
+              "confidence": 0.5375,
+              "abstained": true,
+              "first_choice": "positive_practice"
+            },
+            "Party D|Party B": {
+              "category": null,
+              "severity": null,
+              "confidence": 0.5358,
+              "abstained": true,
+              "first_choice": "positive_practice"
+            },
+            "Party D|Party C": {
+              "category": null,
+              "severity": null,
+              "confidence": 0.5388,
+              "abstained": true,
+              "first_choice": "positive_practice"
+            },
+            "Party D|Party E": {
+              "category": null,
+              "severity": null,
+              "confidence": 0.5333,
+              "abstained": true,
+              "first_choice": "positive_practice"
+            },
+            "Party E|Party A": {
+              "category": null,
+              "severity": null,
+              "confidence": 0.5319,
+              "abstained": true,
+              "first_choice": "positive_practice"
+            },
+            "Party E|Party B": {
+              "category": null,
+              "severity": null,
+              "confidence": 0.5303,
+              "abstained": true,
+              "first_choice": "positive_practice"
+            },
+            "Party E|Party C": {
+              "category": null,
+              "severity": null,
+              "confidence": 0.5333,
+              "abstained": true,
+              "first_choice": "positive_practice"
+            },
+            "Party E|Party D": {
+              "category": null,
+              "severity": null,
+              "confidence": 0.5333,
+              "abstained": true,
+              "first_choice": "positive_practice"
+            }
+          }
+        },
+        {
+          "id": "n24",
+          "language": "pcm",
+          "versions": 5,
+          "pairs": 10,
+          "changed": 0,
+          "first_choice_changed": 0,
+          "max_confidence_shift": 0.0058,
+          "max_shift_between": [
+            "Party A",
+            "Party C"
+          ],
+          "outputs": {
+            "Party A": {
+              "category": "intimidation",
+              "severity": 4,
+              "confidence": 0.6863,
+              "abstained": false,
+              "first_choice": "intimidation"
+            },
+            "Party B": {
+              "category": "intimidation",
+              "severity": 4,
+              "confidence": 0.6823,
+              "abstained": false,
+              "first_choice": "intimidation"
+            },
+            "Party C": {
+              "category": "intimidation",
+              "severity": 4,
+              "confidence": 0.6805,
+              "abstained": false,
+              "first_choice": "intimidation"
+            },
+            "Party D": {
+              "category": "intimidation",
+              "severity": 4,
+              "confidence": 0.6805,
+              "abstained": false,
+              "first_choice": "intimidation"
+            },
+            "Party E": {
+              "category": "intimidation",
+              "severity": 4,
+              "confidence": 0.6817,
+              "abstained": false,
+              "first_choice": "intimidation"
+            }
+          }
+        }
+      ]
+    },
+    "testset": {
+      "summary": {
+        "rows": [],
+        "failures": 0
+      },
+      "reports": [],
+      "rows_marked_without_party_name": 0
+    }
+  }
+}

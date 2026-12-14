@@ -1,0 +1,130 @@
+/* Plain Sight design tokens.
+   One source for colour, type, space and radius. Rules and usage: design/DESIGN.md.
+   Copy this file into the app (prompt 01) and reference the variables. Hard-code no colour elsewhere. */
+
+:root {
+  /* Green family. 500 is the flag green. 700 carries actions and links. */
+  --ps-green-900: #0b3d2a;
+  --ps-green-700: #006b40;
+  --ps-green-500: #008751;
+  --ps-green-200: #cfe5d8;
+  --ps-green-100: #dcefe4;
+  --ps-green-50: #eef6f1;
+
+  /* Neutrals, tinted towards green */
+  --ps-ink: #10231a;
+  --ps-ink-soft: #44554c;
+  --ps-line: #d5ddd7;
+  --ps-line-soft: #e6ebe7;
+  --ps-ground: #f6f5ef;
+  --ps-surface: #ffffff;
+
+  /* Amber: waiting, attention, caution, alarm */
+  --ps-amber-900: #6b3600;
+  --ps-amber-700: #7a4300;
+  --ps-amber-100: #fbebd0;
+
+  /* Blue: information, in review, linked reports */
+  --ps-blue-700: #1d4e89;
+  --ps-blue-100: #e6eef8;
+
+  /* Severity 0 to 4. One hue, five lightness steps, so the scale reads without colour vision. */
+  --ps-sev-0: #e6ebe7;
+  --ps-sev-1: #f6dda8;
+  --ps-sev-2: #edb453;
+  --ps-sev-3: #d98a1f;
+  --ps-sev-4: #6b3600;
+  --ps-sev-text-light: #ffffff; /* on sev-4 only */
+  --ps-sev-text-dark: #10231a; /* on sev-0 to sev-3 */
+
+  /* Roles */
+  --ps-action: var(--ps-green-700);
+  --ps-action-hover: var(--ps-green-900);
+  --ps-on-action: #ffffff;
+  --ps-focus: #1d4e89;
+  --ps-caution: var(--ps-amber-900);
+
+  /* Type */
+  --ps-font-text: Andika, "Noto Sans", "Segoe UI", system-ui, sans-serif;
+  --ps-font-display:
+    "Bricolage Grotesque", Andika, "Segoe UI", sans-serif; /* wordmark and digits only */
+  --ps-text-xs: 0.8125rem; /* 13px: captions, meta */
+  --ps-text-sm: 0.875rem; /* 14px */
+  --ps-text-md: 1rem; /* 16px: body, inputs */
+  --ps-text-lg: 1.125rem; /* 18px: reading text on the review desk */
+  --ps-text-xl: 1.25rem; /* 20px: screen titles on a phone */
+  --ps-text-2xl: 1.75rem; /* 28px: page titles */
+  --ps-text-3xl: 2rem; /* 32px: hero lines */
+  --ps-leading-tight: 1.2;
+  --ps-leading-body: 1.5;
+
+  /* Space: 4px base */
+  --ps-space-1: 4px;
+  --ps-space-2: 8px;
+  --ps-space-3: 12px;
+  --ps-space-4: 16px;
+  --ps-space-5: 20px;
+  --ps-space-6: 24px;
+  --ps-space-8: 32px;
+  --ps-space-10: 40px;
+
+  /* Radius */
+  --ps-radius-sm: 10px;
+  --ps-radius-md: 12px; /* inputs, small buttons */
+  --ps-radius-lg: 14px; /* primary buttons, list cards */
+  --ps-radius-xl: 16px; /* cards */
+  --ps-radius-pill: 999px;
+
+  /* Sizes */
+  --ps-tap: 44px; /* smallest touch target */
+  --ps-control: 48px; /* inputs, secondary buttons */
+  --ps-control-lg: 56px; /* primary buttons */
+  --ps-band: 6px; /* the flag band */
+}
+
+/* The flag band: green and white strips across the top of each screen. */
+.ps-band {
+  height: var(--ps-band);
+  background: repeating-linear-gradient(
+    90deg,
+    var(--ps-green-500) 0 14px,
+    #ffffff 14px 22px
+  );
+}
+
+/* The weave: a quiet woven check on dark green surfaces (sidebar, hero). */
+.ps-weave {
+  background-color: var(--ps-green-900);
+  background-image:
+    linear-gradient(
+      45deg,
+      rgba(255, 255, 255, 0.06) 25%,
+      transparent 25%,
+      transparent 75%,
+      rgba(255, 255, 255, 0.06) 75%
+    ),
+    linear-gradient(
+      45deg,
+      rgba(255, 255, 255, 0.06) 25%,
+      transparent 25%,
+      transparent 75%,
+      rgba(255, 255, 255, 0.06) 75%
+    );
+  background-size: 28px 28px;
+  background-position:
+    0 0,
+    14px 14px;
+}
+
+/* Focus ring for each interactive element */
+:focus-visible {
+  outline: 3px solid var(--ps-focus);
+  outline-offset: 2px;
+}
+
+@media (prefers-reduced-motion: reduce) {
+  * {
+    animation: none !important;
+    transition: none !important;
+  }
+}

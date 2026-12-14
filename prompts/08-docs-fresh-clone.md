@@ -58,9 +58,9 @@ Generate a list of each dependency, model and dataset with its licence. Fail the
 
 Then Tofa hands the README to a person outside the team and watches without helping.
 
-## Step 7: hosted demo (only if Azure credits have landed)
+## Step 7: hosted demo on Azure (required since 10 Dec 2026)
 
-Propose the smallest deployment that serves HTTPS: the cost, the services and the teardown plan. Wait for Tofa's go-ahead before creating any cloud resource. Synthetic data only.
+The organisers now ask for a deployment URL on the hackathon's own Microsoft Azure, reached through an invitation link (`docs/ORGANISER_UPDATES.md`). Confirm with Tofa that the invitation has arrived and which services it allows. Propose the smallest deployment that serves HTTPS: the cost, the services and the teardown plan. Wait for Tofa's go-ahead before creating any cloud resource. Synthetic data only.
 
 ## Out of scope
 

@@ -1,0 +1,133 @@
+{
+  "suite": "translation",
+  "status": "ok",
+  "note": "Pidgin and English pass through untranslated, so they have no row.",
+  "seed": 20261207,
+  "git_commit": "36a306fff9b7b06fbc655e4d1013639c170757ef",
+  "models": [
+    {
+      "stage": "speech",
+      "model_id": "michaelodafe/whisper-pidgin-v1",
+      "model_version": "a27e168161a2d6f12bb3e71ad9eafcd37067872b+base.41f01f3fe87f28c78e2fbf8b568835947dd65ed9"
+    },
+    {
+      "stage": "speech",
+      "model_id": "openai/whisper-large-v3-turbo",
+      "model_version": "41f01f3fe87f28c78e2fbf8b568835947dd65ed9"
+    },
+    {
+      "stage": "speech",
+      "model_id": "hf-audio/omniasr-ctc-1b-v2",
+      "model_version": "9e5b822cfca5bdbb03d8a0d42ff736189e15f5b2"
+    },
+    {
+      "stage": "translation",
+      "model_id": "google/madlad400-3b-mt",
+      "model_version": "fa184c675da0b5c9e1c8694fccd4e12e2d422094"
+    },
+    {
+      "stage": "triage",
+      "model_id": "plainsight/tfidf-logreg-baseline",
+      "model_version": "sklearn-1.9.1+data.06ebced5792c"
+    }
+  ],
+  "hardware": {
+    "os": "Windows 11",
+    "machine": "AMD64",
+    "cpu": "Intel64 Family 6 Model 183 Stepping 1, GenuineIntel",
+    "cpu_count": 32,
+    "python": "3.15.0",
+    "gpu": "NVIDIA GeForce RTX 5070 Laptop GPU, 8151 MiB"
+  },
+  "run_seconds": 3.96,
+  "finished_at": "2026-12-13T23:48:57Z",
+  "data": {
+    "metric": "chrF++ (sacrebleu CHRF, word_order=2)",
+    "rows": [
+      {
+        "language": "ha",
+        "n_from_reference": 1,
+        "chrf_from_reference": {
+          "value": 56.366,
+          "low": 56.366,
+          "high": 56.366,
+          "n": 1
+        },
+        "n_from_speech": 2,
+        "chrf_from_speech": {
+          "value": 34.8088,
+          "low": 30.3238,
+          "high": 38.7305,
+          "n": 2
+        },
+        "n_ratings": 0,
+        "adequacy_mean": null
+      },
+      {
+        "language": "yo",
+        "n_from_reference": 2,
+        "chrf_from_reference": {
+          "value": 40.8301,
+          "low": 39.3311,
+          "high": 43.796,
+          "n": 2
+        },
+        "n_from_speech": 0,
+        "chrf_from_speech": null,
+        "n_ratings": 0,
+        "adequacy_mean": null
+      },
+      {
+        "language": "ig",
+        "n_from_reference": 2,
+        "chrf_from_reference": {
+          "value": 66.2833,
+          "low": 65.5964,
+          "high": 66.5091,
+          "n": 2
+        },
+        "n_from_speech": 0,
+        "chrf_from_speech": null,
+        "n_ratings": 0,
+        "adequacy_mean": null
+      }
+    ],
+    "cases": [
+      {
+        "clip_id": "ha-001",
+        "language": "ha",
+        "chrf": 56.36604814316695,
+        "reference": null,
+        "hypothesis": null
+      },
+      {
+        "clip_id": "yo-001",
+        "language": "yo",
+        "chrf": 43.795968384589216,
+        "reference": null,
+        "hypothesis": null
+      },
+      {
+        "clip_id": "yo-002",
+        "language": "yo",
+        "chrf": 39.33106713327811,
+        "reference": null,
+        "hypothesis": null
+      },
+      {
+        "clip_id": "ig-001",
+        "language": "ig",
+        "chrf": 65.5964309360098,
+        "reference": null,
+        "hypothesis": null
+      },
+      {
+        "clip_id": "ig-003",
+        "language": "ig",
+        "chrf": 66.50905560351785,
+        "reference": null,
+        "hypothesis": null
+      }
+    ]
+  }
+}

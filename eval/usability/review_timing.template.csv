@@ -1,0 +1,2 @@
+participant_code,report_ref,language,ai_shown,seconds,ai_category,final_category,decision
+C00,R00,en,yes,40,equipment_failure,equipment_failure,confirmed

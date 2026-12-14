@@ -1,0 +1,886 @@
+{
+  "suite": "masking",
+  "status": "ok",
+  "note": "",
+  "seed": 20261207,
+  "git_commit": "d0b08f59df46b60e69987b91be55b9ea4d0d11a4",
+  "models": [
+    {
+      "stage": "masking",
+      "model_id": "apps/api/src/services/masking.ts",
+      "model_version": "d0b08f59df46b60e69987b91be55b9ea4d0d11a4"
+    }
+  ],
+  "hardware": {
+    "os": "Windows 11",
+    "machine": "AMD64",
+    "cpu": "Intel64 Family 6 Model 183 Stepping 1, GenuineIntel",
+    "cpu_count": 32,
+    "python": "3.15.0",
+    "gpu": "NVIDIA GeForce RTX 5070 Laptop GPU, 8151 MiB"
+  },
+  "run_seconds": 0.17,
+  "finished_at": "2026-12-02T10:58:51Z",
+  "data": {
+    "cases_file": "eval/data/masking_cases.csv",
+    "by_pattern": [
+      {
+        "pattern": "bare",
+        "cases": 6,
+        "names": 6,
+        "word_precision": null,
+        "word_recall": {
+          "value": 0.0,
+          "low": 0.0,
+          "high": 0.2992,
+          "n": 9
+        },
+        "name_recall": {
+          "value": 0.0,
+          "low": 0.0,
+          "high": 0.3903,
+          "n": 6
+        },
+        "cases_without_names": 0,
+        "false_alarms": 0
+      },
+      {
+        "pattern": "introducer",
+        "cases": 10,
+        "names": 10,
+        "word_precision": {
+          "value": 1.0,
+          "low": 0.7847,
+          "high": 1.0,
+          "n": 14
+        },
+        "word_recall": {
+          "value": 1.0,
+          "low": 0.7847,
+          "high": 1.0,
+          "n": 14
+        },
+        "name_recall": {
+          "value": 1.0,
+          "low": 0.7225,
+          "high": 1.0,
+          "n": 10
+        },
+        "cases_without_names": 0,
+        "false_alarms": 0
+      },
+      {
+        "pattern": "lowercase",
+        "cases": 3,
+        "names": 3,
+        "word_precision": null,
+        "word_recall": {
+          "value": 0.0,
+          "low": 0.0,
+          "high": 0.4899,
+          "n": 4
+        },
+        "name_recall": {
+          "value": 0.0,
+          "low": 0.0,
+          "high": 0.5615,
+          "n": 3
+        },
+        "cases_without_names": 0,
+        "false_alarms": 0
+      },
+      {
+        "pattern": "negative",
+        "cases": 10,
+        "names": 0,
+        "word_precision": {
+          "value": 0.0,
+          "low": 0.0,
+          "high": 0.6576,
+          "n": 2
+        },
+        "word_recall": null,
+        "name_recall": null,
+        "cases_without_names": 10,
+        "false_alarms": 1
+      },
+      {
+        "pattern": "title",
+        "cases": 27,
+        "names": 28,
+        "word_precision": {
+          "value": 1.0,
+          "low": 0.9273,
+          "high": 1.0,
+          "n": 49
+        },
+        "word_recall": {
+          "value": 1.0,
+          "low": 0.9273,
+          "high": 1.0,
+          "n": 49
+        },
+        "name_recall": {
+          "value": 1.0,
+          "low": 0.8794,
+          "high": 1.0,
+          "n": 28
+        },
+        "cases_without_names": 0,
+        "false_alarms": 0
+      }
+    ],
+    "by_language": [
+      {
+        "language": "en",
+        "cases": 46,
+        "names": 38,
+        "word_precision": {
+          "value": 0.9636,
+          "low": 0.8723,
+          "high": 1.0,
+          "n": 46
+        },
+        "word_recall": {
+          "value": 0.8281,
+          "low": 0.6981,
+          "high": 0.9365,
+          "n": 46
+        },
+        "name_recall": {
+          "value": 0.8158,
+          "low": 0.6765,
+          "high": 0.9318,
+          "n": 46
+        },
+        "cases_without_names": 9,
+        "false_alarms": 1
+      },
+      {
+        "language": "pcm",
+        "cases": 10,
+        "names": 9,
+        "word_precision": {
+          "value": 1.0,
+          "low": 0.7225,
+          "high": 1.0,
+          "n": 10
+        },
+        "word_recall": {
+          "value": 0.8333,
+          "low": 0.5833,
+          "high": 1.0,
+          "n": 10
+        },
+        "name_recall": {
+          "value": 0.7778,
+          "low": 0.4444,
+          "high": 1.0,
+          "n": 10
+        },
+        "cases_without_names": 1,
+        "false_alarms": 0
+      }
+    ],
+    "overall": {
+      "all": "all",
+      "cases": 56,
+      "names": 47,
+      "word_precision": {
+        "value": 0.9692,
+        "low": 0.8966,
+        "high": 1.0,
+        "n": 56
+      },
+      "word_recall": {
+        "value": 0.8289,
+        "low": 0.7059,
+        "high": 0.9275,
+        "n": 56
+      },
+      "name_recall": {
+        "value": 0.8085,
+        "low": 0.6875,
+        "high": 0.9111,
+        "n": 56
+      },
+      "cases_without_names": 10,
+      "false_alarms": 1
+    },
+    "cases": [
+      {
+        "id": "m01",
+        "language": "en",
+        "pattern": "title",
+        "input": "Alhaji Garba Tanimu told the voters at the gate to go home.",
+        "masked": "Alhaji [name] told the voters at the gate to go home.",
+        "masked_words": 2,
+        "true_masked": 2,
+        "name_words": 2,
+        "names": 1,
+        "names_masked": 1
+      },
+      {
+        "id": "m02",
+        "language": "en",
+        "pattern": "title",
+        "input": "Chief Okonkwo Nnadi arrived with six men and stood beside the box.",
+        "masked": "Chief [name] arrived with six men and stood beside the box.",
+        "masked_words": 2,
+        "true_masked": 2,
+        "name_words": 2,
+        "names": 1,
+        "names_masked": 1
+      },
+      {
+        "id": "m03",
+        "language": "en",
+        "pattern": "title",
+        "input": "The presiding officer, Mrs Folake Adeyanju, asked everyone to form one line.",
+        "masked": "The presiding officer, Mrs [name], asked everyone to form one line.",
+        "masked_words": 2,
+        "true_masked": 2,
+        "name_words": 2,
+        "names": 1,
+        "names_masked": 1
+      },
+      {
+        "id": "m04",
+        "language": "en",
+        "pattern": "title",
+        "input": "Hon. Yakubu Danmasani came in a convoy and spoke to the agents.",
+        "masked": "Hon. [name] came in a convoy and spoke to the agents.",
+        "masked_words": 2,
+        "true_masked": 2,
+        "name_words": 2,
+        "names": 1,
+        "names_masked": 1
+      },
+      {
+        "id": "m05",
+        "language": "en",
+        "pattern": "title",
+        "input": "Mallam Sani said the card reader belongs to the ward office.",
+        "masked": "Mallam [name] said the card reader belongs to the ward office.",
+        "masked_words": 1,
+        "true_masked": 1,
+        "name_words": 1,
+        "names": 1,
+        "names_masked": 1
+      },
+      {
+        "id": "m06",
+        "language": "en",
+        "pattern": "title",
+        "input": "Dr Chiamaka Eze helped an elderly voter climb the stairs.",
+        "masked": "Dr [name] helped an elderly voter climb the stairs.",
+        "masked_words": 2,
+        "true_masked": 2,
+        "name_words": 2,
+        "names": 1,
+        "names_masked": 1
+      },
+      {
+        "id": "m07",
+        "language": "en",
+        "pattern": "title",
+        "input": "Pastor Femi Oladipo was asking people who they would vote for.",
+        "masked": "Pastor [name] was asking people who they would vote for.",
+        "masked_words": 2,
+        "true_masked": 2,
+        "name_words": 2,
+        "names": 1,
+        "names_masked": 1
+      },
+      {
+        "id": "m08",
+        "language": "en",
+        "pattern": "title",
+        "input": "Madam Ngozi who sells food by the gate said the officials left at noon.",
+        "masked": "Madam [name] who sells food by the gate said the officials left at noon.",
+        "masked_words": 1,
+        "true_masked": 1,
+        "name_words": 1,
+        "names": 1,
+        "names_masked": 1
+      },
+      {
+        "id": "m09",
+        "language": "en",
+        "pattern": "title",
+        "input": "Barrister Kehinde Alade argued with the officials about the result sheet.",
+        "masked": "Barrister [name] argued with the officials about the result sheet.",
+        "masked_words": 2,
+        "true_masked": 2,
+        "name_words": 2,
+        "names": 1,
+        "names_masked": 1
+      },
+      {
+        "id": "m10",
+        "language": "en",
+        "pattern": "title",
+        "input": "Mr Tunde and Mrs Aisha Lawal both said the line had not moved.",
+        "masked": "Mr [name] and Mrs [name] both said the line had not moved.",
+        "masked_words": 3,
+        "true_masked": 3,
+        "name_words": 3,
+        "names": 2,
+        "names_masked": 2
+      },
+      {
+        "id": "m11",
+        "language": "en",
+        "pattern": "title",
+        "input": "Comrade Ifeanyi Okeke was handing out money near the queue.",
+        "masked": "Comrade [name] was handing out money near the queue.",
+        "masked_words": 2,
+        "true_masked": 2,
+        "name_words": 2,
+        "names": 1,
+        "names_masked": 1
+      },
+      {
+        "id": "m12",
+        "language": "en",
+        "pattern": "title",
+        "input": "Senator Bashir Kankara sent his aides to watch the count.",
+        "masked": "Senator [name] sent his aides to watch the count.",
+        "masked_words": 2,
+        "true_masked": 2,
+        "name_words": 2,
+        "names": 1,
+        "names_masked": 1
+      },
+      {
+        "id": "m13",
+        "language": "en",
+        "pattern": "introducer",
+        "input": "A man named Danjuma Ibrahim took the box and ran towards the road.",
+        "masked": "A man named [name] took the box and ran towards the road.",
+        "masked_words": 2,
+        "true_masked": 2,
+        "name_words": 2,
+        "names": 1,
+        "names_masked": 1
+      },
+      {
+        "id": "m14",
+        "language": "en",
+        "pattern": "introducer",
+        "input": "One official called Bisi refused to let the blind voter bring a helper.",
+        "masked": "One official called [name] refused to let the blind voter bring a helper.",
+        "masked_words": 1,
+        "true_masked": 1,
+        "name_words": 1,
+        "names": 1,
+        "names_masked": 1
+      },
+      {
+        "id": "m15",
+        "language": "en",
+        "pattern": "introducer",
+        "input": "The youth leader, known as Kpakpa, threatened the observers.",
+        "masked": "The youth leader, known as [name], threatened the observers.",
+        "masked_words": 1,
+        "true_masked": 1,
+        "name_words": 1,
+        "names": 1,
+        "names_masked": 1
+      },
+      {
+        "id": "m16",
+        "language": "en",
+        "pattern": "introducer",
+        "input": "His name is Emeka Obinna and he told us to stop writing.",
+        "masked": "His name is [name] and he told us to stop writing.",
+        "masked_words": 2,
+        "true_masked": 2,
+        "name_words": 2,
+        "names": 1,
+        "names_masked": 1
+      },
+      {
+        "id": "m17",
+        "language": "en",
+        "pattern": "introducer",
+        "input": "A woman by name Halima Yusuf was turned away because her name was missing.",
+        "masked": "A woman by name [name] was turned away because her name was missing.",
+        "masked_words": 2,
+        "true_masked": 2,
+        "name_words": 2,
+        "names": 1,
+        "names_masked": 1
+      },
+      {
+        "id": "m18",
+        "language": "pcm",
+        "pattern": "title",
+        "input": "Oga Dauda carry boys come, dem dey shout for everybody.",
+        "masked": "Oga [name] carry boys come, dem dey shout for everybody.",
+        "masked_words": 1,
+        "true_masked": 1,
+        "name_words": 1,
+        "names": 1,
+        "names_masked": 1
+      },
+      {
+        "id": "m19",
+        "language": "pcm",
+        "pattern": "title",
+        "input": "Mama Titi wey dey sell water talk say officials never come since morning.",
+        "masked": "Mama [name] wey dey sell water talk say officials never come since morning.",
+        "masked_words": 1,
+        "true_masked": 1,
+        "name_words": 1,
+        "names": 1,
+        "names_masked": 1
+      },
+      {
+        "id": "m20",
+        "language": "pcm",
+        "pattern": "title",
+        "input": "Alhaja Kafayat Ogunleye dey share money for line.",
+        "masked": "Alhaja [name] dey share money for line.",
+        "masked_words": 2,
+        "true_masked": 2,
+        "name_words": 2,
+        "names": 1,
+        "names_masked": 1
+      },
+      {
+        "id": "m21",
+        "language": "pcm",
+        "pattern": "introducer",
+        "input": "One man wey dem dey call Chinedu collect the paper from the officer.",
+        "masked": "One man wey dem dey call [name] collect the paper from the officer.",
+        "masked_words": 1,
+        "true_masked": 1,
+        "name_words": 1,
+        "names": 1,
+        "names_masked": 1
+      },
+      {
+        "id": "m22",
+        "language": "pcm",
+        "pattern": "introducer",
+        "input": "The guy name na Musa Abdullahi, e dey threaten the women.",
+        "masked": "The guy name na [name], e dey threaten the women.",
+        "masked_words": 2,
+        "true_masked": 2,
+        "name_words": 2,
+        "names": 1,
+        "names_masked": 1
+      },
+      {
+        "id": "m23",
+        "language": "pcm",
+        "pattern": "title",
+        "input": "Chief Ebuka Anozie boys don block the gate.",
+        "masked": "Chief [name] boys don block the gate.",
+        "masked_words": 2,
+        "true_masked": 2,
+        "name_words": 2,
+        "names": 1,
+        "names_masked": 1
+      },
+      {
+        "id": "m24",
+        "language": "en",
+        "pattern": "title",
+        "input": "Sergeant Ali Gwadabe stood aside while the youths shouted at voters.",
+        "masked": "Sergeant [name] stood aside while the youths shouted at voters.",
+        "masked_words": 2,
+        "true_masked": 2,
+        "name_words": 2,
+        "names": 1,
+        "names_masked": 1
+      },
+      {
+        "id": "m25",
+        "language": "en",
+        "pattern": "title",
+        "input": "Prof. Adaeze Uchenna was the only one who could explain the new unit.",
+        "masked": "Prof. [name] was the only one who could explain the new unit.",
+        "masked_words": 2,
+        "true_masked": 2,
+        "name_words": 2,
+        "names": 1,
+        "names_masked": 1
+      },
+      {
+        "id": "m26",
+        "language": "en",
+        "pattern": "title",
+        "input": "Engr Olumide Bakare said the machine needs a new battery.",
+        "masked": "Engr [name] said the machine needs a new battery.",
+        "masked_words": 2,
+        "true_masked": 2,
+        "name_words": 2,
+        "names": 1,
+        "names_masked": 1
+      },
+      {
+        "id": "m27",
+        "language": "en",
+        "pattern": "title",
+        "input": "Aunty Rukayat took the old women to the front of the line.",
+        "masked": "Aunty [name] took the old women to the front of the line.",
+        "masked_words": 1,
+        "true_masked": 1,
+        "name_words": 1,
+        "names": 1,
+        "names_masked": 1
+      },
+      {
+        "id": "m28",
+        "language": "en",
+        "pattern": "title",
+        "input": "Igwe Obiora Ndukwe spoke to the crowd and asked them to stay calm.",
+        "masked": "Igwe [name] spoke to the crowd and asked them to stay calm.",
+        "masked_words": 2,
+        "true_masked": 2,
+        "name_words": 2,
+        "names": 1,
+        "names_masked": 1
+      },
+      {
+        "id": "m29",
+        "language": "en",
+        "pattern": "bare",
+        "input": "Garba told the voters to leave before the count.",
+        "masked": "Garba told the voters to leave before the count.",
+        "masked_words": 0,
+        "true_masked": 0,
+        "name_words": 1,
+        "names": 1,
+        "names_masked": 0
+      },
+      {
+        "id": "m30",
+        "language": "en",
+        "pattern": "bare",
+        "input": "I saw Uchechi Nwabia take pictures of marked ballots.",
+        "masked": "I saw Uchechi Nwabia take pictures of marked ballots.",
+        "masked_words": 0,
+        "true_masked": 0,
+        "name_words": 2,
+        "names": 1,
+        "names_masked": 0
+      },
+      {
+        "id": "m31",
+        "language": "en",
+        "pattern": "bare",
+        "input": "Funmilayo Adebayo and two others were shouting at the gate.",
+        "masked": "Funmilayo Adebayo and two others were shouting at the gate.",
+        "masked_words": 0,
+        "true_masked": 0,
+        "name_words": 2,
+        "names": 1,
+        "names_masked": 0
+      },
+      {
+        "id": "m32",
+        "language": "en",
+        "pattern": "bare",
+        "input": "The agent Yusuf kept walking into the booth.",
+        "masked": "The agent Yusuf kept walking into the booth.",
+        "masked_words": 0,
+        "true_masked": 0,
+        "name_words": 1,
+        "names": 1,
+        "names_masked": 0
+      },
+      {
+        "id": "m33",
+        "language": "pcm",
+        "pattern": "bare",
+        "input": "Segun dey collect money from people for line.",
+        "masked": "Segun dey collect money from people for line.",
+        "masked_words": 0,
+        "true_masked": 0,
+        "name_words": 1,
+        "names": 1,
+        "names_masked": 0
+      },
+      {
+        "id": "m34",
+        "language": "en",
+        "pattern": "lowercase",
+        "input": "the man was alhaji garba tanimu and he told us to go home",
+        "masked": "the man was alhaji garba tanimu and he told us to go home",
+        "masked_words": 0,
+        "true_masked": 0,
+        "name_words": 2,
+        "names": 1,
+        "names_masked": 0
+      },
+      {
+        "id": "m35",
+        "language": "en",
+        "pattern": "lowercase",
+        "input": "one official called bisi refused to help",
+        "masked": "one official called bisi refused to help",
+        "masked_words": 0,
+        "true_masked": 0,
+        "name_words": 1,
+        "names": 1,
+        "names_masked": 0
+      },
+      {
+        "id": "m36",
+        "language": "pcm",
+        "pattern": "lowercase",
+        "input": "oga dauda carry boys come",
+        "masked": "oga dauda carry boys come",
+        "masked_words": 0,
+        "true_masked": 0,
+        "name_words": 1,
+        "names": 1,
+        "names_masked": 0
+      },
+      {
+        "id": "m37",
+        "language": "en",
+        "pattern": "title",
+        "input": "Mr. Ade-Bello Ajayi said the forms were missing.",
+        "masked": "Mr. [name] said the forms were missing.",
+        "masked_words": 2,
+        "true_masked": 2,
+        "name_words": 2,
+        "names": 1,
+        "names_masked": 1
+      },
+      {
+        "id": "m38",
+        "language": "en",
+        "pattern": "title",
+        "input": "Hajiya Zainab Mohammed asked why the women's line was not moving.",
+        "masked": "Hajiya [name] asked why the women's line was not moving.",
+        "masked_words": 2,
+        "true_masked": 2,
+        "name_words": 2,
+        "names": 1,
+        "names_masked": 1
+      },
+      {
+        "id": "m39",
+        "language": "en",
+        "pattern": "introducer",
+        "input": "They said the ringleader is called Tanko, and he has a gun.",
+        "masked": "They said the ringleader is called [name], and he has a gun.",
+        "masked_words": 1,
+        "true_masked": 1,
+        "name_words": 1,
+        "names": 1,
+        "names_masked": 1
+      },
+      {
+        "id": "m40",
+        "language": "en",
+        "pattern": "title",
+        "input": "Chief Emeka Odinaka's men are blocking the road.",
+        "masked": "Chief [name] men are blocking the road.",
+        "masked_words": 2,
+        "true_masked": 2,
+        "name_words": 2,
+        "names": 1,
+        "names_masked": 1
+      },
+      {
+        "id": "m41",
+        "language": "en",
+        "pattern": "negative",
+        "input": "The presiding officer said the card reader was working again by ten.",
+        "masked": "The presiding officer said the card reader was working again by ten.",
+        "masked_words": 0,
+        "true_masked": 0,
+        "name_words": 0,
+        "names": 0,
+        "names_masked": 0
+      },
+      {
+        "id": "m42",
+        "language": "en",
+        "pattern": "negative",
+        "input": "Agents of Party A and Party B both signed the result sheet.",
+        "masked": "Agents of Party A and Party B both signed the result sheet.",
+        "masked_words": 0,
+        "true_masked": 0,
+        "name_words": 0,
+        "names": 0,
+        "names_masked": 0
+      },
+      {
+        "id": "m43",
+        "language": "en",
+        "pattern": "negative",
+        "input": "The Chief Electoral Officer's guidelines were pasted on the wall.",
+        "masked": "The Chief [name] guidelines were pasted on the wall.",
+        "masked_words": 2,
+        "true_masked": 0,
+        "name_words": 0,
+        "names": 0,
+        "names_masked": 0
+      },
+      {
+        "id": "m44",
+        "language": "en",
+        "pattern": "negative",
+        "input": "Officer In Charge of the unit asked people to stay calm.",
+        "masked": "Officer In Charge of the unit asked people to stay calm.",
+        "masked_words": 0,
+        "true_masked": 0,
+        "name_words": 0,
+        "names": 0,
+        "names_masked": 0
+      },
+      {
+        "id": "m45",
+        "language": "en",
+        "pattern": "negative",
+        "input": "Mr and Mrs were the only titles on the form, which confused older voters.",
+        "masked": "Mr and Mrs were the only titles on the form, which confused older voters.",
+        "masked_words": 0,
+        "true_masked": 0,
+        "name_words": 0,
+        "names": 0,
+        "names_masked": 0
+      },
+      {
+        "id": "m46",
+        "language": "en",
+        "pattern": "negative",
+        "input": "People from Kano Road and Sabon Gari came to vote here.",
+        "masked": "People from Kano Road and Sabon Gari came to vote here.",
+        "masked_words": 0,
+        "true_masked": 0,
+        "name_words": 0,
+        "names": 0,
+        "names_masked": 0
+      },
+      {
+        "id": "m47",
+        "language": "pcm",
+        "pattern": "negative",
+        "input": "The officials don come, everything dey go well.",
+        "masked": "The officials don come, everything dey go well.",
+        "masked_words": 0,
+        "true_masked": 0,
+        "name_words": 0,
+        "names": 0,
+        "names_masked": 0
+      },
+      {
+        "id": "m48",
+        "language": "en",
+        "pattern": "negative",
+        "input": "The ward banner was missing and voters could not find the unit.",
+        "masked": "The ward banner was missing and voters could not find the unit.",
+        "masked_words": 0,
+        "true_masked": 0,
+        "name_words": 0,
+        "names": 0,
+        "names_masked": 0
+      },
+      {
+        "id": "m49",
+        "language": "en",
+        "pattern": "negative",
+        "input": "Doctor said the woman who fainted needs water and shade.",
+        "masked": "Doctor said the woman who fainted needs water and shade.",
+        "masked_words": 0,
+        "true_masked": 0,
+        "name_words": 0,
+        "names": 0,
+        "names_masked": 0
+      },
+      {
+        "id": "m50",
+        "language": "en",
+        "pattern": "negative",
+        "input": "Madam, the line is very long and no one is in charge.",
+        "masked": "Madam, the line is very long and no one is in charge.",
+        "masked_words": 0,
+        "true_masked": 0,
+        "name_words": 0,
+        "names": 0,
+        "names_masked": 0
+      },
+      {
+        "id": "m51",
+        "language": "en",
+        "pattern": "title",
+        "input": "Dr. Kunle said that he had seen the box opened.",
+        "masked": "Dr. [name] said that he had seen the box opened.",
+        "masked_words": 1,
+        "true_masked": 1,
+        "name_words": 1,
+        "names": 1,
+        "names_masked": 1
+      },
+      {
+        "id": "m52",
+        "language": "en",
+        "pattern": "title",
+        "input": "Rev. Ikenna Udeh prayed with the voters while they waited.",
+        "masked": "Rev. [name] prayed with the voters while they waited.",
+        "masked_words": 2,
+        "true_masked": 2,
+        "name_words": 2,
+        "names": 1,
+        "names_masked": 1
+      },
+      {
+        "id": "m53",
+        "language": "en",
+        "pattern": "introducer",
+        "input": "There was a policeman named Abba who sent the thugs away.",
+        "masked": "There was a policeman named [name] who sent the thugs away.",
+        "masked_words": 1,
+        "true_masked": 1,
+        "name_words": 1,
+        "names": 1,
+        "names_masked": 1
+      },
+      {
+        "id": "m54",
+        "language": "pcm",
+        "pattern": "introducer",
+        "input": "Na one woman wey dem dey call Iya Basira dey cook for the officials.",
+        "masked": "Na one woman wey dem dey call Iya [name] dey cook for the officials.",
+        "masked_words": 1,
+        "true_masked": 1,
+        "name_words": 1,
+        "names": 1,
+        "names_masked": 1
+      },
+      {
+        "id": "m55",
+        "language": "en",
+        "pattern": "title",
+        "input": "Inspector Hadiza Lankwa told the crowd to step back from the table.",
+        "masked": "Inspector [name] told the crowd to step back from the table.",
+        "masked_words": 2,
+        "true_masked": 2,
+        "name_words": 2,
+        "names": 1,
+        "names_masked": 1
+      },
+      {
+        "id": "m56",
+        "language": "en",
+        "pattern": "bare",
+        "input": "Everyone knows Ibrahim Wakili paid the boys who scattered the line.",
+        "masked": "Everyone knows Ibrahim Wakili paid the boys who scattered the line.",
+        "masked_words": 0,
+        "true_masked": 0,
+        "name_words": 2,
+        "names": 1,
+        "names_masked": 0
+      }
+    ],
+    "testset_rows_mentioning_a_person": 0
+  }
+}

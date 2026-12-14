@@ -1,0 +1,425 @@
+{
+  "requirements_sha256": "67e2afe8d1379c8b9c1ddb284b776119d8f4a9ccee7766e544cfcbbb3b835bf3",
+  "packages": [
+    {
+      "name": "accelerate",
+      "version": "1.16.0",
+      "licence": "Apache Software License",
+      "direct": false
+    },
+    {
+      "name": "annotated-doc",
+      "version": "0.0.7",
+      "licence": "MIT",
+      "direct": false
+    },
+    {
+      "name": "annotated-types",
+      "version": "0.8.0",
+      "licence": "MIT",
+      "direct": false
+    },
+    {
+      "name": "anyio",
+      "version": "4.16.0",
+      "licence": "MIT",
+      "direct": false
+    },
+    {
+      "name": "bitsandbytes",
+      "version": "0.50.2",
+      "licence": "MIT",
+      "direct": true
+    },
+    {
+      "name": "certifi",
+      "version": "2026.11.20",
+      "licence": "Mozilla Public License 2.0 (MPL 2.0)",
+      "direct": false
+    },
+    {
+      "name": "cffi",
+      "version": "2.1.1",
+      "licence": "MIT-0",
+      "direct": false
+    },
+    {
+      "name": "click",
+      "version": "8.5.1",
+      "licence": "BSD-3-Clause",
+      "direct": false
+    },
+    {
+      "name": "cloudpickle",
+      "version": "3.1.3",
+      "licence": "BSD-3-Clause",
+      "direct": false
+    },
+    {
+      "name": "colorama",
+      "version": "0.4.6",
+      "licence": "BSD License",
+      "direct": false
+    },
+    {
+      "name": "cryptography",
+      "version": "51.0.0",
+      "licence": "Apache-2.0 OR BSD-3-Clause",
+      "direct": true
+    },
+    {
+      "name": "fastapi",
+      "version": "0.165.0",
+      "licence": "MIT",
+      "direct": true
+    },
+    {
+      "name": "filelock",
+      "version": "4.2.4",
+      "licence": "MIT",
+      "direct": false
+    },
+    {
+      "name": "fsspec",
+      "version": "2026.9.0",
+      "licence": "BSD-3-Clause",
+      "direct": false
+    },
+    {
+      "name": "h11",
+      "version": "0.16.0",
+      "licence": "MIT License",
+      "direct": false
+    },
+    {
+      "name": "hf-xet",
+      "version": "1.8.0",
+      "licence": "Apache-2.0",
+      "direct": false
+    },
+    {
+      "name": "httpcore",
+      "version": "1.0.9",
+      "licence": "BSD-3-Clause",
+      "direct": false
+    },
+    {
+      "name": "httpcore2",
+      "version": "2.17.0",
+      "licence": "BSD-3-Clause",
+      "direct": false
+    },
+    {
+      "name": "httpx",
+      "version": "0.29.0",
+      "licence": "BSD-3-Clause",
+      "direct": true
+    },
+    {
+      "name": "httpx2",
+      "version": "2.17.0",
+      "licence": "BSD-3-Clause",
+      "direct": false
+    },
+    {
+      "name": "huggingface-hub",
+      "version": "2.5.0",
+      "licence": "Apache Software License",
+      "direct": true
+    },
+    {
+      "name": "idna",
+      "version": "3.20",
+      "licence": "BSD-3-Clause",
+      "direct": false
+    },
+    {
+      "name": "iniconfig",
+      "version": "2.3.1",
+      "licence": "MIT",
+      "direct": false
+    },
+    {
+      "name": "jinja2",
+      "version": "3.1.6",
+      "licence": "BSD License",
+      "direct": false
+    },
+    {
+      "name": "joblib",
+      "version": "1.6.0",
+      "licence": "BSD-3-Clause",
+      "direct": false
+    },
+    {
+      "name": "lxml",
+      "version": "6.2.1",
+      "licence": "BSD-3-Clause",
+      "direct": false
+    },
+    {
+      "name": "markdown-it-py",
+      "version": "4.3.0",
+      "licence": "MIT License",
+      "direct": false
+    },
+    {
+      "name": "markupsafe",
+      "version": "2.1.5",
+      "licence": "BSD License",
+      "direct": false
+    },
+    {
+      "name": "mdurl",
+      "version": "0.1.2",
+      "licence": "MIT License",
+      "direct": false
+    },
+    {
+      "name": "mpmath",
+      "version": "1.3.0",
+      "licence": "BSD License",
+      "direct": false
+    },
+    {
+      "name": "narwhals",
+      "version": "2.30.0",
+      "licence": "MIT",
+      "direct": false
+    },
+    {
+      "name": "networkx",
+      "version": "3.7",
+      "licence": "BSD-3-Clause",
+      "direct": false
+    },
+    {
+      "name": "numpy",
+      "version": "2.5.5",
+      "licence": "BSD-3-Clause AND 0BSD AND MIT AND Zlib AND CC0-1.0",
+      "direct": true
+    },
+    {
+      "name": "opentelemetry-api",
+      "version": "1.45.2",
+      "licence": "Apache-2.0",
+      "direct": false
+    },
+    {
+      "name": "packaging",
+      "version": "26.4",
+      "licence": "Apache-2.0 OR BSD-2-Clause",
+      "direct": false
+    },
+    {
+      "name": "peft",
+      "version": "0.22.0",
+      "licence": "Apache Software License",
+      "direct": true
+    },
+    {
+      "name": "pluggy",
+      "version": "1.7.0",
+      "licence": "MIT License",
+      "direct": false
+    },
+    {
+      "name": "portalocker",
+      "version": "4.4.2",
+      "licence": "BSD-3-Clause",
+      "direct": false
+    },
+    {
+      "name": "psutil",
+      "version": "7.2.2",
+      "licence": "BSD-3-Clause",
+      "direct": false
+    },
+    {
+      "name": "pyarrow",
+      "version": "26.0.1",
+      "licence": "Apache-2.0",
+      "direct": true
+    },
+    {
+      "name": "pycparser",
+      "version": "3.12",
+      "licence": "BSD-3-Clause",
+      "direct": false
+    },
+    {
+      "name": "pydantic",
+      "version": "2.14.4",
+      "licence": "MIT",
+      "direct": false
+    },
+    {
+      "name": "pydantic-core",
+      "version": "2.50.5",
+      "licence": "MIT",
+      "direct": false
+    },
+    {
+      "name": "pygments",
+      "version": "2.21.0",
+      "licence": "BSD-2-Clause",
+      "direct": false
+    },
+    {
+      "name": "pytest",
+      "version": "9.2.0",
+      "licence": "MIT",
+      "direct": true
+    },
+    {
+      "name": "python-multipart",
+      "version": "0.0.34",
+      "licence": "Apache-2.0",
+      "direct": true
+    },
+    {
+      "name": "pyyaml",
+      "version": "6.0.4",
+      "licence": "MIT License",
+      "direct": false
+    },
+    {
+      "name": "regex",
+      "version": "2026.11.30",
+      "licence": "Apache-2.0 AND CNRI-Python",
+      "direct": false
+    },
+    {
+      "name": "rich",
+      "version": "15.0.0",
+      "licence": "MIT License",
+      "direct": false
+    },
+    {
+      "name": "ruff",
+      "version": "0.17.6",
+      "licence": "MIT",
+      "direct": true
+    },
+    {
+      "name": "sacrebleu",
+      "version": "2.6.0",
+      "licence": "Apache-2.0",
+      "direct": true
+    },
+    {
+      "name": "safetensors",
+      "version": "0.8.0",
+      "licence": "Apache Software License",
+      "direct": true
+    },
+    {
+      "name": "scikit-learn",
+      "version": "1.9.1",
+      "licence": "BSD-3-Clause",
+      "direct": true
+    },
+    {
+      "name": "scipy",
+      "version": "1.18.1",
+      "licence": "BSD License",
+      "direct": false
+    },
+    {
+      "name": "sentencepiece",
+      "version": "0.2.3",
+      "licence": "Apache-2.0",
+      "direct": true
+    },
+    {
+      "name": "setuptools",
+      "version": "78.1.0",
+      "licence": "MIT License",
+      "direct": false
+    },
+    {
+      "name": "shellingham",
+      "version": "1.5.4",
+      "licence": "ISC License (ISCL)",
+      "direct": false
+    },
+    {
+      "name": "starlette",
+      "version": "1.10.0",
+      "licence": "BSD-3-Clause",
+      "direct": false
+    },
+    {
+      "name": "sympy",
+      "version": "1.14.0",
+      "licence": "BSD License",
+      "direct": false
+    },
+    {
+      "name": "tabulate",
+      "version": "0.10.0",
+      "licence": "MIT",
+      "direct": false
+    },
+    {
+      "name": "threadpoolctl",
+      "version": "3.8.0",
+      "licence": "BSD-3-Clause",
+      "direct": false
+    },
+    {
+      "name": "tokenizers",
+      "version": "0.23.3",
+      "licence": "Apache Software License",
+      "direct": true
+    },
+    {
+      "name": "torch",
+      "version": "2.14.1+cu130",
+      "licence": "Apache-2.0 AND Apache-2.0 WITH LLVM-exception AND BSD-2-Clause AND BSD-3-Clause AND BSL-1.0 AND MIT",
+      "direct": true
+    },
+    {
+      "name": "tqdm",
+      "version": "4.70.1",
+      "licence": "MPL-2.0 AND MIT",
+      "direct": false
+    },
+    {
+      "name": "transformers",
+      "version": "5.24.1",
+      "licence": "Apache 2.0 License",
+      "direct": true
+    },
+    {
+      "name": "truststore",
+      "version": "0.10.5",
+      "licence": "MIT",
+      "direct": false
+    },
+    {
+      "name": "typer",
+      "version": "0.29.3",
+      "licence": "MIT",
+      "direct": false
+    },
+    {
+      "name": "typing-extensions",
+      "version": "4.16.0",
+      "licence": "PSF-2.0",
+      "direct": false
+    },
+    {
+      "name": "typing-inspection",
+      "version": "0.4.5",
+      "licence": "MIT",
+      "direct": false
+    },
+    {
+      "name": "uvicorn",
+      "version": "0.55.0",
+      "licence": "BSD-3-Clause",
+      "direct": true
+    }
+  ]
+}

@@ -3,7 +3,7 @@
 **When:** Sat 12 Dec 2026. **Branch:** `chore/09-submission`.
 **Done when:** each submission item sits in the repo or the form draft, and a gap report says so item by item.
 
-**Revise before running.** Re-read the organisers' general rules, onboarding guide and Slack for the final submission instructions, the deadline time and the form. Their word beats this file.
+**Revise before running.** Re-read the organisers' general rules, onboarding guide and Slack for the final submission instructions, the deadline time and the form. Their word beats this file. Read `docs/ORGANISER_UPDATES.md` first: since 10 Dec the submission needs an Azure deployment URL alongside the repository URL, so add that URL to the items you audit.
 
 ## Goal
 
@@ -76,4 +76,4 @@ Anything that needs a judgment call on what to publish.
 
 ## Finish
 
-Final log entry. Remind Tofa: submit on Sun 13 Dec before noon WAT, confirm receipt with the organisers, and keep the laptop setup untouched until Demo Day ends.
+Final log entry. Remind Tofa: submit the Azure deployment URL and the repository URL on Sun 13 Dec (official deadline: Mon 14 Dec 2026, 12:00 noon, WAT assumed), confirm receipt with the organisers, and keep the laptop setup and the Azure deployment untouched until the Grand Finale on Sat 19 Dec ends.

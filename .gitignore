@@ -38,6 +38,8 @@ models/
 # to publication (see data/testset/README.md)
 data/testset/audio/
 eval/**/audio/
+# Benchmark clips and their reference transcripts stay on the machine
+eval/stt-bench/clips/
 *.wav
 *.webm
 *.mp3

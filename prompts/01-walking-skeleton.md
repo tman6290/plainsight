@@ -1,7 +1,7 @@
 # Prompt 01: Walking skeleton
 
 **When:** Sat 28 to Sun 29 Nov 2026. **Branch:** `feat/01-walking-skeleton`.
-**Done when:** a report recorded or typed on an Android phone shows on the dashboard. No AI yet.
+**Done when:** a report recorded or typed on Tofa's iPhone shows on the dashboard. No AI yet.
 
 ## Goal
 
@@ -9,7 +9,7 @@ Build the thinnest slice that crosses each layer: the observer app files a repor
 
 ## Read first
 
-`CLAUDE.md`, `docs/ARCHITECTURE.md` (sections 2 and 3), `docs/RED_LINES.md`.
+`CLAUDE.md`, `docs/ARCHITECTURE.md` (sections 2 and 3), `docs/RED_LINES.md`, `docs/IOS_NOTES.md`.
 
 ## Design and security
 
@@ -25,7 +25,7 @@ node -v ; npm -v ; git --version ; docker --version ; docker compose version
 python --version ; nvidia-smi ; adb version ; ffmpeg -version
 ```
 
-Node LTS, npm, Git and Docker Desktop are required today. Python, `nvidia-smi` and `ffmpeg` matter from prompt 02. `adb` matters for phone testing. Install nothing without Tofa's say; suggest the `winget` command for each gap.
+Node LTS, npm, Git and Docker Desktop are required today. Python, `nvidia-smi` and `ffmpeg` matter from prompt 02. `adb` matters only for a borrowed Android phone; Tofa tests on an iPhone. Install nothing without Tofa's say; suggest the `winget` command for each gap.
 
 ## Step 1: repository
 
@@ -85,7 +85,7 @@ Three screens:
 
 Details:
 
-- Record with `MediaRecorder`: mono, about 24 kbps, 120 seconds at most. Pick the MIME type with `MediaRecorder.isTypeSupported`.
+- Record with `MediaRecorder`: mono, about 24 kbps, 120 seconds at most. Pick the MIME type with `MediaRecorder.isTypeSupported`, WebM first and MP4 second. Safari on Tofa's iPhone records `audio/mp4`. Start recording and playback from a tap.
 - Send through one `outbox` module. Today it posts at once. Prompt 04 swaps in the offline queue behind the same interface.
 - Request no location permission. Add no analytics and no third-party script.
 - Each string goes through a message catalogue (English only today).
@@ -98,12 +98,14 @@ React with Vite and TypeScript on port 5174. One page in the `dashboard-02-queue
 
 ## Step 8: test on a phone
 
-Microphone capture needs a secure context. `http://192.168.x.x` fails. Two routes:
+Microphone capture needs a secure context. `http://192.168.x.x` fails. Tofa's phone is an iPhone, so `adb` cannot help.
 
-- **Daily work, Android over USB.** Enable USB debugging, run `adb reverse tcp:5173 tcp:5173`, open `http://localhost:5173` in Chrome on the phone. Chrome treats `localhost` as secure.
-- **Real network (needed for the offline demo in prompt 04).** An HTTPS tunnel to port 5173. Ask Tofa before installing a tunnel client. The tunnel exposes the dev server to the internet: synthetic data only, and close it after the test.
+- **iPhone (the default).** Open an HTTPS tunnel to port 5173 and add its host to Vite's `server.allowedHosts`. Tofa opens the tunnel URL in Safari. Ask him before installing a tunnel client. The tunnel exposes the dev server to the internet: synthetic data only, and close it after the test. `docs/IOS_NOTES.md`, section 2, has a private alternative with a local certificate.
+- **Android, if the team borrows one.** Enable USB debugging, run `adb reverse tcp:5173 tcp:5173`, open `http://localhost:5173` in Chrome on the phone. Chrome treats `localhost` as secure.
 
-Walk Tofa through the USB route and wait while he tests.
+Use `100dvh` for full-height screens, `viewport-fit=cover` with safe-area padding, and 16 px input text, so Safari neither hides the bottom navigation nor zooms on focus.
+
+Walk Tofa through the iPhone route and wait while he tests.
 
 ## Out of scope
 
@@ -116,7 +118,7 @@ Run each one and paste the result.
 1. `docker compose up -d db` reports a healthy database.
 2. `npm run db:migrate` then `npm run db:seed` loads 900 polling units.
 3. `npm test`, `npm run lint` and `npm run typecheck` pass. Tests cover: canonical JSON against RFC 8785 vectors, the payload schema, report creation, the duplicate rule (same id twice gives one row; same id with a changed payload gives 409), the audio hash mismatch.
-4. On Tofa's Android phone: pick a unit, record 10 seconds, submit. The dashboard shows the report within 5 seconds and plays the audio.
+4. On Tofa's iPhone, in Safari, through the HTTPS tunnel: pick a unit, record 10 seconds, submit. The dashboard shows the report within 5 seconds and plays the audio (an `audio/mp4` clip). Note the iOS version in the test log in `docs/IOS_NOTES.md`.
 5. A typed report works the same way.
 6. Schema review: no column holds an observer's name, phone number, email, IP address or coordinates.
 7. `README.md` quick start matches the commands that worked.

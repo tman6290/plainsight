@@ -1,0 +1,30 @@
+{
+  "schema_version": 1,
+  "model_key": "m2m100-418m",
+  "model_id": "facebook/m2m100_418M",
+  "model_version": "ae6407352f7f86e328c0f0678d466fc4246e78b3",
+  "licence": "MIT",
+  "language": "ig",
+  "device": "cuda",
+  "sentences": 100,
+  "load_seconds": 8.07,
+  "inputs": {
+    "clean": {
+      "chrf_pp": 28.76,
+      "chrf_pp_low": 26.99,
+      "chrf_pp_high": 30.54,
+      "bleu": 7.11,
+      "empty_outputs": 0,
+      "seconds_per_sentence": 0.634
+    },
+    "asr": {
+      "chrf_pp": 19.82,
+      "chrf_pp_low": 18.25,
+      "chrf_pp_high": 21.29,
+      "bleu": 1.71,
+      "empty_outputs": 0,
+      "seconds_per_sentence": 0.637
+    }
+  },
+  "peak_vram_mb": 1097
+}

@@ -1,0 +1,180 @@
+{
+  "note": "Read by scripts/licence-audit.mjs. Models, datasets, fonts and tools are entered by hand from the model and dataset cards (eval/bakeoff/CANDIDATES.md, docs/MODEL_CARD.md). npm and Python packages are read from the lockfile and from package metadata.",
+  "allowed": [
+    "MIT",
+    "MIT-0",
+    "Apache-2.0",
+    "BSD-2-Clause",
+    "BSD-3-Clause",
+    "ISC",
+    "0BSD",
+    "BlueOak-1.0.0",
+    "PSF-2.0",
+    "Python-2.0",
+    "CNRI-Python",
+    "Unlicense",
+    "CC0-1.0",
+    "CC-BY-4.0",
+    "OFL-1.1",
+    "PostgreSQL",
+    "Zlib",
+    "HPND"
+  ],
+  "npmExceptions": {
+    "busboy": {
+      "licence": "MIT",
+      "reason": "The package.json has no licence field. The package's LICENSE file holds the MIT text. Arrives with multer."
+    },
+    "streamsearch": {
+      "licence": "MIT",
+      "reason": "The package.json has no licence field. The package's LICENSE file holds the MIT text. Arrives with multer."
+    },
+    "lightningcss": {
+      "licence": "MPL-2.0",
+      "reason": "Build-time part of Vite. Used unmodified and not shipped to users. Decision of 30 Nov 2026."
+    }
+  },
+  "pythonExceptions": {
+    "tqdm": {
+      "licence": "MPL-2.0 AND MIT",
+      "reason": "Arrives with transformers and huggingface_hub. Used unmodified. Decision of 1 Dec 2026."
+    },
+    "certifi": {
+      "licence": "MPL-2.0",
+      "reason": "A list of certificate authorities, used unmodified by the HTTP client that downloads model weights."
+    }
+  },
+  "models": [
+    {
+      "name": "Meta Omnilingual ASR, CTC 1B (Hausa, Yorùbá, Igbo; GPU mode)",
+      "source": "hf-audio/omniasr-ctc-1b-v2",
+      "licence": "Apache-2.0",
+      "use": "Shipped, downloaded at first start"
+    },
+    {
+      "name": "Meta Omnilingual ASR, CTC 300M (Hausa, Yorùbá, Igbo; CPU mode)",
+      "source": "hf-audio/omniasr-ctc-300m-v2",
+      "licence": "Apache-2.0",
+      "use": "Shipped, downloaded at first start"
+    },
+    {
+      "name": "Whisper large-v3-turbo (English; base of the Pidgin adapter)",
+      "source": "openai/whisper-large-v3-turbo",
+      "licence": "MIT",
+      "use": "Shipped, downloaded at first start"
+    },
+    {
+      "name": "whisper-pidgin-v1, LoRA adapter (Nigerian Pidgin)",
+      "source": "michaelodafe/whisper-pidgin-v1",
+      "licence": "MIT",
+      "use": "Shipped, downloaded at first start"
+    },
+    {
+      "name": "MADLAD-400 3B (translation; GPU mode)",
+      "source": "google/madlad400-3b-mt",
+      "licence": "Apache-2.0",
+      "use": "Shipped, downloaded at first start"
+    },
+    {
+      "name": "M2M100 418M (translation; CPU mode)",
+      "source": "facebook/m2m100_418M",
+      "licence": "MIT",
+      "use": "Shipped, downloaded at first start"
+    },
+    {
+      "name": "Whisper large-v3",
+      "source": "openai/whisper-large-v3",
+      "licence": "Apache-2.0",
+      "use": "Bake-off only"
+    },
+    {
+      "name": "obum-whisper-medium-nigerian-pidgin",
+      "source": "Mansa-Labs/obum-whisper-medium-nigerian-pidgin",
+      "licence": "CC-BY-4.0",
+      "use": "Bake-off only"
+    },
+    {
+      "name": "Qwen2.5 0.5B and 1.5B Instruct",
+      "source": "Qwen/Qwen2.5-0.5B-Instruct, Qwen/Qwen2.5-1.5B-Instruct",
+      "licence": "Apache-2.0",
+      "use": "Triage comparison only; switched off"
+    },
+    {
+      "name": "OPUS-MT ha-en, yo-en, ig-en",
+      "source": "Helsinki-NLP/opus-mt-ha-en, -yo-en, -ig-en",
+      "licence": "Apache-2.0",
+      "use": "Translation comparison only; not shipped (training-data licence not verified)"
+    }
+  ],
+  "datasets": [
+    {
+      "name": "#AI4Elections synthetic starter pack (polling units, incident reports, logistics)",
+      "source": "Rise Networks, organisers' repository at commit 47ea94a; copied to data/starter",
+      "licence": "CC-BY-4.0",
+      "use": "Polling unit list, triage training data, demo data"
+    },
+    {
+      "name": "FLEURS (Hausa, Yorùbá, Igbo, American English test clips)",
+      "source": "google/fleurs",
+      "licence": "CC-BY-4.0",
+      "use": "Scoring only; no clip or sentence in the repository"
+    },
+    {
+      "name": "Nigerian Pidgin ASR corpus 1.0",
+      "source": "asr-nigerian-pidgin/nigerian-pidgin-1.0",
+      "licence": "CC-BY-4.0",
+      "use": "Scoring only; no clip or sentence in the repository"
+    }
+  ],
+  "fonts": [
+    {
+      "name": "Andika",
+      "source": "SIL International, through @fontsource/andika 5.3.0",
+      "licence": "OFL-1.1",
+      "use": "Shipped in both front ends"
+    },
+    {
+      "name": "Bricolage Grotesque",
+      "source": "Through @fontsource/bricolage-grotesque 5.3.0",
+      "licence": "OFL-1.1",
+      "use": "Shipped in both front ends"
+    }
+  ],
+  "tools": [
+    {
+      "name": "ffmpeg and ffprobe",
+      "licence": "LGPL-2.1-or-later, with GPL parts in distribution builds",
+      "use": "Installed on the machine or in the container image from the distribution's package. Run as a separate program to measure and decode recordings. Not linked into the code, not modified, and not copied into this repository."
+    },
+    {
+      "name": "PostgreSQL 17 with pgvector",
+      "licence": "PostgreSQL",
+      "use": "Database, from the pgvector/pgvector container image"
+    },
+    {
+      "name": "nginx",
+      "licence": "BSD-2-Clause",
+      "use": "Web server, from the nginxinc/nginx-unprivileged container image"
+    },
+    {
+      "name": "Node.js",
+      "licence": "MIT",
+      "use": "Runtime, from the node container image or installed on the machine"
+    },
+    {
+      "name": "Python",
+      "licence": "PSF-2.0",
+      "use": "Runtime of the model service"
+    },
+    {
+      "name": "axe-core, playwright-core, lighthouse",
+      "licence": "MPL-2.0 (axe-core), Apache-2.0 (the other two)",
+      "use": "Design audit only. Installed by hand into var/evaltools, which git ignores. Never in package.json and never shipped."
+    },
+    {
+      "name": "NVIDIA CUDA runtime libraries",
+      "licence": "NVIDIA's own licence terms (not open source)",
+      "use": "Installed beside PyTorch only when the model service image is built for a GPU on Linux (docker-compose.gpu.yml). The default CPU build installs none. On Windows the GPU build of PyTorch bundles them."
+    }
+  ]
+}

@@ -1,0 +1,141 @@
+text,category
+"The ballot papers got here two hours after voting should have started.",logistics_delay
+"Officials only arrived at ten o'clock, people have been waiting since morning.",logistics_delay
+"Result sheets are missing from the materials delivered to this unit.",logistics_delay
+"Voting has not started because the ballot boxes have not come.",logistics_delay
+"The van bringing the election materials broke down, so everything is late.",logistics_delay
+"We are still waiting for the presiding officer, nobody has come to open the unit.",logistics_delay
+"Materials were incomplete, there was no ink pad and no stamp.",logistics_delay
+"Polling started late because the staff came late.",logistics_delay
+"The unit ran out of ballot papers before noon and more have not arrived.",logistics_delay
+"Sensitive materials were delivered at 11 am instead of 8 am.",logistics_delay
+"No official is here yet and no materials either.",logistics_delay
+"Late arrival of materials, accreditation began three hours behind schedule.",logistics_delay
+"They brought the wrong register so we are waiting for the right one.",logistics_delay
+"The voting cubicles were not delivered, officials are improvising.",logistics_delay
+"Materials never reach here on time, voting start late well well.",logistics_delay
+"The officials never come since morning, people just dey wait.",logistics_delay
+"Ballot paper don finish and dem never bring another one.",logistics_delay
+"Na around eleven dem bring the materials, everything late.",logistics_delay
+"Dem no bring the result sheet join the materials.",logistics_delay
+"Voting never start because the box never land.",logistics_delay
+"The accreditation machine keeps going off and cannot read fingerprints.",equipment_failure
+"The card reader stopped working after about twenty voters.",equipment_failure
+"The machine battery is dead and there is no spare.",equipment_failure
+"The device is not recognising voters' cards, officials are stuck.",equipment_failure
+"The verification machine freezes each time they try to use it.",equipment_failure
+"The machine cannot upload, it shows an error on the screen.",equipment_failure
+"Accreditation has stopped because the device failed.",equipment_failure
+"The scanner is faulty and a technician has been called.",equipment_failure
+"The fingerprint reader rejects almost everybody.",equipment_failure
+"The machine overheated and shut down, voting is on hold.",equipment_failure
+"The device would not turn on this morning.",equipment_failure
+"The machine malfunctioned twice and had to be restarted.",equipment_failure
+"The equipment for checking voters is broken.",equipment_failure
+"The printer for the result sheet is not working.",equipment_failure
+"The machine no dey work at all, e just dey off.",equipment_failure
+"The card reader don spoil, dem no fit accredit anybody.",equipment_failure
+"Battery don die for the machine and dem no get another one.",equipment_failure
+"The machine no gree read people finger.",equipment_failure
+"The machine dey hang, e no dey respond.",equipment_failure
+"Dem don call technician because the machine get fault.",equipment_failure
+"The queue is very long and people are standing in the sun.",queue_management
+"Hundreds of voters are waiting and the line is hardly moving.",queue_management
+"There is no order in the queue, people are pushing.",queue_management
+"The crowd is too much for the two officials on duty.",queue_management
+"Voters have waited over three hours in line with no shade and no seats.",queue_management
+"The line stretches down the road and it is slow.",queue_management
+"People are crowding the table, there is no proper queue.",queue_management
+"Overcrowding at the unit, the waiting area is too small.",queue_management
+"The queue is not organised, men and women are mixed and people jump the line.",queue_management
+"It is raining and voters in the queue have no shelter.",queue_management
+"The waiting time is very long, some people have gone home tired.",queue_management
+"Only one line for everybody and it moves slowly.",queue_management
+"There is congestion at the entrance to the polling unit.",queue_management
+"People are queueing under the hot sun without water.",queue_management
+"The line too long, people dey stand for sun since morning.",queue_management
+"Crowd too much, everybody dey push, no order.",queue_management
+"The queue no dey move, people don tire.",queue_management
+"No shade, no chair, people just dey wait for long line.",queue_management
+"People dey jump queue and nobody dey control am.",queue_management
+"Rain dey fall and people for line no get where to stand.",queue_management
+"A man in a wheelchair could not get into the hall because of the stairs.",accessibility_barrier
+"There is no ramp, so voters with disabilities cannot enter.",accessibility_barrier
+"A blind voter was not given any help or a braille guide.",accessibility_barrier
+"Elderly people are being made to stand in the long line with no priority.",accessibility_barrier
+"The unit is upstairs and people on crutches cannot climb.",accessibility_barrier
+"A pregnant woman was not allowed to go to the front and had to stand for hours.",accessibility_barrier
+"The voting booth is too high for a wheelchair user.",accessibility_barrier
+"A deaf voter could not understand the instructions and nobody could sign.",accessibility_barrier
+"No magnifying glass or tactile guide for people who cannot see well.",accessibility_barrier
+"The path to the polling unit is rough and a person with a walking frame could not pass.",accessibility_barrier
+"Officials refused to let an old woman bring someone to assist her.",accessibility_barrier
+"Persons with disabilities have no priority queue here.",accessibility_barrier
+"The door is too narrow for a wheelchair.",accessibility_barrier
+"An old man who cannot stand for long was turned back to the end of the line.",accessibility_barrier
+"Person wey dey use wheelchair no fit enter because of the staircase.",accessibility_barrier
+"Dem no give the blind man any help to vote.",accessibility_barrier
+"Old people and pregnant women dey stand for line, dem no give dem chance.",accessibility_barrier
+"No ramp for here, people wey get disability no fit enter.",accessibility_barrier
+"The place dey upstairs, person wey dey use crutches no fit climb.",accessibility_barrier
+"Deaf person no understand wetin dem dey talk and nobody help am.",accessibility_barrier
+"Many voters do not know which polling unit they belong to.",information_gap
+"People cannot find their names and there is no list posted.",information_gap
+"Voters are confused about where to go, there are no signs.",information_gap
+"Nobody has explained the voting steps and people keep asking.",information_gap
+"Several people came without their cards because they did not know they needed them.",information_gap
+"The unit was moved and voters were not told the new place.",information_gap
+"There is no notice showing the opening and closing times.",information_gap
+"First-time voters do not know how to mark the ballot.",information_gap
+"People were told different things about what to bring.",information_gap
+"There is nobody at the unit to answer voters' questions.",information_gap
+"Voters went to the wrong unit because the register was not displayed.",information_gap
+"The instructions are only in English and many here do not read English.",information_gap
+"People do not know that the polling unit was split into two.",information_gap
+"No information desk and no posters at this unit.",information_gap
+"People no know which polling unit be their own.",information_gap
+"Dem no paste any list, people no fit find their name.",information_gap
+"Nobody tell people say dem don move the polling unit.",information_gap
+"People no know wetin dem suppose bring come vote.",information_gap
+"No sign anywhere, voters just dey confuse.",information_gap
+"Nobody dey to explain how to vote, people dey ask each other.",information_gap
+"A group of young men is threatening voters near the polling unit.",intimidation
+"Some people are telling voters who to vote for and scaring those who refuse.",intimidation
+"Men with sticks are standing at the gate and people are afraid to come in.",intimidation
+"An observer was shouted at and told to leave the unit.",intimidation
+"Voters are being harassed in the queue by a gang.",intimidation
+"Someone threatened the presiding officer and voting stopped.",intimidation
+"There was a fight and people ran away from the unit.",intimidation
+"Supporters of Party A are blocking supporters of Party B from the line.",intimidation
+"Thugs chased voters away and took over the area.",intimidation
+"People are being pressured to show their ballot before putting it in the box.",intimidation
+"Armed men were seen around the polling unit and voters are leaving.",intimidation
+"A woman was pushed and insulted because of how they think she voted.",intimidation
+"Officials are being bullied by a crowd at the table.",intimidation
+"Voters say they were warned not to come out and vote.",intimidation
+"Some boys dey threaten people for the polling unit.",intimidation
+"Dem dey force people make dem vote one party, people dey fear.",intimidation
+"Thugs don pursue voters comot from here.",intimidation
+"Dem shout for the observer say make e comot.",intimidation
+"Fight burst and everybody run.",intimidation
+"Some men carry stick stand for gate, people dey fear to enter.",intimidation
+"Everything is going smoothly, officials are helpful and the line is orderly.",positive_practice
+"The polling unit opened on time and voting is peaceful.",positive_practice
+"Officials gave priority to elderly and pregnant voters.",positive_practice
+"Materials arrived early and accreditation started at eight.",positive_practice
+"The staff explained the process clearly to everyone.",positive_practice
+"The machine worked well and the queue moved quickly.",positive_practice
+"There is shade and seats for people waiting, well organised.",positive_practice
+"Security officers are polite and the atmosphere is calm.",positive_practice
+"A ramp was provided and wheelchair users voted without trouble.",positive_practice
+"Counting was done in the open and everyone could see.",positive_practice
+"No problems to report, the process is orderly.",positive_practice
+"Officials helped a blind voter with a tactile guide.",positive_practice
+"Good arrangement here, separate lines and quick service.",positive_practice
+"Voting ended on time and results were posted at the unit.",positive_practice
+"Everything dey go well, no wahala for here.",positive_practice
+"Dem open on time and voting dey peaceful.",positive_practice
+"The officials try well well, dem dey help old people first.",positive_practice
+"Machine dey work fine and line dey move fast.",positive_practice
+"Materials come early and everything dey organised.",positive_practice
+"No problem at all, everybody dey vote in peace.",positive_practice

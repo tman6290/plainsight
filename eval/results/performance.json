@@ -1,0 +1,131 @@
+{
+  "suite": "performance",
+  "status": "ok",
+  "note": "",
+  "seed": 20261207,
+  "git_commit": "36a306fff9b7b06fbc655e4d1013639c170757ef+uncommitted",
+  "models": [
+    {
+      "stage": "speech",
+      "model_id": "michaelodafe/whisper-pidgin-v1",
+      "model_version": "a27e168161a2d6f12bb3e71ad9eafcd37067872b+base.41f01f3fe87f28c78e2fbf8b568835947dd65ed9"
+    },
+    {
+      "stage": "speech",
+      "model_id": "openai/whisper-large-v3-turbo",
+      "model_version": "41f01f3fe87f28c78e2fbf8b568835947dd65ed9"
+    },
+    {
+      "stage": "speech",
+      "model_id": "hf-audio/omniasr-ctc-1b-v2",
+      "model_version": "9e5b822cfca5bdbb03d8a0d42ff736189e15f5b2"
+    },
+    {
+      "stage": "translation",
+      "model_id": "google/madlad400-3b-mt",
+      "model_version": "fa184c675da0b5c9e1c8694fccd4e12e2d422094"
+    },
+    {
+      "stage": "triage",
+      "model_id": "plainsight/tfidf-logreg-baseline",
+      "model_version": "sklearn-1.9.1+data.06ebced5792c"
+    }
+  ],
+  "hardware": {
+    "os": "Windows 11",
+    "machine": "AMD64",
+    "cpu": "Intel64 Family 6 Model 183 Stepping 1, GenuineIntel",
+    "cpu_count": 32,
+    "python": "3.15.0",
+    "gpu": "NVIDIA GeForce RTX 5070 Laptop GPU, 8151 MiB"
+  },
+  "run_seconds": 268.35,
+  "finished_at": "2026-12-14T07:56:22Z",
+  "data": {
+    "profile": "gpu",
+    "measure": "Seconds from the start of the upload to the AI suggestion readable on GET /v1/reports/:id, one report at a time.",
+    "clips": "First N clips of the bake-off manifests (FLEURS test split; Pidgin corpus for pcm), 24 kbit/s Opus as the app records.",
+    "rows": [
+      {
+        "language": "ha",
+        "source": "fleurs",
+        "n": 10,
+        "failed": 0,
+        "median_seconds": {
+          "value": 5.785,
+          "low": 4.98,
+          "high": 6.145,
+          "n": 10
+        },
+        "range": [
+          4.37,
+          7.85
+        ]
+      },
+      {
+        "language": "yo",
+        "source": "fleurs",
+        "n": 10,
+        "failed": 0,
+        "median_seconds": {
+          "value": 5.59,
+          "low": 4.76,
+          "high": 6.955,
+          "n": 10
+        },
+        "range": [
+          2.2,
+          40.56
+        ]
+      },
+      {
+        "language": "ig",
+        "source": "fleurs",
+        "n": 10,
+        "failed": 0,
+        "median_seconds": {
+          "value": 5.07,
+          "low": 4.435,
+          "high": 7.54,
+          "n": 10
+        },
+        "range": [
+          3.8,
+          15.75
+        ]
+      },
+      {
+        "language": "pcm",
+        "source": "pidgin1",
+        "n": 10,
+        "failed": 0,
+        "median_seconds": {
+          "value": 1.32,
+          "low": 1.31,
+          "high": 1.435,
+          "n": 10
+        },
+        "range": [
+          1.09,
+          1.56
+        ]
+      },
+      {
+        "language": "en",
+        "source": "fleurs",
+        "n": 10,
+        "failed": 0,
+        "median_seconds": {
+          "value": 1.32,
+          "low": 1.31,
+          "high": 1.43,
+          "n": 10
+        },
+        "range": [
+          1.18,
+          1.53
+        ]
+      }
+    ]
+  }
+}

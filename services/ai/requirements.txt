@@ -1,0 +1,21 @@
+# Model service (Python 3.12 or newer; developed on 3.15 for Windows).
+# Install PyTorch first, from the index that matches the machine:
+#   GPU:  python -m pip install torch==2.14.1 --index-url https://download.pytorch.org/whl/cu130
+#   CPU:  python -m pip install torch==2.14.1 --index-url https://download.pytorch.org/whl/cpu
+# Then: python -m pip install -r services/ai/requirements.txt
+# Licences: BSD-3-Clause (torch, numpy, scikit-learn, uvicorn, starlette), MIT (fastapi),
+# Apache-2.0 (transformers, tokenizers, safetensors, peft, huggingface_hub, sentencepiece,
+# python-multipart).
+transformers==5.24.1
+tokenizers==0.23.3
+safetensors==0.8.0
+peft==0.22.0
+numpy==2.5.5
+huggingface_hub==2.5.0
+sentencepiece==0.2.3
+scikit-learn==1.9.1
+fastapi==0.165.0
+uvicorn==0.55.0
+python-multipart==0.0.34
+# GPU mode only: quantises the translator on load. MIT.
+bitsandbytes==0.50.2

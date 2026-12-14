@@ -1,7 +1,7 @@
 # Prompt 04: Offline queue, invites and device signing
 
 **When:** Thu 3 to Fri 4 Dec 2026. **Branch:** `feat/04-offline-invite-signing`.
-**Done when:** demo moment 1 passes on an Android phone: airplane mode on, record a Hausa report, airplane mode off, and the translated record lands on the dashboard.
+**Done when:** demo moment 1 passes on a real phone: airplane mode on, record a Hausa report, airplane mode off, and the translated record lands on the dashboard. Run it on Tofa's iPhone (app open in the foreground) and on Bunmi's Android phone, the device the plan names for the demo.
 
 This prompt touches the trust layer. Write a plan first and wait for Tofa's go-ahead.
 
@@ -11,7 +11,7 @@ The observer app becomes an installable, offline-first PWA. Observers join throu
 
 ## Read first
 
-`CLAUDE.md`, `docs/ARCHITECTURE.md` (sections 3.2 and 6), `docs/RED_LINES.md`.
+`CLAUDE.md`, `docs/ARCHITECTURE.md` (sections 3.2 and 6), `docs/RED_LINES.md`, `docs/IOS_NOTES.md` (sections 4 to 6 shape this prompt).
 
 ## Design and security
 
@@ -41,6 +41,8 @@ On the phone:
 2. Store the `CryptoKey` objects in IndexedDB. Call `navigator.storage.persist()` and tell the observer if the browser refuses.
 3. Send the public key (SPKI) and the invite code to `POST /v1/devices`.
 
+iPhone first: before building enrolment, run the Home Screen experiment in `docs/IOS_NOTES.md`, section 5, and tell Tofa the result. A Home Screen app and a Safari tab keep separate storage, so the observer must enrol in the place they will report from.
+
 On the server: check the invite, mark it used, store the device with `device_id = SHA-256(SPKI DER)`, all in one transaction. Store no name, no label, no user agent.
 
 Admin action on the dashboard: revoke a device. Revocation stops new reports and leaves earlier ones in place.
@@ -68,6 +70,7 @@ Admin action on the dashboard: revoke a device. Revocation stops new reports and
 - Web app manifest, icons, `vite-plugin-pwa` (or Workbox by itself) to precache the app shell and the polling-unit list.
 - An update flow that prompts the observer and keeps each queued report.
 - The observer app loads and records with no network after its first visit.
+- iPhones raise no install prompt. Show "Share, then Add to Home Screen" steps only if the experiment in step 3 allows installation there.
 - Check the first-load JavaScript against the 200 KB budget.
 
 ## Step 7: test on a real network
@@ -81,13 +84,14 @@ Audit log, receipts, checkpoints (prompt 05). Review actions (prompt 06). Spoken
 ## Acceptance checks
 
 1. Unit and integration tests pass, including: invite single use under two concurrent requests, signature verification with good and tampered payloads, revoked device, replay of the same report, a payload whose key order differs.
-2. Demo moment 1 on Tofa's Android phone, over a real network, three times in a row. Time each run.
+2. Demo moment 1 on Tofa's iPhone, over a real network, with the app open in the foreground, three times in a row. Time each run.
 3. Kill the browser with a report queued. Reopen it: the report sends.
 4. Lose the connection mid-upload: one row lands, no duplicate.
-5. On an iPhone if one is at hand: queue offline, reopen online, the report sends.
+5. On Bunmi's Android phone: demo moment 1 passes, and a report queued offline sends through Background Sync after the browser closes and the network returns. If her phone is out of reach that day, say so in the log entry and book the test.
 6. A request to a dashboard route without a session returns 401. An observer's device signature opens no coordinator route.
 7. Lighthouse reports the observer app as installable. Record the bundle size.
 8. Database review: `devices` holds a key and timestamps, nothing that names a person.
+9. On the iPhone: the device key survives closing Safari and restarting the phone. Record the iOS version in `docs/IOS_NOTES.md`, section 9.
 
 ## Stop and ask
 

@@ -1,0 +1,37 @@
+{
+  "suite": "human_in_the_loop",
+  "status": "waiting_for_data",
+  "note": "",
+  "seed": 20261207,
+  "git_commit": "36a306fff9b7b06fbc655e4d1013639c170757ef",
+  "models": [],
+  "hardware": {
+    "os": "Windows 11",
+    "machine": "AMD64",
+    "cpu": "Intel64 Family 6 Model 183 Stepping 1, GenuineIntel",
+    "cpu_count": 32,
+    "python": "3.15.0",
+    "gpu": "NVIDIA GeForce RTX 5070 Laptop GPU, 8151 MiB"
+  },
+  "run_seconds": 0.0,
+  "finished_at": "2026-12-13T23:48:57Z",
+  "data": {
+    "timing": [
+      {
+        "ai_shown": "yes",
+        "n": 0,
+        "median_seconds": null,
+        "range": null
+      },
+      {
+        "ai_shown": "no",
+        "n": 0,
+        "median_seconds": null,
+        "range": null
+      }
+    ],
+    "agreement": null,
+    "manual_review_share": null,
+    "decisions": {}
+  }
+}

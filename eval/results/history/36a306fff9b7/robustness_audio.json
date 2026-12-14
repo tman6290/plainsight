@@ -1,0 +1,618 @@
+{
+  "suite": "robustness_audio",
+  "status": "ok",
+  "note": "Public clips only; the test set's clips wait for Bunmi's data.",
+  "seed": 20261207,
+  "git_commit": "7abd59d5fd94dc6a692d1edade9792957468b01d+uncommitted",
+  "models": [
+    {
+      "stage": "speech",
+      "model_id": "michaelodafe/whisper-pidgin-v1",
+      "model_version": "a27e168161a2d6f12bb3e71ad9eafcd37067872b+base.41f01f3fe87f28c78e2fbf8b568835947dd65ed9"
+    },
+    {
+      "stage": "speech",
+      "model_id": "openai/whisper-large-v3-turbo",
+      "model_version": "41f01f3fe87f28c78e2fbf8b568835947dd65ed9"
+    },
+    {
+      "stage": "speech",
+      "model_id": "hf-audio/omniasr-ctc-1b-v2",
+      "model_version": "9e5b822cfca5bdbb03d8a0d42ff736189e15f5b2"
+    }
+  ],
+  "hardware": {
+    "os": "Windows 11",
+    "machine": "AMD64",
+    "cpu": "Intel64 Family 6 Model 183 Stepping 1, GenuineIntel",
+    "cpu_count": 32,
+    "python": "3.15.0",
+    "gpu": "NVIDIA GeForce RTX 5070 Laptop GPU, 8151 MiB"
+  },
+  "run_seconds": 1917.43,
+  "finished_at": "2026-12-02T11:48:15Z",
+  "data": {
+    "conditions": [
+      "clean",
+      "noise_20db",
+      "noise_10db",
+      "noise_5db",
+      "opus_12k",
+      "opus_8k"
+    ],
+    "noise": "Pink noise, seeded per clip; signal-to-noise ratio over the whole clip.",
+    "clips": "First 20 clips per language of the bake-off manifests; the test set's voice clips when present.",
+    "rows": [
+      {
+        "group": "public",
+        "language": "ha",
+        "condition": "clean",
+        "n": 20,
+        "wer": {
+          "value": 0.2567,
+          "low": 0.2008,
+          "high": 0.3166,
+          "n": 20
+        },
+        "cer": {
+          "value": 0.0645,
+          "low": 0.0492,
+          "high": 0.0827,
+          "n": 20
+        },
+        "empty_transcripts": 0
+      },
+      {
+        "group": "public",
+        "language": "ha",
+        "condition": "noise_20db",
+        "n": 20,
+        "wer": {
+          "value": 0.2857,
+          "low": 0.2133,
+          "high": 0.3702,
+          "n": 20
+        },
+        "cer": {
+          "value": 0.0952,
+          "low": 0.0611,
+          "high": 0.1399,
+          "n": 20
+        },
+        "empty_transcripts": 0
+      },
+      {
+        "group": "public",
+        "language": "ha",
+        "condition": "noise_10db",
+        "n": 20,
+        "wer": {
+          "value": 0.3375,
+          "low": 0.2742,
+          "high": 0.4069,
+          "n": 20
+        },
+        "cer": {
+          "value": 0.096,
+          "low": 0.0719,
+          "high": 0.1261,
+          "n": 20
+        },
+        "empty_transcripts": 0
+      },
+      {
+        "group": "public",
+        "language": "ha",
+        "condition": "noise_5db",
+        "n": 20,
+        "wer": {
+          "value": 0.3934,
+          "low": 0.332,
+          "high": 0.457,
+          "n": 20
+        },
+        "cer": {
+          "value": 0.121,
+          "low": 0.0898,
+          "high": 0.1606,
+          "n": 20
+        },
+        "empty_transcripts": 0
+      },
+      {
+        "group": "public",
+        "language": "ha",
+        "condition": "opus_12k",
+        "n": 20,
+        "wer": {
+          "value": 0.2609,
+          "low": 0.2028,
+          "high": 0.3205,
+          "n": 20
+        },
+        "cer": {
+          "value": 0.0687,
+          "low": 0.0514,
+          "high": 0.0886,
+          "n": 20
+        },
+        "empty_transcripts": 0
+      },
+      {
+        "group": "public",
+        "language": "ha",
+        "condition": "opus_8k",
+        "n": 20,
+        "wer": {
+          "value": 0.323,
+          "low": 0.2626,
+          "high": 0.3884,
+          "n": 20
+        },
+        "cer": {
+          "value": 0.0884,
+          "low": 0.0683,
+          "high": 0.1111,
+          "n": 20
+        },
+        "empty_transcripts": 0
+      },
+      {
+        "group": "public",
+        "language": "yo",
+        "condition": "clean",
+        "n": 20,
+        "wer": {
+          "value": 0.5407,
+          "low": 0.469,
+          "high": 0.621,
+          "n": 20
+        },
+        "cer": {
+          "value": 0.1782,
+          "low": 0.1438,
+          "high": 0.2183,
+          "n": 20
+        },
+        "empty_transcripts": 0
+      },
+      {
+        "group": "public",
+        "language": "yo",
+        "condition": "noise_20db",
+        "n": 20,
+        "wer": {
+          "value": 0.5373,
+          "low": 0.4611,
+          "high": 0.6293,
+          "n": 20
+        },
+        "cer": {
+          "value": 0.1855,
+          "low": 0.1444,
+          "high": 0.2358,
+          "n": 20
+        },
+        "empty_transcripts": 0
+      },
+      {
+        "group": "public",
+        "language": "yo",
+        "condition": "noise_10db",
+        "n": 20,
+        "wer": {
+          "value": 0.5797,
+          "low": 0.4917,
+          "high": 0.6754,
+          "n": 20
+        },
+        "cer": {
+          "value": 0.222,
+          "low": 0.17,
+          "high": 0.2784,
+          "n": 20
+        },
+        "empty_transcripts": 0
+      },
+      {
+        "group": "public",
+        "language": "yo",
+        "condition": "noise_5db",
+        "n": 20,
+        "wer": {
+          "value": 0.6593,
+          "low": 0.5728,
+          "high": 0.7486,
+          "n": 20
+        },
+        "cer": {
+          "value": 0.2911,
+          "low": 0.2205,
+          "high": 0.3779,
+          "n": 20
+        },
+        "empty_transcripts": 0
+      },
+      {
+        "group": "public",
+        "language": "yo",
+        "condition": "opus_12k",
+        "n": 20,
+        "wer": {
+          "value": 0.5508,
+          "low": 0.4819,
+          "high": 0.631,
+          "n": 20
+        },
+        "cer": {
+          "value": 0.182,
+          "low": 0.1496,
+          "high": 0.2197,
+          "n": 20
+        },
+        "empty_transcripts": 0
+      },
+      {
+        "group": "public",
+        "language": "yo",
+        "condition": "opus_8k",
+        "n": 20,
+        "wer": {
+          "value": 0.5881,
+          "low": 0.5216,
+          "high": 0.6624,
+          "n": 20
+        },
+        "cer": {
+          "value": 0.194,
+          "low": 0.1621,
+          "high": 0.2322,
+          "n": 20
+        },
+        "empty_transcripts": 0
+      },
+      {
+        "group": "public",
+        "language": "ig",
+        "condition": "clean",
+        "n": 20,
+        "wer": {
+          "value": 0.4488,
+          "low": 0.3796,
+          "high": 0.5353,
+          "n": 20
+        },
+        "cer": {
+          "value": 0.1428,
+          "low": 0.1102,
+          "high": 0.187,
+          "n": 20
+        },
+        "empty_transcripts": 0
+      },
+      {
+        "group": "public",
+        "language": "ig",
+        "condition": "noise_20db",
+        "n": 20,
+        "wer": {
+          "value": 0.4706,
+          "low": 0.3939,
+          "high": 0.5566,
+          "n": 20
+        },
+        "cer": {
+          "value": 0.1711,
+          "low": 0.126,
+          "high": 0.2319,
+          "n": 20
+        },
+        "empty_transcripts": 0
+      },
+      {
+        "group": "public",
+        "language": "ig",
+        "condition": "noise_10db",
+        "n": 20,
+        "wer": {
+          "value": 0.512,
+          "low": 0.4231,
+          "high": 0.6112,
+          "n": 20
+        },
+        "cer": {
+          "value": 0.2007,
+          "low": 0.1469,
+          "high": 0.2707,
+          "n": 20
+        },
+        "empty_transcripts": 0
+      },
+      {
+        "group": "public",
+        "language": "ig",
+        "condition": "noise_5db",
+        "n": 20,
+        "wer": {
+          "value": 0.5817,
+          "low": 0.4938,
+          "high": 0.6901,
+          "n": 20
+        },
+        "cer": {
+          "value": 0.2306,
+          "low": 0.1683,
+          "high": 0.3168,
+          "n": 20
+        },
+        "empty_transcripts": 0
+      },
+      {
+        "group": "public",
+        "language": "ig",
+        "condition": "opus_12k",
+        "n": 20,
+        "wer": {
+          "value": 0.4597,
+          "low": 0.3884,
+          "high": 0.5547,
+          "n": 20
+        },
+        "cer": {
+          "value": 0.152,
+          "low": 0.1124,
+          "high": 0.2096,
+          "n": 20
+        },
+        "empty_transcripts": 0
+      },
+      {
+        "group": "public",
+        "language": "ig",
+        "condition": "opus_8k",
+        "n": 20,
+        "wer": {
+          "value": 0.4641,
+          "low": 0.3899,
+          "high": 0.5553,
+          "n": 20
+        },
+        "cer": {
+          "value": 0.1653,
+          "low": 0.1226,
+          "high": 0.2271,
+          "n": 20
+        },
+        "empty_transcripts": 0
+      },
+      {
+        "group": "public",
+        "language": "pcm",
+        "condition": "clean",
+        "n": 20,
+        "wer": {
+          "value": 0.225,
+          "low": 0.1645,
+          "high": 0.3003,
+          "n": 20
+        },
+        "cer": {
+          "value": 0.1059,
+          "low": 0.0704,
+          "high": 0.1574,
+          "n": 20
+        },
+        "empty_transcripts": 0
+      },
+      {
+        "group": "public",
+        "language": "pcm",
+        "condition": "noise_20db",
+        "n": 20,
+        "wer": {
+          "value": 0.2475,
+          "low": 0.1837,
+          "high": 0.3249,
+          "n": 20
+        },
+        "cer": {
+          "value": 0.1162,
+          "low": 0.0806,
+          "high": 0.1665,
+          "n": 20
+        },
+        "empty_transcripts": 0
+      },
+      {
+        "group": "public",
+        "language": "pcm",
+        "condition": "noise_10db",
+        "n": 20,
+        "wer": {
+          "value": 0.31,
+          "low": 0.2418,
+          "high": 0.3844,
+          "n": 20
+        },
+        "cer": {
+          "value": 0.1485,
+          "low": 0.1059,
+          "high": 0.2124,
+          "n": 20
+        },
+        "empty_transcripts": 0
+      },
+      {
+        "group": "public",
+        "language": "pcm",
+        "condition": "noise_5db",
+        "n": 20,
+        "wer": {
+          "value": 0.355,
+          "low": 0.2857,
+          "high": 0.44,
+          "n": 20
+        },
+        "cer": {
+          "value": 0.1809,
+          "low": 0.1326,
+          "high": 0.24,
+          "n": 20
+        },
+        "empty_transcripts": 0
+      },
+      {
+        "group": "public",
+        "language": "pcm",
+        "condition": "opus_12k",
+        "n": 20,
+        "wer": {
+          "value": 0.2525,
+          "low": 0.1914,
+          "high": 0.3269,
+          "n": 20
+        },
+        "cer": {
+          "value": 0.1157,
+          "low": 0.08,
+          "high": 0.1663,
+          "n": 20
+        },
+        "empty_transcripts": 0
+      },
+      {
+        "group": "public",
+        "language": "pcm",
+        "condition": "opus_8k",
+        "n": 20,
+        "wer": {
+          "value": 0.265,
+          "low": 0.2083,
+          "high": 0.3293,
+          "n": 20
+        },
+        "cer": {
+          "value": 0.1228,
+          "low": 0.0917,
+          "high": 0.1647,
+          "n": 20
+        },
+        "empty_transcripts": 0
+      },
+      {
+        "group": "public",
+        "language": "en",
+        "condition": "clean",
+        "n": 20,
+        "wer": {
+          "value": 0.046,
+          "low": 0.0254,
+          "high": 0.0711,
+          "n": 20
+        },
+        "cer": {
+          "value": 0.0181,
+          "low": 0.0105,
+          "high": 0.026,
+          "n": 20
+        },
+        "empty_transcripts": 0
+      },
+      {
+        "group": "public",
+        "language": "en",
+        "condition": "noise_20db",
+        "n": 20,
+        "wer": {
+          "value": 0.0628,
+          "low": 0.0329,
+          "high": 0.0993,
+          "n": 20
+        },
+        "cer": {
+          "value": 0.0271,
+          "low": 0.0151,
+          "high": 0.0414,
+          "n": 20
+        },
+        "empty_transcripts": 0
+      },
+      {
+        "group": "public",
+        "language": "en",
+        "condition": "noise_10db",
+        "n": 20,
+        "wer": {
+          "value": 0.0669,
+          "low": 0.0383,
+          "high": 0.1056,
+          "n": 20
+        },
+        "cer": {
+          "value": 0.025,
+          "low": 0.0128,
+          "high": 0.042,
+          "n": 20
+        },
+        "empty_transcripts": 0
+      },
+      {
+        "group": "public",
+        "language": "en",
+        "condition": "noise_5db",
+        "n": 20,
+        "wer": {
+          "value": 0.0795,
+          "low": 0.049,
+          "high": 0.1143,
+          "n": 20
+        },
+        "cer": {
+          "value": 0.0337,
+          "low": 0.0214,
+          "high": 0.0484,
+          "n": 20
+        },
+        "empty_transcripts": 0
+      },
+      {
+        "group": "public",
+        "language": "en",
+        "condition": "opus_12k",
+        "n": 20,
+        "wer": {
+          "value": 0.0544,
+          "low": 0.0269,
+          "high": 0.0909,
+          "n": 20
+        },
+        "cer": {
+          "value": 0.0223,
+          "low": 0.0116,
+          "high": 0.0347,
+          "n": 20
+        },
+        "empty_transcripts": 0
+      },
+      {
+        "group": "public",
+        "language": "en",
+        "condition": "opus_8k",
+        "n": 20,
+        "wer": {
+          "value": 0.0649,
+          "low": 0.0353,
+          "high": 0.1037,
+          "n": 20
+        },
+        "cer": {
+          "value": 0.0289,
+          "low": 0.0163,
+          "high": 0.0448,
+          "n": 20
+        },
+        "empty_transcripts": 0
+      }
+    ]
+  }
+}

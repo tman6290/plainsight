@@ -1,0 +1,47 @@
+{
+  "name": "plainsight",
+  "version": "0.1.0",
+  "private": true,
+  "description": "Voice-first incident reporting for accredited election observers. Hackathon prototype.",
+  "license": "Apache-2.0",
+  "type": "module",
+  "engines": {
+    "node": ">=24.0.0"
+  },
+  "workspaces": [
+    "apps/*",
+    "packages/*"
+  ],
+  "scripts": {
+    "dev:ai": "node scripts/dev-ai.mjs",
+    "dev": "concurrently -n api,observer,dashboard -c green,cyan,yellow \"npm run dev -w @plainsight/api\" \"npm run dev -w @plainsight/observer\" \"npm run dev -w @plainsight/dashboard\"",
+    "build": "npm run build --workspaces --if-present",
+    "test": "vitest run",
+    "lint": "eslint . && prettier --check .",
+    "format": "prettier --write .",
+    "typecheck": "npm run typecheck --workspaces --if-present",
+    "db:migrate": "npm run db:migrate -w @plainsight/api",
+    "db:seed": "npm run db:seed -w @plainsight/api",
+    "demo:seed": "npm run demo:seed -w @plainsight/api",
+    "licence:audit": "node scripts/licence-audit.mjs",
+    "docs:check": "node scripts/docs-check.mjs",
+    "coordinator:create": "npm run coordinator:create -w @plainsight/api --",
+    "audit:backfill": "npm run audit:backfill -w @plainsight/api",
+    "key:generate": "npm run key:generate -w @plainsight/api",
+    "checkpoint:export": "npm run checkpoint:export -w @plainsight/api --",
+    "tamper:check": "npm run tamper:check -w @plainsight/api",
+    "receipt:verify": "npm run receipt:verify -w @plainsight/api --",
+    "stt:bench": "npm run stt:bench -w @plainsight/api --"
+  },
+  "devDependencies": {
+    "@eslint/js": "10.0.1",
+    "@types/node": "24.19.4",
+    "concurrently": "10.0.7",
+    "eslint": "10.16.0",
+    "globals": "17.14.0",
+    "prettier": "3.10.1",
+    "typescript": "6.0.3",
+    "typescript-eslint": "8.74.0",
+    "vitest": "5.1.2"
+  }
+}

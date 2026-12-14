@@ -1,0 +1,19 @@
+# GPU override for the model service (NVIDIA, 8 GB of VRAM or more).
+#   docker compose -f docker-compose.yml -f docker-compose.gpu.yml up -d ai
+# Needs the NVIDIA Container Toolkit (Docker Desktop on Windows ships it with WSL 2).
+# Still no published port.
+
+services:
+  ai:
+    build:
+      args:
+        TORCH_INDEX: https://download.pytorch.org/whl/cu130
+    environment:
+      PLAINSIGHT_AI_MODE: gpu
+    deploy:
+      resources:
+        reservations:
+          devices:
+            - driver: nvidia
+              count: 1
+              capabilities: [gpu]

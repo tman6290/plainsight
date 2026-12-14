@@ -1,0 +1,58 @@
+{
+  "suite": "translation",
+  "status": "waiting_for_data",
+  "note": "Pidgin and English pass through untranslated, so they have no row.",
+  "seed": 20261207,
+  "git_commit": "d0b08f59df46b60e69987b91be55b9ea4d0d11a4",
+  "models": [
+    {
+      "stage": "triage",
+      "model_id": "plainsight/tfidf-logreg-baseline",
+      "model_version": "sklearn-1.9.1+data.06ebced5792c",
+      "threshold": "0.6"
+    }
+  ],
+  "hardware": {
+    "os": "Windows 11",
+    "machine": "AMD64",
+    "cpu": "Intel64 Family 6 Model 183 Stepping 1, GenuineIntel",
+    "cpu_count": 32,
+    "python": "3.15.0",
+    "gpu": "NVIDIA GeForce RTX 5070 Laptop GPU, 8151 MiB"
+  },
+  "run_seconds": 0.0,
+  "finished_at": "2026-12-02T10:58:53Z",
+  "data": {
+    "metric": "chrF++ (sacrebleu CHRF, word_order=2)",
+    "rows": [
+      {
+        "language": "ha",
+        "n_from_reference": 0,
+        "chrf_from_reference": null,
+        "n_from_speech": 0,
+        "chrf_from_speech": null,
+        "n_ratings": 0,
+        "adequacy_mean": null
+      },
+      {
+        "language": "yo",
+        "n_from_reference": 0,
+        "chrf_from_reference": null,
+        "n_from_speech": 0,
+        "chrf_from_speech": null,
+        "n_ratings": 0,
+        "adequacy_mean": null
+      },
+      {
+        "language": "ig",
+        "n_from_reference": 0,
+        "chrf_from_reference": null,
+        "n_from_speech": 0,
+        "chrf_from_speech": null,
+        "n_ratings": 0,
+        "adequacy_mean": null
+      }
+    ],
+    "cases": []
+  }
+}

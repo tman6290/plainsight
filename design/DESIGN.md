@@ -131,7 +131,7 @@ Rules:
 
 - Use flex and grid with `gap`, `flex-wrap`, `minmax()` and `clamp()`. Fixed pixel widths belong to icons and tap targets only.
 - Each layout works from 320 px to 1920 px with no horizontal scroll.
-- Respect safe areas on phones: `env(safe-area-inset-bottom)` under the bottom navigation.
+- Respect safe areas on phones: `env(safe-area-inset-bottom)` under the bottom navigation. Use `100dvh` for full-height screens, since `100vh` hides content behind Safari's toolbar on an iPhone.
 - The layout survives 200% text zoom and the user's font-size setting. Use `rem` for type.
 - Tap targets are 44 px or more with 8 px between them.
 
@@ -141,7 +141,7 @@ The canvas draws one state per screen. Build the listed states too, in the same 
 
 | Screen | File | Also build |
 | --- | --- | --- |
-| Join by invite | `observer-01-join` | Invite expired or used (one clear message, no retry loop). Browser lacks a needed feature. Storage permission refused. Already set up. |
+| Join by invite | `observer-01-join` | Invite expired or used (one clear message, no retry loop). Browser lacks a needed feature. Storage permission refused. Already set up. iPhone guidance from `docs/IOS_NOTES.md`, section 5. |
 | Choose a polling unit | `observer-02-polling-unit` | State, LGA and ward pickers. No search results. List loads from cache offline. |
 | New report | `observer-03-new-report`, `observer-07-new-report-desktop` | Online and offline pills. Microphone permission refused, with steps to fix it. Typed report: a large text box in place of the record button. Language picker sheet with the five languages. |
 | Check and send | `observer-04-check-and-send` | Recording in progress: the clip card shows a live timer and waveform, and the primary button reads "Stop". Playback in progress. 2-minute limit reached. |

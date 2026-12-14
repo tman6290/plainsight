@@ -1,0 +1,2 @@
+participant_code,language,task,time_to_file_seconds,fields_completed,notes
+P00,en,voice_report,95,4/4,Example row. Copy this file to sessions.csv and delete the row.

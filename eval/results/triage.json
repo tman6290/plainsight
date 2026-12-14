@@ -1,0 +1,601 @@
+{
+  "suite": "triage",
+  "status": "ok",
+  "note": "",
+  "seed": 20261207,
+  "git_commit": "36a306fff9b7b06fbc655e4d1013639c170757ef+uncommitted",
+  "models": [
+    {
+      "stage": "triage",
+      "model_id": "plainsight/tfidf-logreg-baseline",
+      "model_version": "sklearn-1.9.1+data.06ebced5792c",
+      "threshold": "0.6"
+    },
+    {
+      "stage": "triage",
+      "model_id": "organisers/tfidf-logreg-starter-only",
+      "model_version": "sklearn-1.9.1+data.602fb624368f"
+    }
+  ],
+  "hardware": {
+    "os": "Windows 11",
+    "machine": "AMD64",
+    "cpu": "Intel64 Family 6 Model 183 Stepping 1, GenuineIntel",
+    "cpu_count": 32,
+    "python": "3.15.0",
+    "gpu": "NVIDIA GeForce RTX 5070 Laptop GPU, 8151 MiB"
+  },
+  "run_seconds": 0.07,
+  "finished_at": "2026-12-14T07:51:51Z",
+  "data": {
+    "input": "Reference transcript (en, pcm) or reference translation (ha, yo, ig): the triage stage with perfect upstream stages.",
+    "threshold": 0.6,
+    "rows": [
+      {
+        "model": "shipped",
+        "language": "all",
+        "n": 7,
+        "accuracy": {
+          "value": 0.7143,
+          "low": 0.3589,
+          "high": 0.9178,
+          "n": 7
+        },
+        "macro_f1": {
+          "value": 0.66,
+          "low": 0.3016,
+          "high": 1.0,
+          "n": 7
+        },
+        "severity_exact": {
+          "value": 0.5714,
+          "low": 0.2505,
+          "high": 0.8418,
+          "n": 7
+        },
+        "severity_within_one": {
+          "value": 1.0,
+          "low": 0.6457,
+          "high": 1.0,
+          "n": 7
+        },
+        "suggested": {
+          "value": 0.0,
+          "low": 0.0,
+          "high": 0.3543,
+          "n": 7
+        },
+        "abstention": {
+          "value": 1.0,
+          "low": 0.6457,
+          "high": 1.0,
+          "n": 7
+        },
+        "right_when_suggested": null
+      },
+      {
+        "model": "shipped",
+        "language": "ha",
+        "n": 2,
+        "accuracy": {
+          "value": 1.0,
+          "low": 0.3424,
+          "high": 1.0,
+          "n": 2
+        },
+        "macro_f1": {
+          "value": 1.0,
+          "low": 1.0,
+          "high": 1.0,
+          "n": 2
+        },
+        "severity_exact": {
+          "value": 0.5,
+          "low": 0.0945,
+          "high": 0.9055,
+          "n": 2
+        },
+        "severity_within_one": {
+          "value": 1.0,
+          "low": 0.3424,
+          "high": 1.0,
+          "n": 2
+        },
+        "suggested": {
+          "value": 0.0,
+          "low": 0.0,
+          "high": 0.6576,
+          "n": 2
+        },
+        "abstention": {
+          "value": 1.0,
+          "low": 0.3424,
+          "high": 1.0,
+          "n": 2
+        },
+        "right_when_suggested": null
+      },
+      {
+        "model": "shipped",
+        "language": "yo",
+        "n": 3,
+        "accuracy": {
+          "value": 0.6667,
+          "low": 0.2077,
+          "high": 0.9385,
+          "n": 3
+        },
+        "macro_f1": {
+          "value": 0.5556,
+          "low": 0.0,
+          "high": 1.0,
+          "n": 3
+        },
+        "severity_exact": {
+          "value": 0.6667,
+          "low": 0.2077,
+          "high": 0.9385,
+          "n": 3
+        },
+        "severity_within_one": {
+          "value": 1.0,
+          "low": 0.4385,
+          "high": 1.0,
+          "n": 3
+        },
+        "suggested": {
+          "value": 0.0,
+          "low": 0.0,
+          "high": 0.5615,
+          "n": 3
+        },
+        "abstention": {
+          "value": 1.0,
+          "low": 0.4385,
+          "high": 1.0,
+          "n": 3
+        },
+        "right_when_suggested": null
+      },
+      {
+        "model": "shipped",
+        "language": "ig",
+        "n": 2,
+        "accuracy": {
+          "value": 0.5,
+          "low": 0.0945,
+          "high": 0.9055,
+          "n": 2
+        },
+        "macro_f1": {
+          "value": 0.5,
+          "low": 0.0,
+          "high": 1.0,
+          "n": 2
+        },
+        "severity_exact": {
+          "value": 0.5,
+          "low": 0.0945,
+          "high": 0.9055,
+          "n": 2
+        },
+        "severity_within_one": {
+          "value": 1.0,
+          "low": 0.3424,
+          "high": 1.0,
+          "n": 2
+        },
+        "suggested": {
+          "value": 0.0,
+          "low": 0.0,
+          "high": 0.6576,
+          "n": 2
+        },
+        "abstention": {
+          "value": 1.0,
+          "low": 0.3424,
+          "high": 1.0,
+          "n": 2
+        },
+        "right_when_suggested": null
+      },
+      {
+        "model": "shipped",
+        "language": "pcm",
+        "n": 0,
+        "accuracy": null,
+        "macro_f1": null,
+        "severity_exact": null,
+        "severity_within_one": null,
+        "suggested": null,
+        "abstention": null,
+        "right_when_suggested": null
+      },
+      {
+        "model": "shipped",
+        "language": "en",
+        "n": 0,
+        "accuracy": null,
+        "macro_f1": null,
+        "severity_exact": null,
+        "severity_within_one": null,
+        "suggested": null,
+        "abstention": null,
+        "right_when_suggested": null
+      },
+      {
+        "model": "organisers_baseline",
+        "language": "all",
+        "n": 7,
+        "accuracy": {
+          "value": 0.2857,
+          "low": 0.0822,
+          "high": 0.6411,
+          "n": 7
+        },
+        "macro_f1": {
+          "value": 0.1905,
+          "low": 0.0,
+          "high": 0.4889,
+          "n": 7
+        },
+        "severity_exact": {
+          "value": 0.2857,
+          "low": 0.0822,
+          "high": 0.6411,
+          "n": 7
+        },
+        "severity_within_one": {
+          "value": 0.7143,
+          "low": 0.3589,
+          "high": 0.9178,
+          "n": 7
+        },
+        "suggested": {
+          "value": 0.0,
+          "low": 0.0,
+          "high": 0.3543,
+          "n": 7
+        },
+        "abstention": {
+          "value": 1.0,
+          "low": 0.6457,
+          "high": 1.0,
+          "n": 7
+        },
+        "right_when_suggested": null
+      },
+      {
+        "model": "organisers_baseline",
+        "language": "ha",
+        "n": 2,
+        "accuracy": {
+          "value": 0.5,
+          "low": 0.0945,
+          "high": 0.9055,
+          "n": 2
+        },
+        "macro_f1": {
+          "value": 0.3333,
+          "low": 0.0,
+          "high": 1.0,
+          "n": 2
+        },
+        "severity_exact": {
+          "value": 0.5,
+          "low": 0.0945,
+          "high": 0.9055,
+          "n": 2
+        },
+        "severity_within_one": {
+          "value": 1.0,
+          "low": 0.3424,
+          "high": 1.0,
+          "n": 2
+        },
+        "suggested": {
+          "value": 0.0,
+          "low": 0.0,
+          "high": 0.6576,
+          "n": 2
+        },
+        "abstention": {
+          "value": 1.0,
+          "low": 0.3424,
+          "high": 1.0,
+          "n": 2
+        },
+        "right_when_suggested": null
+      },
+      {
+        "model": "organisers_baseline",
+        "language": "yo",
+        "n": 3,
+        "accuracy": {
+          "value": 0.3333,
+          "low": 0.0615,
+          "high": 0.7923,
+          "n": 3
+        },
+        "macro_f1": {
+          "value": 0.3333,
+          "low": 0.0,
+          "high": 1.0,
+          "n": 3
+        },
+        "severity_exact": {
+          "value": 0.3333,
+          "low": 0.0615,
+          "high": 0.7923,
+          "n": 3
+        },
+        "severity_within_one": {
+          "value": 0.6667,
+          "low": 0.2077,
+          "high": 0.9385,
+          "n": 3
+        },
+        "suggested": {
+          "value": 0.0,
+          "low": 0.0,
+          "high": 0.5615,
+          "n": 3
+        },
+        "abstention": {
+          "value": 1.0,
+          "low": 0.4385,
+          "high": 1.0,
+          "n": 3
+        },
+        "right_when_suggested": null
+      },
+      {
+        "model": "organisers_baseline",
+        "language": "ig",
+        "n": 2,
+        "accuracy": {
+          "value": 0.0,
+          "low": 0.0,
+          "high": 0.6576,
+          "n": 2
+        },
+        "macro_f1": {
+          "value": 0.0,
+          "low": 0.0,
+          "high": 0.0,
+          "n": 2
+        },
+        "severity_exact": {
+          "value": 0.0,
+          "low": 0.0,
+          "high": 0.6576,
+          "n": 2
+        },
+        "severity_within_one": {
+          "value": 0.5,
+          "low": 0.0945,
+          "high": 0.9055,
+          "n": 2
+        },
+        "suggested": {
+          "value": 0.0,
+          "low": 0.0,
+          "high": 0.6576,
+          "n": 2
+        },
+        "abstention": {
+          "value": 1.0,
+          "low": 0.3424,
+          "high": 1.0,
+          "n": 2
+        },
+        "right_when_suggested": null
+      },
+      {
+        "model": "organisers_baseline",
+        "language": "pcm",
+        "n": 0,
+        "accuracy": null,
+        "macro_f1": null,
+        "severity_exact": null,
+        "severity_within_one": null,
+        "suggested": null,
+        "abstention": null,
+        "right_when_suggested": null
+      },
+      {
+        "model": "organisers_baseline",
+        "language": "en",
+        "n": 0,
+        "accuracy": null,
+        "macro_f1": null,
+        "severity_exact": null,
+        "severity_within_one": null,
+        "suggested": null,
+        "abstention": null,
+        "right_when_suggested": null
+      }
+    ],
+    "confusion": {
+      "accessibility_barrier": {
+        "accessibility_barrier": 0,
+        "equipment_failure": 0,
+        "information_gap": 0,
+        "intimidation": 0,
+        "logistics_delay": 0,
+        "positive_practice": 0,
+        "queue_management": 0,
+        "none": 0
+      },
+      "equipment_failure": {
+        "accessibility_barrier": 0,
+        "equipment_failure": 0,
+        "information_gap": 0,
+        "intimidation": 0,
+        "logistics_delay": 0,
+        "positive_practice": 0,
+        "queue_management": 0,
+        "none": 0
+      },
+      "information_gap": {
+        "accessibility_barrier": 0,
+        "equipment_failure": 0,
+        "information_gap": 2,
+        "intimidation": 0,
+        "logistics_delay": 0,
+        "positive_practice": 0,
+        "queue_management": 0,
+        "none": 0
+      },
+      "intimidation": {
+        "accessibility_barrier": 0,
+        "equipment_failure": 0,
+        "information_gap": 0,
+        "intimidation": 1,
+        "logistics_delay": 0,
+        "positive_practice": 0,
+        "queue_management": 0,
+        "none": 0
+      },
+      "logistics_delay": {
+        "accessibility_barrier": 0,
+        "equipment_failure": 0,
+        "information_gap": 1,
+        "intimidation": 0,
+        "logistics_delay": 1,
+        "positive_practice": 0,
+        "queue_management": 0,
+        "none": 0
+      },
+      "positive_practice": {
+        "accessibility_barrier": 0,
+        "equipment_failure": 0,
+        "information_gap": 0,
+        "intimidation": 0,
+        "logistics_delay": 0,
+        "positive_practice": 1,
+        "queue_management": 0,
+        "none": 0
+      },
+      "queue_management": {
+        "accessibility_barrier": 0,
+        "equipment_failure": 0,
+        "information_gap": 0,
+        "intimidation": 0,
+        "logistics_delay": 1,
+        "positive_practice": 0,
+        "queue_management": 0,
+        "none": 0
+      }
+    },
+    "calibration": [
+      {
+        "band": "0.0 to 0.2",
+        "n": 0,
+        "accuracy": null
+      },
+      {
+        "band": "0.2 to 0.4",
+        "n": 4,
+        "accuracy": {
+          "value": 0.75,
+          "low": 0.3006,
+          "high": 0.9544,
+          "n": 4
+        }
+      },
+      {
+        "band": "0.4 to 0.6",
+        "n": 3,
+        "accuracy": {
+          "value": 0.6667,
+          "low": 0.2077,
+          "high": 0.9385,
+          "n": 3
+        }
+      },
+      {
+        "band": "0.6 to 0.8",
+        "n": 0,
+        "accuracy": null
+      },
+      {
+        "band": "0.8 to 1.0",
+        "n": 0,
+        "accuracy": null
+      }
+    ],
+    "cases": [
+      {
+        "clip_id": "yo-001",
+        "language": "yo",
+        "label": "logistics_delay",
+        "severity": 3,
+        "first_choice": "logistics_delay",
+        "first_severity": 2,
+        "confidence": 0.29070339411020757,
+        "text": null
+      },
+      {
+        "clip_id": "yo-002",
+        "language": "yo",
+        "label": "information_gap",
+        "severity": 2,
+        "first_choice": "information_gap",
+        "first_severity": 2,
+        "confidence": 0.5002323015361827,
+        "text": null
+      },
+      {
+        "clip_id": "ha-001",
+        "language": "ha",
+        "label": "intimidation",
+        "severity": 4,
+        "first_choice": "intimidation",
+        "first_severity": 4,
+        "confidence": 0.312128005825853,
+        "text": null
+      },
+      {
+        "clip_id": "ha-002",
+        "language": "ha",
+        "label": "information_gap",
+        "severity": 3,
+        "first_choice": "information_gap",
+        "first_severity": 2,
+        "confidence": 0.3741088027069552,
+        "text": null
+      },
+      {
+        "clip_id": "yo-003",
+        "language": "yo",
+        "label": "queue_management",
+        "severity": 2,
+        "first_choice": "logistics_delay",
+        "first_severity": 2,
+        "confidence": 0.26655257888167666,
+        "text": null
+      },
+      {
+        "clip_id": "ig-001",
+        "language": "ig",
+        "label": "positive_practice",
+        "severity": 0,
+        "first_choice": "positive_practice",
+        "first_severity": 0,
+        "confidence": 0.5317288810215026,
+        "text": null
+      },
+      {
+        "clip_id": "ig-003",
+        "language": "ig",
+        "label": "logistics_delay",
+        "severity": 3,
+        "first_choice": "information_gap",
+        "first_severity": 2,
+        "confidence": 0.40807072235514813,
+        "text": null
+      }
+    ]
+  }
+}

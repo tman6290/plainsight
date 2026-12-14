@@ -1,0 +1,28 @@
+# Bake-off environment (Python 3.15, Windows, CUDA 13.0 build of PyTorch).
+#   py -3.15 -m venv eval/.venv
+#   eval/.venv/Scripts/python -m pip install torch==2.14.1 --index-url https://download.pytorch.org/whl/cu130
+#   eval/.venv/Scripts/python -m pip install -r eval/requirements.txt
+# Licences: BSD-3-Clause (torch, numpy), Apache-2.0 (the rest), MIT (pytest, ruff).
+transformers==5.24.1
+tokenizers==0.23.3
+safetensors==0.8.0
+peft==0.22.0
+numpy==2.5.5
+pyarrow==26.0.1
+huggingface_hub==2.5.0
+pytest
+ruff
+# Prompt 03: the model service, its tests and the translation and triage comparisons.
+# Licences: MIT (fastapi), BSD-3-Clause (uvicorn, scikit-learn, httpx), Apache-2.0 (the rest).
+sentencepiece==0.2.3
+scikit-learn==1.9.1
+fastapi==0.165.0
+uvicorn==0.55.0
+python-multipart==0.0.34
+httpx==0.29.0
+sacrebleu==2.6.0
+# GPU mode only: quantises the translator on load. MIT.
+bitsandbytes==0.50.2
+# Prompt 07: the pipeline script signs reports as an enrolled device (ECDSA P-256).
+# Licence: Apache-2.0 OR BSD-3-Clause.
+cryptography==51.0.0

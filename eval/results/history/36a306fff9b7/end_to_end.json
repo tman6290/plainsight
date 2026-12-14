@@ -1,0 +1,306 @@
+{
+  "suite": "end_to_end",
+  "status": "ok",
+  "note": "",
+  "seed": 20261207,
+  "git_commit": "36a306fff9b7b06fbc655e4d1013639c170757ef",
+  "models": [
+    {
+      "stage": "speech",
+      "model_id": "michaelodafe/whisper-pidgin-v1",
+      "model_version": "a27e168161a2d6f12bb3e71ad9eafcd37067872b+base.41f01f3fe87f28c78e2fbf8b568835947dd65ed9"
+    },
+    {
+      "stage": "speech",
+      "model_id": "openai/whisper-large-v3-turbo",
+      "model_version": "41f01f3fe87f28c78e2fbf8b568835947dd65ed9"
+    },
+    {
+      "stage": "speech",
+      "model_id": "hf-audio/omniasr-ctc-1b-v2",
+      "model_version": "9e5b822cfca5bdbb03d8a0d42ff736189e15f5b2"
+    },
+    {
+      "stage": "translation",
+      "model_id": "google/madlad400-3b-mt",
+      "model_version": "fa184c675da0b5c9e1c8694fccd4e12e2d422094"
+    },
+    {
+      "stage": "triage",
+      "model_id": "plainsight/tfidf-logreg-baseline",
+      "model_version": "sklearn-1.9.1+data.06ebced5792c"
+    }
+  ],
+  "hardware": {
+    "os": "Windows 11",
+    "machine": "AMD64",
+    "cpu": "Intel64 Family 6 Model 183 Stepping 1, GenuineIntel",
+    "cpu_count": 32,
+    "python": "3.15.0",
+    "gpu": "NVIDIA GeForce RTX 5070 Laptop GPU, 8151 MiB"
+  },
+  "run_seconds": 0.07,
+  "finished_at": "2026-12-13T23:48:57Z",
+  "data": {
+    "rows": [
+      {
+        "model": "shipped_end_to_end",
+        "language": "all",
+        "n": 7,
+        "accuracy": {
+          "value": 0.5714,
+          "low": 0.2505,
+          "high": 0.8418,
+          "n": 7
+        },
+        "macro_f1": {
+          "value": 0.3933,
+          "low": 0.1667,
+          "high": 0.8857,
+          "n": 7
+        },
+        "severity_exact": {
+          "value": 0.4286,
+          "low": 0.1582,
+          "high": 0.7495,
+          "n": 7
+        },
+        "severity_within_one": {
+          "value": 0.8571,
+          "low": 0.4869,
+          "high": 0.9743,
+          "n": 7
+        },
+        "suggested": {
+          "value": 0.0,
+          "low": 0.0,
+          "high": 0.3543,
+          "n": 7
+        },
+        "abstention": {
+          "value": 1.0,
+          "low": 0.6457,
+          "high": 1.0,
+          "n": 7
+        },
+        "right_when_suggested": null
+      },
+      {
+        "model": "shipped_end_to_end",
+        "language": "ha",
+        "n": 2,
+        "accuracy": {
+          "value": 1.0,
+          "low": 0.3424,
+          "high": 1.0,
+          "n": 2
+        },
+        "macro_f1": {
+          "value": 1.0,
+          "low": 1.0,
+          "high": 1.0,
+          "n": 2
+        },
+        "severity_exact": {
+          "value": 0.5,
+          "low": 0.0945,
+          "high": 0.9055,
+          "n": 2
+        },
+        "severity_within_one": {
+          "value": 1.0,
+          "low": 0.3424,
+          "high": 1.0,
+          "n": 2
+        },
+        "suggested": {
+          "value": 0.0,
+          "low": 0.0,
+          "high": 0.6576,
+          "n": 2
+        },
+        "abstention": {
+          "value": 1.0,
+          "low": 0.3424,
+          "high": 1.0,
+          "n": 2
+        },
+        "right_when_suggested": null
+      },
+      {
+        "model": "shipped_end_to_end",
+        "language": "yo",
+        "n": 3,
+        "accuracy": {
+          "value": 0.3333,
+          "low": 0.0615,
+          "high": 0.7923,
+          "n": 3
+        },
+        "macro_f1": {
+          "value": 0.2222,
+          "low": 0.0,
+          "high": 1.0,
+          "n": 3
+        },
+        "severity_exact": {
+          "value": 0.6667,
+          "low": 0.2077,
+          "high": 0.9385,
+          "n": 3
+        },
+        "severity_within_one": {
+          "value": 1.0,
+          "low": 0.4385,
+          "high": 1.0,
+          "n": 3
+        },
+        "suggested": {
+          "value": 0.0,
+          "low": 0.0,
+          "high": 0.5615,
+          "n": 3
+        },
+        "abstention": {
+          "value": 1.0,
+          "low": 0.4385,
+          "high": 1.0,
+          "n": 3
+        },
+        "right_when_suggested": null
+      },
+      {
+        "model": "shipped_end_to_end",
+        "language": "ig",
+        "n": 2,
+        "accuracy": {
+          "value": 0.5,
+          "low": 0.0945,
+          "high": 0.9055,
+          "n": 2
+        },
+        "macro_f1": {
+          "value": 0.5,
+          "low": 0.0,
+          "high": 1.0,
+          "n": 2
+        },
+        "severity_exact": {
+          "value": 0.0,
+          "low": 0.0,
+          "high": 0.6576,
+          "n": 2
+        },
+        "severity_within_one": {
+          "value": 0.5,
+          "low": 0.0945,
+          "high": 0.9055,
+          "n": 2
+        },
+        "suggested": {
+          "value": 0.0,
+          "low": 0.0,
+          "high": 0.6576,
+          "n": 2
+        },
+        "abstention": {
+          "value": 1.0,
+          "low": 0.3424,
+          "high": 1.0,
+          "n": 2
+        },
+        "right_when_suggested": null
+      },
+      {
+        "model": "shipped_end_to_end",
+        "language": "pcm",
+        "n": 0,
+        "accuracy": null,
+        "macro_f1": null,
+        "severity_exact": null,
+        "severity_within_one": null,
+        "suggested": null,
+        "abstention": null,
+        "right_when_suggested": null
+      },
+      {
+        "model": "shipped_end_to_end",
+        "language": "en",
+        "n": 0,
+        "accuracy": null,
+        "macro_f1": null,
+        "severity_exact": null,
+        "severity_within_one": null,
+        "suggested": null,
+        "abstention": null,
+        "right_when_suggested": null
+      }
+    ],
+    "not_processed": 0,
+    "cases": [
+      {
+        "clip_id": "yo-001",
+        "language": "yo",
+        "label": "logistics_delay",
+        "severity": 3,
+        "first_choice": "information_gap",
+        "first_severity": 2,
+        "confidence": 0.23518674791112743
+      },
+      {
+        "clip_id": "yo-002",
+        "language": "yo",
+        "label": "information_gap",
+        "severity": 2,
+        "first_choice": "information_gap",
+        "first_severity": 2,
+        "confidence": 0.18352913958336214
+      },
+      {
+        "clip_id": "ha-001",
+        "language": "ha",
+        "label": "intimidation",
+        "severity": 4,
+        "first_choice": "intimidation",
+        "first_severity": 4,
+        "confidence": 0.3270618770901561
+      },
+      {
+        "clip_id": "ha-002",
+        "language": "ha",
+        "label": "information_gap",
+        "severity": 3,
+        "first_choice": "information_gap",
+        "first_severity": 2,
+        "confidence": 0.2444850762944567
+      },
+      {
+        "clip_id": "yo-003",
+        "language": "yo",
+        "label": "queue_management",
+        "severity": 2,
+        "first_choice": "logistics_delay",
+        "first_severity": 2,
+        "confidence": 0.27673898803739433
+      },
+      {
+        "clip_id": "ig-001",
+        "language": "ig",
+        "label": "positive_practice",
+        "severity": 0,
+        "first_choice": "intimidation",
+        "first_severity": 4,
+        "confidence": 0.2529634712841967
+      },
+      {
+        "clip_id": "ig-003",
+        "language": "ig",
+        "label": "logistics_delay",
+        "severity": 3,
+        "first_choice": "logistics_delay",
+        "first_severity": 2,
+        "confidence": 0.4206321883404007
+      }
+    ]
+  }
+}

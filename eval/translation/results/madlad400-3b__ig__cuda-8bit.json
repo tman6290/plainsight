@@ -1,0 +1,30 @@
+{
+  "schema_version": 1,
+  "model_key": "madlad400-3b",
+  "model_id": "google/madlad400-3b-mt",
+  "model_version": "fa184c675da0b5c9e1c8694fccd4e12e2d422094",
+  "licence": "Apache-2.0",
+  "language": "ig",
+  "device": "cuda-8bit",
+  "sentences": 100,
+  "load_seconds": 24.01,
+  "inputs": {
+    "clean": {
+      "chrf_pp": 50.02,
+      "chrf_pp_low": 47.45,
+      "chrf_pp_high": 52.58,
+      "bleu": 26.99,
+      "empty_outputs": 0,
+      "seconds_per_sentence": 4.929
+    },
+    "asr": {
+      "chrf_pp": 28.83,
+      "chrf_pp_low": 26.12,
+      "chrf_pp_high": 31.5,
+      "bleu": 6.15,
+      "empty_outputs": 0,
+      "seconds_per_sentence": 7.019
+    }
+  },
+  "peak_vram_mb": 7434
+}

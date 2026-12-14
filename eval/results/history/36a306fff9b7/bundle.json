@@ -1,0 +1,40 @@
+{
+  "suite": "bundle",
+  "status": "ok",
+  "note": "",
+  "seed": 20261207,
+  "git_commit": "36a306fff9b7b06fbc655e4d1013639c170757ef",
+  "models": [],
+  "hardware": {
+    "os": "Windows 11",
+    "machine": "AMD64",
+    "cpu": "Intel64 Family 6 Model 183 Stepping 1, GenuineIntel",
+    "cpu_count": 32,
+    "python": "3.15.0",
+    "gpu": "NVIDIA GeForce RTX 5070 Laptop GPU, 8151 MiB"
+  },
+  "run_seconds": 4.24,
+  "finished_at": "2026-12-13T23:49:01Z",
+  "data": {
+    "apps": {
+      "observer": {
+        "first_load_files": [
+          "/assets/index-BPp90jxX.js"
+        ],
+        "first_load_gzip_kb": 120.7,
+        "all_js_gzip_kb": 130.5,
+        "files": 3
+      },
+      "dashboard": {
+        "first_load_files": [
+          "/assets/index-RM1sYSGJ.js"
+        ],
+        "first_load_gzip_kb": 127.9,
+        "all_js_gzip_kb": 127.9,
+        "files": 1
+      }
+    },
+    "budget_kb": 200,
+    "within_budget": true
+  }
+}

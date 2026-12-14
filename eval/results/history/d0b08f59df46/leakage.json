@@ -1,0 +1,90 @@
+{
+  "suite": "leakage",
+  "status": "ok",
+  "note": "",
+  "seed": 20261207,
+  "git_commit": "d0b08f59df46b60e69987b91be55b9ea4d0d11a4",
+  "models": [],
+  "hardware": {
+    "os": "Windows 11",
+    "machine": "AMD64",
+    "cpu": "Intel64 Family 6 Model 183 Stepping 1, GenuineIntel",
+    "cpu_count": 32,
+    "python": "3.15.0",
+    "gpu": "NVIDIA GeForce RTX 5070 Laptop GPU, 8151 MiB"
+  },
+  "run_seconds": 0.09,
+  "finished_at": "2026-12-02T10:58:48Z",
+  "data": {
+    "testset_rows": 0,
+    "testset_counts": {
+      "ha": {
+        "rows": 0,
+        "voice": 0,
+        "text": 0,
+        "recorded": 0,
+        "public": 0
+      },
+      "yo": {
+        "rows": 0,
+        "voice": 0,
+        "text": 0,
+        "recorded": 0,
+        "public": 0
+      },
+      "ig": {
+        "rows": 0,
+        "voice": 0,
+        "text": 0,
+        "recorded": 0,
+        "public": 0
+      },
+      "pcm": {
+        "rows": 0,
+        "voice": 0,
+        "text": 0,
+        "recorded": 0,
+        "public": 0
+      },
+      "en": {
+        "rows": 0,
+        "voice": 0,
+        "text": 0,
+        "recorded": 0,
+        "public": 0
+      }
+    },
+    "checked": [
+      {
+        "set": "data/testset/manifest.csv",
+        "texts": 0,
+        "clips": 0
+      },
+      {
+        "set": "eval/data/neutrality_reports.csv",
+        "texts": 24,
+        "clips": 0
+      },
+      {
+        "set": "eval/data/masking_cases.csv",
+        "texts": 56,
+        "clips": 0
+      },
+      {
+        "set": "eval/data/robustness_paraphrases.csv",
+        "texts": 56,
+        "clips": 0
+      }
+    ],
+    "reference_sizes": {
+      "training:data/starter/incident_reports_synthetic.csv": 400,
+      "training:services/ai/plainsight_ai/triage/data/paraphrases.csv": 140,
+      "tuning:eval/triage/devset.csv": 68,
+      "prompt_examples:services/ai/tests/test_service.py": 6,
+      "model_selection:eval/bakeoff/manifests (+ cached references)": 1000
+    },
+    "blocking": [],
+    "warnings": [],
+    "rule": "normalised exact match, or a near copy: 6+ words and word-trigram Jaccard >= 0.6"
+  }
+}

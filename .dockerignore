@@ -1,0 +1,19 @@
+# Keep secrets, local state and bulk out of every build context.
+.git
+.env
+.env.*
+!.env.example
+var
+**/node_modules
+**/dist
+**/coverage
+**/__pycache__
+**/.venv
+eval
+design
+docs
+prompts
+data/testset
+.claude
+*.pem
+*.key

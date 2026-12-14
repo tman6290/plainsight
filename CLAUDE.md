@@ -10,8 +10,24 @@ Hackathon prototype for #AI4Elections 2026 (Rise Networks), Track 5: Election Ob
 
 - Sprint: Sat 28 Nov to Sun 13 Dec 2026.
 - Feature freeze: Sun 6 Dec. After it: fix bugs, measure, document.
-- Submit: Sun 13 Dec, before noon WAT. Demo Day: 15 to 16 Dec.
+- Submit: Sun 13 Dec (team target). Official deadline: Mon 14 Dec 2026, 12:00 noon, confirmed by the organisers on Slack on 1 Dec and again on 9 Dec. They gave no time zone; assume WAT. Monday morning is buffer only.
+- Grand Finale: Sat 19 Dec 2026 (Slack, 9 Dec). The organisers' older documents put Demo Day on 15 to 16 Dec and have not restated it since, so treat those two days as unconfirmed.
+- `docs/ORGANISER_UPDATES.md` holds what the organisers said on Slack, which you cannot read. Read it at the start of a session. Where it and the organisers' repo disagree, it wins.
 - `docs/SPRINT_PLAN.md` holds the milestones. At the start of a session, compare today's date with that table and tell Tofa if the work runs behind.
+
+## Where things stand (Mon 14 Dec 2026, 00:30 WAT: deadline day)
+
+Written by the Claude app, from the organisers' Slack posts. Compare the date above with today before you rely on it.
+
+- **Deadline: today, Mon 14 Dec 2026, 12:00 noon WAT.** No extension announced.
+- **The organisers are silent since Fri 11 Dec.** No Azure invitation has reached any team, and no submission form exists. `docs/ORGANISER_UPDATES.md` has the detail.
+- **The submission needs two URLs:** a deployment URL on the hackathon's own Microsoft Azure, and the repository URL (Slack, 10 Dec). A team hosted elsewhere must host again on that Azure (Slack, 11 Dec).
+- **Nothing is deployed.** No Azure access yet. Propose the deployment and wait for Tofa's go-ahead before you create a cloud resource. Synthetic data only. `prompts/11-azure-deploy.md` is ready for the moment access arrives.
+- **Code:** the latest work sits on `feat/stt-providers` (last commit 6 Dec), 88 commits ahead of `main`. `origin/main` holds only the first commit. The repo is still private. The working tree holds uncommitted document edits from 10 and 14 Dec.
+- **History:** two things in the branch history must not go public: public-corpus sentences that name real politicians (commit `5afc996`, prompt 02 branch) and the text of clip `ig-002`. `prompts/10-submission-day.md` proposes a release branch with a clean history.
+- **Test set:** seven rows in `data/testset/manifest.csv`. Each has `consent_public = no`, so no recording goes into the repo, a video or a third-party service.
+- **Still open:** `npm run docs:check` says 10 of 16 documents are open (run 14 Dec). The evaluation tables wait for `eval/run_all.py`. Sign-offs in `docs/AI_ASSISTANCE_LOG.md` and `docs/SECURITY.md` wait for Tofa. The 3-minute video, the flip to public and the submission itself remain.
+- **Today's prompt:** `prompts/10-submission-day.md`.
 
 ## Hard rules
 
@@ -56,6 +72,8 @@ data/starter      organisers' synthetic data (CC BY 4.0), read-only
 data/testset      our multilingual test set (Bunmi owns it), held out from training
 design            UI references: DESIGN.md, tokens.css, 13 screens (HTML and PNG), fonts
 eval              bake-off and evaluation harness, results
+deploy/web        web container: both static builds behind nginx
+scripts           licence audit, documents check, model service launcher
 docs              architecture, rules, submission documents, logs
 prompts           one task prompt per milestone
 ```
@@ -114,21 +132,67 @@ Ask Tofa before you:
 
 Windows 11, 32 GB RAM, NVIDIA RTX 5070, Docker Desktop, Git over SSH. Write npm scripts that run in PowerShell and in bash. Add no bash-only script. Files use LF line endings (`.gitattributes` enforces it).
 
-Phone testing needs a secure context. Microphone capture, Web Crypto and service workers fail on `http://192.168.x.x`. Use `adb reverse` (the phone reaches the laptop as `localhost`) for daily work and an HTTPS tunnel for the offline demo. `prompts/01-walking-skeleton.md` explains both.
+Tofa's test phone is an iPhone. Phone testing needs a secure context: microphone capture, Web Crypto and service workers fail on `http://192.168.x.x`. Reach the dev server from the iPhone through an HTTPS tunnel. `adb reverse` serves a borrowed Android phone. `docs/IOS_NOTES.md` lists how Safari differs (recording format, no background upload, storage and the device key) and what the build does about it. Read it before any observer-app work.
 
 ## Commands
 
-Prompt 01 creates these. Keep this list current.
+Keep this list current. Each one runs from the repo root, in PowerShell and in bash.
 
 ```
-docker compose up -d db     # PostgreSQL with pgvector
-npm run db:migrate          # apply migrations
-npm run db:seed             # load the synthetic polling units
-npm run dev                 # API, observer app and dashboard
-npm test                    # unit and integration tests
-npm run lint
+npm ci                      # install from the lockfile
+docker compose up -d db     # PostgreSQL with pgvector (host port from POSTGRES_PORT)
+npm run db:migrate          # apply db/migrations in order
+npm run db:seed             # load the 900 synthetic polling units
+npm run demo:seed           # demo admin, seven synthetic reports, three invites (API running; prints a password once)
+npm run coordinator:create -- admin-01   # first admin, or a password reset; asks for the password
+npm run key:generate        # create the server signing key, once (var/keys, gitignored)
+npm run dev                 # API (4000), observer app (5173) and dashboard (5174)
+npm run audit:backfill      # once, on a database that predates the audit log
+npm run tamper:check        # recompute the chain and check each stored report
+npm run checkpoint:export   # write the latest signed checkpoint to a file
+npm run receipt:verify -- receipt.json   # check a receipt against a running API
+npm run stt:bench            # WER, CER and time per transcription provider on eval/stt-bench/clips (model service running)
+npm run dev:ai              # model service on 127.0.0.1:8000 (GPU; about 45 s to load, 7.4 GB of VRAM)
+npm test                    # unit and integration tests; uses the plainsight_test database
+npm run lint                # ESLint, then Prettier in check mode
+npm run format              # Prettier in write mode
 npm run typecheck
+npm run build               # production builds of both front ends
+npm run licence:audit       # each dependency, model and dataset against the permissive list; writes docs/THIRD_PARTY_LICENCES.md
+npm run docs:check          # submission documents: missing files and placeholder text
+docker compose up --build   # the whole stack in containers, CPU models, demo data (README, quick start A)
+eval/.venv/Scripts/python scripts/licence_audit_python.py   # after a change to a requirements file, before licence:audit
+npx vitest run --project api        # one project: shared, api, observer or dashboard
+npm run dev -w @plainsight/observer # one workspace on its own
+npm run build -w @plainsight/observer   # app, then service worker (two Vite steps)
+npm run preview -w @plainsight/observer # serve that build on 5173; the service worker runs only here
+eval/.venv/Scripts/python eval/bakeoff/run.py --report-only   # rebuild eval/bakeoff/RESULTS.md from stored results
+eval/.venv/Scripts/python eval/bakeoff/run.py                 # full speech bake-off (GPU; downloads models on first run)
+eval/.venv/Scripts/python -m pytest eval/bakeoff/tests services/ai/tests
+eval/.venv/Scripts/python -m ruff check services/ai eval      # lint only; do not run ruff format on the repo
+eval/.venv/Scripts/python eval/triage/run.py --report-only     # rebuild eval/triage/RESULTS.md (drop the flag to rerun; GPU)
+eval/.venv/Scripts/python eval/translation/run.py --report-only
+eval/.venv/Scripts/python eval/pipeline/run.py                 # one clip per language through the API (API and model service running)
+eval/.venv/Scripts/python eval/run_all.py                     # evaluation harness: results, failures, docs/EVALUATION_REPORT.md and the number check
+eval/.venv/Scripts/python eval/run_all.py --live              # plus latency and the design audit (database, API, model service, var/evaltools)
+eval/.venv/Scripts/python -m pytest eval/tests                # the harness's own tests
 ```
+
+Notes:
+
+- The model service must run its models on its main thread: on Python 3.15 for Windows a model called from a worker thread crashes the process. Keep `POST /v1/process` an `async def`.
+- A full `docker compose up` uses the project name `plainsight`, the same as the development database. On Tofa's laptop test it under another name and other ports: `docker compose -p psfresh up`, with `POSTGRES_PORT`, `OBSERVER_PORT` and `DASHBOARD_PORT` set in `.env`.
+- The web container's `nginx.conf` is rendered at build time by `deploy/web/render-nginx.mjs` from `packages/shared/src/headers.ts`. Change headers there, never in a hand-written nginx file.
+- With no model service running, set `AI_WORKER=false` in `.env`, or reports end as "The AI check failed".
+- Reports need an enrolled device: sign in to the dashboard as an admin, create an invite and open its link in the observer app. API tests enrol a throwaway key by themselves (`apps/api/test/helpers.ts`).
+- `eval/pipeline/run.py` enrols its own device and signs each report (since prompt 07). It creates the admin `eval-07` with a fresh random password each run: point it at a rehearsal database only.
+- The design audit's browser tools live in `var/evaltools` (gitignored): `npm install --prefix var/evaltools --save-exact playwright-core@1.65.2 axe-core@4.14.1 lighthouse@13.6.0`. axe-core is MPL-2.0 and never enters `package.json`.
+- The API tests need `ffmpeg` and `ffprobe` on the PATH. They generate synthetic clips; no recording sits in git.
+- Tofa's machine runs its own PostgreSQL on 5432, so `.env` sets `POSTGRES_PORT=5433`.
+- Both front ends run without the React plugin and without inline `style` attributes, so the Content Security Policy stays strict. Add neither.
+- npm blocks dependency install scripts by default. Leave them blocked.
+- The Python environment lives in `eval/.venv` (Python 3.15, PyTorch with CUDA). `eval/bakeoff/README.md` has the setup. On Linux or macOS the interpreter is `eval/.venv/bin/python`.
+- No sentence from a public speech corpus enters git: the Pidgin corpus names real politicians and parties. Results hold counts; the text stays in `~/.cache/plainsight-bakeoff`.
 
 ## Writing style for docs
 

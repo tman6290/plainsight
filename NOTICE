@@ -40,8 +40,62 @@ Fonts (design/fonts)
     Font files taken from the Fontsource packages @fontsource/andika 5.3.0
     and @fontsource/bricolage-grotesque 5.3.0.
 
-Models, speech corpora and software dependencies
-------------------------------------------------
+Models
+------
 
-To complete in prompt 08 (licence audit): each model, each corpus and each
-dependency with its licence and required attribution.
+No model weight file is in this repository. The model service downloads each
+one from the Hugging Face model hub at a pinned revision (docs/MODEL_CARD.md).
+
+  - Omnilingual ASR, CTC 1B and CTC 300M. Copyright (c) Meta Platforms, Inc.
+    and affiliates. Apache License 2.0.
+    hf-audio/omniasr-ctc-1b-v2, hf-audio/omniasr-ctc-300m-v2
+  - Whisper large-v3-turbo and Whisper large-v3. Copyright (c) OpenAI.
+    MIT License (large-v3-turbo), Apache License 2.0 (large-v3).
+    openai/whisper-large-v3-turbo, openai/whisper-large-v3
+  - whisper-pidgin-v1 (LoRA adapter), by the model hub user michaelodafe. MIT License.
+    michaelodafe/whisper-pidgin-v1
+  - MADLAD-400 3B. Copyright (c) Google LLC. Apache License 2.0.
+    google/madlad400-3b-mt
+  - M2M100 418M. Copyright (c) Meta Platforms, Inc. and affiliates.
+    MIT License. facebook/m2m100_418M
+  - Used in comparisons only, not shipped: obum-whisper-medium-nigerian-pidgin
+    (Mansa Labs, CC BY 4.0), Qwen2.5 0.5B and 1.5B Instruct (Alibaba Cloud,
+    Apache License 2.0), OPUS-MT ha-en, yo-en and ig-en (Helsinki-NLP,
+    Apache License 2.0).
+
+Speech corpora
+--------------
+
+Used to score speech models. No audio and no sentence from either corpus is
+in this repository; the manifests under eval/bakeoff/manifests name clips by
+their place in the corpus and a hash of the audio.
+
+  - FLEURS, by Google Research. CC BY 4.0.
+    https://huggingface.co/datasets/google/fleurs
+    Conneau et al., "FLEURS: Few-shot Learning Evaluation of Universal
+    Representations of Speech", 2022.
+  - Nigerian Pidgin ASR corpus 1.0. CC BY 4.0.
+    https://huggingface.co/datasets/asr-nigerian-pidgin/nigerian-pidgin-1.0
+
+Software dependencies
+---------------------
+
+docs/THIRD_PARTY_LICENCES.md lists each npm and Python package with its
+version and licence. `npm run licence:audit` regenerates it and fails on a
+licence outside the permissive list. Exceptions, each used unmodified:
+
+  - lightningcss (MPL-2.0): a build-time part of Vite. It reaches no user.
+    Source: https://github.com/parcel-bundler/lightningcss
+  - tqdm (MPL-2.0 and MIT) and certifi (MPL-2.0): arrive with the model
+    libraries. Sources: https://github.com/tqdm/tqdm ,
+    https://github.com/certifi/python-certifi
+  - busboy and streamsearch (MIT): their package.json names no licence; the
+    LICENSE file in each package holds the MIT text.
+  - A GPU build of PyTorch on Linux installs NVIDIA's CUDA runtime libraries
+    under NVIDIA's own licence terms. The default CPU build does not.
+
+Tools the stack runs and this repository does not contain: ffmpeg
+(LGPL-2.1-or-later, with GPL parts in distribution builds; installed from the
+operating system's package and run as a separate program), PostgreSQL and
+pgvector (PostgreSQL Licence), nginx (BSD-2-Clause), Node.js (MIT), Python
+(PSF Licence).

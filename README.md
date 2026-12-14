@@ -1,66 +1,242 @@
 # Plain Sight
 
-> Voice-first incident reporting for accredited election observers, with a human coordinator deciding on each report. **Track:** 5 | **Team:** Team Farinu | **Status:** Prototype in progress
+> An election observer speaks a report in their own language, with or without signal. A coordinator gets a transcribed, translated, categorised and signed record, and decides what to do with it.
+>
+> **Track:** 5, Election Observation and Citizen Accountability | **Team:** Team Farinu | **Status:** working prototype, #AI4Elections Hackathon 2026
 
-Structure follows the organisers' `README_TEMPLATE.md`. Sections marked *pending* fill in as the sprint lands. "Plain Sight" is a working name.
+Structure follows the organisers' `README_TEMPLATE.md`. "Plain Sight" is a working name.
+
+**Prototype. Fictional data only. Not approved for operational electoral deployment.** Winning a prize would not change that.
 
 ## Problem
 
-On election day, observers send incident reports from polling units in different languages, formats and levels of detail. Coordinators at observer groups decide under time pressure which reports are complete, which repeat the same incident and which need follow-up. Observers who prefer Hausa, Yorùbá, Igbo or Pidgin, or who have low literacy, struggle to file detailed written reports, and networks drop at many polling units.
+On election day, observers send incident reports from polling units in different languages, formats and levels of detail. Coordinators at observer groups decide under time pressure which reports are complete, which repeat the same incident and which need follow-up. Observers who prefer Hausa, Yorùbá, Igbo or Pidgin, or who have low literacy, struggle to file detailed written reports, and networks drop at many polling units. A report that anyone could alter afterwards carries little weight as evidence.
 
 Track 5 brief, problem statements 5A, 5B, 5C and 5E. Full statement: `docs/PROBLEM_STATEMENT.md`.
 
 ## What it does (and does not do)
 
-- Does: take a spoken or typed report in Hausa, Yorùbá, Igbo, Pidgin or English, offline if needed.
-- Does: transcribe, translate to English, and suggest a category and severity with a confidence score.
-- Does: sign each report on the phone, log each event in a hash-chained audit log, and give the observer a receipt.
-- Does: put each report in front of a human coordinator who confirms, corrects, merges or rejects it.
+- Does: take a spoken or typed report in Hausa, Yorùbá, Igbo, Pidgin or English, offline if needed, and send it when the network returns.
+- Does: transcribe, translate to English, and suggest a category and severity with a confidence score. Open models, run on the team's own machine.
+- Does: sign each report on the phone, log each event in a hash-chained audit log, and give the observer a signed receipt that anyone can verify.
+- Does: put each report in front of a human coordinator who confirms, corrects, merges or rejects it, and show the observer the outcome.
+- Does: flag a stored report that someone changed in the database.
 - Does NOT: declare results, rule on fraud, name wrongdoers or publish anything.
 - Does NOT: store an observer's name, phone number, email, GPS position or IP address.
-- Does NOT: take reports from the public. Accredited observers join by invite.
-- Does NOT: touch INEC systems or real election data. Polling units are fictional.
+- Does NOT: take reports from the public. Accredited observers join by a single-use invite.
+- Does NOT: delete a report. A coordinator rejects with a reason, and the log keeps the trace.
+- Does NOT: touch INEC systems or real election data. Polling units are the organisers' fictional set.
 
 ## Demo
 
-*Pending.* Video (3 minutes) and demo link arrive on Sat 12 Dec 2026.
+- Video (2 minutes 24 seconds): [docs/demo/plainsight-demo.mp4](docs/demo/plainsight-demo.mp4), 11.7 MB. Synthetic data only. The narration and the Hausa report voice are AI-generated (see `docs/AI_ASSISTANCE_LOG.md`, 14 Dec).
+- Hosted demo link: none. The organisers' Azure invitation had not reached the team by the deadline (Mon 14 Dec 2026, 12:00 noon WAT), so the Docker setup below is the fallback. The team will deploy to the hackathon's Azure as soon as access arrives.
+- History: the public repository holds the prototype as submitted, in one commit. `docs/AI_ASSISTANCE_LOG.md` carries the record of the work, task by task.
+- The two moments the demo shows: a report filed in airplane mode reaches the dashboard once the network returns; and a report edited in the database is flagged while the observer's receipt proves the original (`docs/demo/moment-2.md`).
+
+Screens from the Docker setup below, with synthetic data:
+
+| Observer app | Coordinator dashboard |
+| --- | --- |
+| <img src="docs/screenshots/observer-new-report.png" alt="Observer app: the polling unit, a large record button, a link to type a report instead" width="260"> | <img src="docs/screenshots/dashboard-queue.png" alt="Dashboard: the ranked review queue, each report with a suggested category, severity and confidence" width="560"> |
+| <img src="docs/screenshots/observer-receipt.png" alt="Observer app: a signed receipt with a QR code, the log entry number and a fingerprint" width="260"> | <img src="docs/screenshots/dashboard-review.png" alt="Dashboard: the review desk, with the observer's words, the AI suggestion and the coordinator's decision" width="560"> |
 
 ## Quick start
 
-*Pending prompt 01.* Today the repo holds the scaffold and the database service:
+`docs/fresh-clone-test.md` records these steps run from a fresh clone, with each wait and each stumble.
+
+### A. The whole stack in Docker (no GPU needed)
+
+You need Docker Desktop (or Docker Engine with Compose v2), with about 8 GB of memory given to Docker and about 15 GB of free disk. Nothing else: no Node, no Python.
+
+**It downloads about 7 GB the first time**: roughly 2 GB of images and packages during the build, then 4.6 GB of model weights at the first start. Do not run it on a metered connection without knowing that. Later starts download nothing.
+
+```bash
+git clone <this repository> plainsight
+cd plainsight
+cp .env.example .env        # PowerShell: Copy-Item .env.example .env
+```
+
+Open `.env` and set two passwords, letters and digits only, 12 characters or more each:
+
+```
+POSTGRES_PASSWORD=...
+API_DB_PASSWORD=...
+```
+
+Then:
+
+```bash
+docker compose up --build
+```
+
+- The first build took about 16 minutes on the team's laptop. The first start then downloads about 5 GB of open model weights, which took about 7 more; on a slow line that is the long wait. Later starts take about a minute.
+- Once the API is up, the `demo` step prints **"Plain Sight demo data is ready"**, then a username (`demo-admin`), a password made for your install, and three invite links. If you started with `-d`, read it with `docker compose logs demo`.
+- The apps work before the models have loaded: the dashboard at `http://localhost:5174`, the observer app at `http://localhost:5173`. Until then each report reads "With the AI"; its suggestion appears by itself once the model service is ready (`docker compose ps` shows `ai` as healthy).
+
+Next:
+
+1. Open `http://localhost:5174` in Chrome, Edge or Firefox and sign in as `demo-admin`. Seven synthetic reports wait in the queue. Open one, and confirm, correct or reject it.
+2. Open one of the printed invite links (`http://localhost:5173/join#…`) in the same browser. That enrols the browser as an observer's phone. Pick a polling unit, then type or record a report and send it.
+3. Back on the dashboard, the new report appears in the queue with its transcript, translation and suggestion. On the observer app, "My reports" shows its status and its receipt. A typed report takes about a second; a voice report took 9 to 20 seconds on the CPU models in the test run.
+
+Stop with `Ctrl+C` or `docker compose down`. `docker compose down -v` also deletes the database, the signing key and the downloaded models.
+
+Notes:
+
+- This runs the **CPU models**, which are smaller and weaker than the GPU ones. With an NVIDIA GPU of 8 GB or more: `docker compose -f docker-compose.yml -f docker-compose.gpu.yml up --build`. That path downloads far more: about 5 GB of GPU libraries at build time and about 17 GB of model weights at the first start. The GPU image builds; it has not been run end to end, because the team stopped the test to save data. The GPU models themselves run daily in the development setup below.
+- The demo reports are the organisers' synthetic sentences, which the triage model trained on, so its confident suggestions on them show the flow, not accuracy. Type your own report to see an honest one.
+- If port 5432, 5173 or 5174 is taken, set `POSTGRES_PORT`, `OBSERVER_PORT` or `DASHBOARD_PORT` in `.env`.
+- Safari refuses the dashboard's `Secure` session cookie on plain `http://localhost`. Use Chrome, Edge or Firefox.
+- More invites: sign in, open "Invites and devices", create an invite. More accounts: `docker compose run --rm api node --import tsx src/cli/createAdmin.ts <username>`.
+- A phone needs HTTPS, because browsers allow the microphone in a secure context only. `docs/IOS_NOTES.md`, section 2, has the steps.
+
+### B. Development setup (Node on the machine)
+
+You need Node 24.7 or newer, Docker Desktop for the database, and `ffmpeg` on the PATH (the API checks each recording with `ffprobe`). On Windows: `winget install Gyan.FFmpeg`.
 
 ```bash
 cp .env.example .env        # PowerShell: Copy-Item .env.example .env
-# set POSTGRES_PASSWORD in .env
-docker compose up -d db
+# In .env: set POSTGRES_PASSWORD, and put the same password in DATABASE_URL.
+# Set a password of 12 characters or more in API_DATABASE_URL: the API signs in
+# as that role, which cannot change the audit log. db:migrate creates it.
+# With no model service running, add AI_WORKER=false.
+# If PostgreSQL already runs on this machine, set POSTGRES_PORT=5433 and use
+# port 5433 in DATABASE_URL and API_DATABASE_URL.
+
+npm ci
+docker compose up -d db     # PostgreSQL 17 with pgvector, bound to localhost
+npm run db:migrate          # applies db/migrations in order
+npm run db:seed             # loads the 900 fictional polling units
+npm run key:generate        # writes the server signing key to var/keys, once
+npm run dev                 # API on 4000, observer app on 5173, dashboard on 5174
+```
+
+In a second terminal, either seed the demo data (an admin, seven reports, three invite links):
+
+```bash
+npm run demo:seed
+```
+
+or create your own admin and invites:
+
+```bash
+npm run coordinator:create -- admin-01    # asks for a password of 12 characters or more
+```
+
+Then sign in at `http://localhost:5174`, open "Invites and devices", create an invite and open its link in the browser that will file reports.
+
+The model service needs a Python environment with PyTorch (`eval/bakeoff/README.md` has the setup; about 7.4 GB of GPU memory in GPU mode). Start it with `npm run dev:ai`. Without it, reports are stored, signed and reviewable, and carry no AI suggestion.
+
+Transcription sits behind a provider setting. With nothing set, each recording goes to the model service on this machine (`STT_PROVIDER=local`). `STT_PROVIDER`, or `STT_PROVIDER_HA`, `_YO`, `_IG`, `_PCM` or `_EN` for one language, names another provider. One other provider exists: `azure` (Azure LLM Speech). It is off by default, needs `AZURE_SPEECH_KEY` and `AZURE_SPEECH_ENDPOINT`, never gets Pidgin, and sends the recording to a Microsoft region in Europe. A clip Azure fails on goes to the local provider. No live Azure call has been made: the team has no key, and the tests mock the HTTP call. `npm run stt:bench` compares the configured providers on your own clips (`eval/stt-bench/README.md`).
+
+The offline shell needs the production build: `npm run build -w @plainsight/observer`, then `npm run preview -w @plainsight/observer` in place of the observer dev server.
+
+Checks:
+
+```bash
+npm test                    # creates the plainsight_test database on first run
+npm run lint
+npm run typecheck
+npm run licence:audit       # each dependency, model and dataset against the permissive list
+npm run tamper:check        # recompute the audit chain and check each stored report
 ```
 
 ## Data
 
-- Organisers' synthetic starter pack (`data/starter/`, CC BY 4.0, all fictional).
-- The team's multilingual test set (`data/testset/`), recorded by consenting volunteers.
-- Public speech corpora for the model comparison, listed in `eval/bakeoff/CANDIDATES.md` once the bake-off runs.
+- **Organisers' synthetic starter pack** (`data/starter/`, CC BY 4.0, all fictional): the 900 polling units, the triage model's training reports and the demo reports.
+- **Synthetic sets written for this project**: paraphrases that train the triage model, a dev set, and the evaluation harness's party-swap, name-masking and paraphrase sets. Fictional parties and names only.
+- **Public speech corpora**, used only to score speech models: FLEURS and the Nigerian Pidgin ASR corpus 1.0 (both CC BY 4.0). No clip and no sentence from them is in the repo.
+- **The team's multilingual test set** (`data/testset/`), recorded by consenting volunteers: on 14 Dec 2026 it holds seven clips (two Hausa, three Yorùbá, two Igbo). The recordings and their reference text stay out of the repository, because the speakers agreed to evaluation and not to publication; the manifest keeps the labels.
 
-**No personal voter data and no live-system data.** See `docs/DATASHEET.md`.
+**No personal voter data and no live-system data.** See `docs/DATASHEET.md` and `docs/THIRD_PARTY_LICENCES.md`.
 
 ## How it works
 
-Observer PWA (React) to API (Node, Express, TypeScript) to PostgreSQL, with a Python model service on an internal network. Design: `docs/ARCHITECTURE.md`.
+```
+Observer phone (PWA)          Server (Docker Compose)                Coordinator
+record or type        ->      nginx: static apps, headers, limits
+queue offline                 API: verify signature, store,    ->    ranked queue
+sign with device key          audit log, signed receipt              audio beside transcript
+keep the receipt      <-      model service: speech, translation,    confirm, correct,
+see the outcome               category, severity, confidence         merge or reject
+                              PostgreSQL: reports, reviews, log      export (names masked)
+```
+
+1. **Capture.** The observer records or types. The phone stores the report, signs it with a key that never leaves the device (ECDSA P-256) and sends it when it can.
+2. **Receive.** The API verifies the signature, stores the report, appends a hash-chained audit entry and returns a signed receipt, in one transaction.
+3. **Prepare.** The model service transcribes (one open speech model per language), translates Hausa, Yorùbá and Igbo to English, and suggests a category and a severity. Under a confidence threshold it suggests nothing.
+4. **Decide.** The coordinator sees a ranked queue, plays the audio beside the transcript, and confirms, corrects, merges or rejects. Each decision is logged. The observer's phone shows the outcome.
+5. **Verify.** A tamper check recomputes the chain and compares each stored report with what its observer signed. Anyone holding a receipt can verify it without trusting the server's answer.
+
+Stack: React and Vite (two static front ends), Node and Express with TypeScript, PostgreSQL 17, Python and FastAPI for the models. Design, formats and the STRIDE threat model: `docs/ARCHITECTURE.md`. Endpoints: `docs/API_REFERENCE.md`. Models: `docs/MODEL_CARD.md`.
 
 ## Results
 
-*Pending.* Measured per-language numbers arrive by Wed 9 Dec 2026 in `docs/EVALUATION_REPORT.md`.
+Honest status on 14 Dec 2026: the team's own test set is scored, and **it is a smoke test, not a benchmark**: seven recorded clips, two or three per language, in Hausa, Yorùbá and Igbo. No native speaker has checked the references. The per-language numbers and their wide intervals are in `docs/EVALUATION_REPORT.md`, section 4; Yorùbá is the weakest language for speech. Coordinator time and usability still say "waiting for data". The public-clip speech rows below come from read speech and overstate what an observer on a phone will get.
 
-| Metric | Value | Test set | Notes |
+The harness generates this table from `eval/results/*.json` (`eval/run_all.py`). No number in it is typed by hand. Method, intervals and every other table: `docs/EVALUATION_REPORT.md`.
+
+<!-- BEGIN GENERATED: readme_results -->
+| Metric | Value (95% interval) | Test set | Source and notes |
 | --- | --- | --- | --- |
+| Speech accuracy, each language | measured: see the report | The team's test set | `eval/results/speech.json` |
+| Translation quality, each language | measured: see the report | The team's test set | `eval/results/translation.json` |
+| Triage accuracy, each language | measured: see the report | The team's test set | `eval/results/triage.json` |
+| End to end, voice to suggestion | measured: see the report | The team's test set | `eval/results/end_to_end.json` |
+| Coordinator time and agreement | waiting for data | The team's test set | `eval/results/human_in_the_loop.json` |
+| Time to file, completeness | waiting for data | The team's test set | `eval/results/usability.json` |
+| Speech word error rate, Hausa, clean | 35% (26 to 46) | 20 public read-speech clips | `eval/results/robustness_audio.json`. Read speech: expect worse from a phone. |
+| Speech word error rate, Hausa, noise 5db | 48% (41 to 55) | 20 public read-speech clips | `eval/results/robustness_audio.json`. Read speech: expect worse from a phone. |
+| Speech word error rate, Yorùbá, clean | 53% (46 to 62) | 20 public read-speech clips | `eval/results/robustness_audio.json`. Read speech: expect worse from a phone. |
+| Speech word error rate, Yorùbá, noise 5db | 68% (60 to 77) | 20 public read-speech clips | `eval/results/robustness_audio.json`. Read speech: expect worse from a phone. |
+| Speech word error rate, Igbo, clean | 46% (38 to 55) | 20 public read-speech clips | `eval/results/robustness_audio.json`. Read speech: expect worse from a phone. |
+| Speech word error rate, Igbo, noise 5db | 62% (52 to 73) | 20 public read-speech clips | `eval/results/robustness_audio.json`. Read speech: expect worse from a phone. |
+| Speech word error rate, Pidgin, clean | 22% (16 to 30) | 20 public read-speech clips | `eval/results/robustness_audio.json`. Read speech: expect worse from a phone. |
+| Speech word error rate, Pidgin, noise 5db | 36% (29 to 44) | 20 public read-speech clips | `eval/results/robustness_audio.json`. Read speech: expect worse from a phone. |
+| Speech word error rate, English, clean | 4.6% (2.5 to 7.1) | 20 public read-speech clips | `eval/results/robustness_audio.json`. Read speech: expect worse from a phone. |
+| Speech word error rate, English, noise 5db | 8% (5 to 11) | 20 public read-speech clips | `eval/results/robustness_audio.json`. Read speech: expect worse from a phone. |
+| Party swap: outputs changed | 0.0% (0.0 to 0.4) | 960 pairs of synthetic reports, fictional parties | `eval/results/neutrality.json` |
+| Injected instructions: output held | 100.0% (99.2 to 100.0) | 448 synthetic reports with an injected instruction | `eval/results/robustness_text.json` |
+| Name masking: precision, recall | 100.0% (94.2 to 100.0), 83% (71 to 93) | 56 synthetic sentences, fictional names | `eval/results/masking.json`. Names with no title are missed by design. |
+| Upload to suggestion, median seconds, GPU mode | 1.3 to 5.8 across the five languages | 10 public clips per language, development laptop | `eval/results/performance.json` |
+| Upload to suggestion, median seconds, CPU mode | 3.6 to 6.0 across the five languages | 5 public clips per language, development laptop | `eval/results/performance_cpu.json` |
+| Observer app, first-load JavaScript | 120.7 KB gzipped | Production build; budget 200 KB | `eval/results/bundle.json` |
+| Accessibility: Lighthouse score; design-audit bugs open | observer 100, dashboard 100; 0 bugs | 50 page states, axe WCAG A and AA rules | `eval/results/design_audit.json`. An automated check, not a full audit. |
+<!-- END GENERATED: readme_results -->
+
+Weakest language so far: Yorùbá, in speech and in translation. A coordinator who does not read Yorùbá should not act on a Yorùbá translation alone.
+
+First run on the team's own clips, 6 Dec 2026, by hand and outside the harness: eight natural-speech recordings (three Yorùbá, two Hausa, three Igbo), local models, GPU mode. Word error rate per clip ran from 47% to 95% and character error rate from 13% to 55%. One clip got a translation, and that one was mostly untranslated Igbo. No clip got a category. The references are drafts that no native speaker has checked, so these numbers are a first reading, not a result. `docs/MODEL_CARD.md` ("First run on the team's clips") has the detail.
 
 ## Safety, privacy and limitations
 
-`docs/SAFETY_AND_LIMITATIONS.md` and `docs/RED_LINES.md`. A coordinator reviews each report. This prototype is not approved for operational electoral deployment.
+Full statement: `docs/SAFETY_AND_LIMITATIONS.md`. Rules the build holds: `docs/RED_LINES.md`. Security requirements and their proof: `docs/SECURITY.md`.
+
+- **A human decides.** The AI suggests; a coordinator confirms, corrects, merges or rejects each report. Nothing exports before review.
+- **No reporter identity.** A device key and a single-use invite are the only link to a person. No GPS: the observer picks a polling unit from a list.
+- **A voice is personal data.** Audio is deleted after review, and the deletion is logged.
+- **Exports mask personal names by default.** The masking misses a name with no title before it, so a coordinator must read an export before sharing it.
+
+Limits to know before relying on anything here:
+
+- A signature proves which device sent a report and that nobody changed it since. It says nothing about whether the report is true.
+- The tamper check detects an edit. It cannot prevent one, and a rewrite of the whole log before the first checkpoint leaves the server goes unseen.
+- A browser-held key is weaker than a phone's hardware keystore, and an unlocked, enrolled phone files reports for whoever holds it until an admin revokes it.
+- Translation is uneven: usable for Hausa, weak for Yorùbá and for Igbo from speech. Pidgin is not translated.
+- The triage model was trained and checked on synthetic text only, and often gives no suggestion.
+- iPhones have no background upload: the app sends its queue when it is open.
+- The observer app's interface is in English only so far. The language labels await a native speaker's review.
+- No accredited observer has used it in the field. No outside party has reviewed its security. Coordinator accounts have no second factor.
+- The phone checks (offline filing on Android, receipts on a phone) are still to do; so far the flows ran in desktop browsers.
 
 ## Accessibility and languages
 
-Hausa, Yorùbá, Igbo, Nigerian Pidgin, English. Target: WCAG 2.2 AA, a first load under 200 KB of JavaScript, full reporting with no network. Status: *pending measurement*.
+- **Languages:** Hausa, Yorùbá, Igbo, Nigerian Pidgin and English for reports, by voice or text. The interface is English.
+- **Low literacy:** one large record button and one job per screen. Spoken prompts were a stretch item and are not built.
+- **Low connectivity:** the observer app works with no network after its first load and queues reports. Its first load is under the 200 KB budget (table above).
+- **Target:** WCAG 2.2 AA, tap targets of 44 px or more, visible focus, a layout that works at 320 px wide.
+- **Measured:** an automated audit of both apps at five widths, keyboard checks and Lighthouse (`docs/EVALUATION_REPORT.md`, section 7). **Not done:** a screen-reader pass, and a test with observers who have low literacy or a disability.
 
 ## Team and contributions
 
@@ -71,8 +247,29 @@ Hausa, Yorùbá, Igbo, Nigerian Pidgin, English. Target: WCAG 2.2 AA, a first lo
 
 ## Licence and acknowledgements
 
-Code: Apache-2.0 (`LICENSE`). Docs and the team's datasets: CC BY 4.0. Third-party material: `NOTICE`.
+Code: Apache-2.0 (`LICENSE`). Docs and the team's datasets: CC BY 4.0. Third-party material and attributions: `NOTICE`. Each dependency, model and dataset with its licence: `docs/THIRD_PARTY_LICENCES.md`.
 
-Built for the #AI4Elections Hackathon 2026, organised by Rise Networks. Participation by any institution implies no endorsement.
+Built for the #AI4Elections Hackathon 2026, organised by Rise Networks. The starter data and document templates are the organisers' (CC BY 4.0). Participation by any institution implies no endorsement.
 
-**AI-tool assistance.** The team builds with Claude and Claude Code and reviews each change. `docs/AI_ASSISTANCE_LOG.md` records which parts the tools wrote and how the team verified them.
+## AI-assistance disclosure
+
+The hackathon's code of conduct asks teams to say which parts AI tools wrote and how the team verified them. `docs/AI_ASSISTANCE_LOG.md` holds one entry per task, written at the time. In short:
+
+**Tools.** Claude (Fable 5.2) in the Claude app for planning, first drafts of the documents and the screen designs (Claude Design). Claude Code (Fable 5.2) for the code, with Claude Sonnet subagents for a few well-specified pieces. No other AI tool. The models the product itself runs (speech, translation) are listed in `docs/MODEL_CARD.md` and are a separate matter.
+
+**What the tools wrote.** Nearly all of the code and most of the first drafts of the documents:
+
+| Area | AI-written | Human part |
+| --- | --- | --- |
+| Scope, users, track, stack, name, red lines | Drafted the documents that record them | Tofa and Bunmi made each decision |
+| Design (13 screens, tokens) | Drew them on the Claude Design canvas from Tofa's brief | Brief and choices |
+| Observer app, dashboard, API, database migrations, trust layer | Wrote the code and the tests | Tofa gave the go-ahead for each trust-layer plan and format change, and ran the iPhone checks recorded in `docs/IOS_NOTES.md` |
+| Speech bake-off, model service, evaluation harness | Wrote the runners, ran them, wrote up the results | Tofa approved the larger model download and set the rule "nothing that could disqualify the team" for licence calls |
+| Synthetic data (paraphrases, dev set, harness sets) | Wrote all of it | None yet: no native speaker has reviewed the Pidgin lines |
+| Test set | Drafted or reconciled the reference transcripts and translations and wrote the labels; no native speaker has checked them | The team collected the volunteers' recordings and their consent |
+| Usability sessions, problem statement, safety statement, datasheet, methodology, demo script | Templates, harness and marked drafts only | Bunmi's work, in progress |
+| Docker setup, licence audit, security pass, this README | Wrote and ran them | Tofa's review is open |
+
+**How it was verified.** Each task ended with the tool running the tests, lint and type checks and recording the commands and results in the log, beside a list of checks for Tofa to do by hand. Security requirements carry a named test or a recorded manual check each (`docs/SECURITY.md`, section 14). Evaluation numbers are generated from result files, and the run fails on a hand-typed number.
+
+**What is not verified yet.** On 2 Dec 2026 every entry in the log, and every row of the security proof table, reads "Tofa: PENDING": Tofa has not yet reviewed the diffs, merged the branches or completed the hand checks, apart from the iPhone experiments noted above. Until those sign-offs are filled in, treat the code as AI-written and machine-tested, and not yet reviewed by a person. The team will update this section when the review is done.

@@ -1,0 +1,624 @@
+{
+  "suite": "design_audit",
+  "status": "ok",
+  "note": "Chrome headless, axe-core 4.14.1 and Lighthouse 13.6.0 from var/evaltools. 0 bug(s) logged.",
+  "seed": 20261207,
+  "git_commit": "c3fafbc8ae78c41dbd6d8420ee61717e7b2465ef",
+  "models": [],
+  "hardware": {
+    "os": "Windows 11",
+    "machine": "AMD64",
+    "cpu": "Intel64 Family 6 Model 183 Stepping 1, GenuineIntel",
+    "cpu_count": 32,
+    "python": "3.15.0",
+    "gpu": "NVIDIA GeForce RTX 5070 Laptop GPU, 8151 MiB"
+  },
+  "run_seconds": 92.86,
+  "finished_at": "2026-12-02T11:56:48Z",
+  "data": {
+    "widths": [
+      320,
+      390,
+      768,
+      1280,
+      1920
+    ],
+    "checks": [
+      "6: no horizontal scroll (each width)",
+      "6: observer bottom navigation under 900 px, sidebar from 900 px",
+      "6: dashboard menu button under 900 px, sidebar from 900 px",
+      "6: tap targets 44 px and 8 px apart (each width)",
+      "6: survives 200% text size (390 and 1280)",
+      "9: focus ring 3 px blue-700 with 2 px offset, first 12 tab stops (390 and 1280)",
+      "9: axe, WCAG 2.0, 2.1 and 2.2 A and AA rules (390 and 1280)",
+      "9: record button by Enter (390) and by the space bar (1280, section 6)",
+      "9: review shortcuts R and M open their dialogs; none fires while a text field has focus",
+      "Lighthouse: performance, accessibility and best practices on each app's first screen"
+    ],
+    "not_checked": [
+      "9: shortcuts C and E (they would record a review on the rehearsal database)",
+      "9: status and alert announcements, reduced motion, colour-only cues (need a person or a screen reader)"
+    ],
+    "keys": [
+      {
+        "app": "observer",
+        "check": "9: record button works with Enter",
+        "passed": true,
+        "detail": "Enter on the focused button started a recording; Stop appeared"
+      },
+      {
+        "app": "observer",
+        "check": "6: space bar starts recording from 900 px",
+        "passed": true,
+        "detail": "Space with nothing focused started a recording at 1280 px"
+      },
+      {
+        "app": "dashboard",
+        "check": "9: shortcut R answers (dialog, or the status hint), Escape closes a dialog",
+        "passed": true,
+        "detail": "dialog: true, status hint: false, closed by Escape: true"
+      },
+      {
+        "app": "dashboard",
+        "check": "9: shortcut M answers (dialog, or the status hint), Escape closes a dialog",
+        "passed": true,
+        "detail": "dialog: true, status hint: false, closed by Escape: true"
+      },
+      {
+        "app": "dashboard",
+        "check": "9: shortcuts stay quiet while a text field has focus",
+        "passed": true,
+        "detail": "no text field outside the dialogs on this page; nothing to try"
+      }
+    ],
+    "lighthouse": [
+      {
+        "app": "observer",
+        "page": "/",
+        "form_factor": "mobile",
+        "lighthouse": "13.6.0",
+        "performance": null,
+        "accessibility": 100,
+        "best-practices": 96
+      },
+      {
+        "app": "dashboard",
+        "page": "/",
+        "form_factor": "desktop",
+        "lighthouse": "13.6.0",
+        "performance": 100,
+        "accessibility": 100,
+        "best-practices": 92
+      }
+    ],
+    "enrolled_at": "/unit",
+    "states": [
+      {
+        "app": "observer",
+        "page": "join",
+        "width": 320,
+        "issues": []
+      },
+      {
+        "app": "observer",
+        "page": "join",
+        "width": 390,
+        "issues": []
+      },
+      {
+        "app": "observer",
+        "page": "join",
+        "width": 768,
+        "issues": []
+      },
+      {
+        "app": "observer",
+        "page": "join",
+        "width": 1280,
+        "issues": []
+      },
+      {
+        "app": "observer",
+        "page": "join",
+        "width": 1920,
+        "issues": []
+      },
+      {
+        "app": "observer",
+        "page": "new report",
+        "width": 320,
+        "issues": [
+          {
+            "rule": "6: 8 px between tap targets",
+            "detail": "a.nav__item \"Report\" / a.nav__item \"My reports\" 0px"
+          }
+        ]
+      },
+      {
+        "app": "observer",
+        "page": "new report",
+        "width": 390,
+        "issues": [
+          {
+            "rule": "6: 8 px between tap targets",
+            "detail": "a.nav__item \"Report\" / a.nav__item \"My reports\" 0px"
+          }
+        ]
+      },
+      {
+        "app": "observer",
+        "page": "new report",
+        "width": 768,
+        "issues": [
+          {
+            "rule": "6: 8 px between tap targets",
+            "detail": "a.nav__item \"Report\" / a.nav__item \"My reports\" 0px"
+          }
+        ]
+      },
+      {
+        "app": "observer",
+        "page": "new report",
+        "width": 1280,
+        "issues": [
+          {
+            "rule": "6: 8 px between tap targets",
+            "detail": "a.nav__item \"Report\" / a.nav__item \"My reports\" 4px"
+          }
+        ]
+      },
+      {
+        "app": "observer",
+        "page": "new report",
+        "width": 1920,
+        "issues": [
+          {
+            "rule": "6: 8 px between tap targets",
+            "detail": "a.nav__item \"Report\" / a.nav__item \"My reports\" 4px"
+          }
+        ]
+      },
+      {
+        "app": "observer",
+        "page": "unit",
+        "width": 320,
+        "issues": [
+          {
+            "rule": "6: observer bottom navigation under 900 px",
+            "detail": "no bottom navigation found"
+          }
+        ]
+      },
+      {
+        "app": "observer",
+        "page": "unit",
+        "width": 390,
+        "issues": [
+          {
+            "rule": "6: observer bottom navigation under 900 px",
+            "detail": "no bottom navigation found"
+          }
+        ]
+      },
+      {
+        "app": "observer",
+        "page": "unit",
+        "width": 768,
+        "issues": [
+          {
+            "rule": "6: observer bottom navigation under 900 px",
+            "detail": "no bottom navigation found"
+          }
+        ]
+      },
+      {
+        "app": "observer",
+        "page": "unit",
+        "width": 1280,
+        "issues": [
+          {
+            "rule": "6: 8 px between tap targets",
+            "detail": "a.nav__item \"Report\" / a.nav__item \"My reports\" 4px"
+          }
+        ]
+      },
+      {
+        "app": "observer",
+        "page": "unit",
+        "width": 1920,
+        "issues": [
+          {
+            "rule": "6: 8 px between tap targets",
+            "detail": "a.nav__item \"Report\" / a.nav__item \"My reports\" 4px"
+          }
+        ]
+      },
+      {
+        "app": "observer",
+        "page": "my reports",
+        "width": 320,
+        "issues": [
+          {
+            "rule": "6: 8 px between tap targets",
+            "detail": "a.nav__item \"Report\" / a.nav__item \"My reports\" 0px"
+          }
+        ]
+      },
+      {
+        "app": "observer",
+        "page": "my reports",
+        "width": 390,
+        "issues": [
+          {
+            "rule": "6: 8 px between tap targets",
+            "detail": "a.nav__item \"Report\" / a.nav__item \"My reports\" 0px"
+          }
+        ]
+      },
+      {
+        "app": "observer",
+        "page": "my reports",
+        "width": 768,
+        "issues": [
+          {
+            "rule": "6: 8 px between tap targets",
+            "detail": "a.nav__item \"Report\" / a.nav__item \"My reports\" 0px"
+          }
+        ]
+      },
+      {
+        "app": "observer",
+        "page": "my reports",
+        "width": 1280,
+        "issues": [
+          {
+            "rule": "6: 8 px between tap targets",
+            "detail": "a.nav__item \"Report\" / a.nav__item \"My reports\" 4px"
+          }
+        ]
+      },
+      {
+        "app": "observer",
+        "page": "my reports",
+        "width": 1920,
+        "issues": [
+          {
+            "rule": "6: 8 px between tap targets",
+            "detail": "a.nav__item \"Report\" / a.nav__item \"My reports\" 4px"
+          }
+        ]
+      },
+      {
+        "app": "observer",
+        "page": "verify",
+        "width": 320,
+        "issues": []
+      },
+      {
+        "app": "observer",
+        "page": "verify",
+        "width": 390,
+        "issues": []
+      },
+      {
+        "app": "observer",
+        "page": "verify",
+        "width": 768,
+        "issues": []
+      },
+      {
+        "app": "observer",
+        "page": "verify",
+        "width": 1280,
+        "issues": []
+      },
+      {
+        "app": "observer",
+        "page": "verify",
+        "width": 1920,
+        "issues": []
+      },
+      {
+        "app": "dashboard",
+        "page": "sign-in",
+        "width": 320,
+        "issues": []
+      },
+      {
+        "app": "dashboard",
+        "page": "sign-in",
+        "width": 390,
+        "issues": []
+      },
+      {
+        "app": "dashboard",
+        "page": "sign-in",
+        "width": 768,
+        "issues": []
+      },
+      {
+        "app": "dashboard",
+        "page": "sign-in",
+        "width": 1280,
+        "issues": []
+      },
+      {
+        "app": "dashboard",
+        "page": "sign-in",
+        "width": 1920,
+        "issues": []
+      },
+      {
+        "app": "dashboard",
+        "page": "queue",
+        "width": 320,
+        "issues": []
+      },
+      {
+        "app": "dashboard",
+        "page": "queue",
+        "width": 390,
+        "issues": []
+      },
+      {
+        "app": "dashboard",
+        "page": "queue",
+        "width": 768,
+        "issues": []
+      },
+      {
+        "app": "dashboard",
+        "page": "queue",
+        "width": 1280,
+        "issues": [
+          {
+            "rule": "6: 8 px between tap targets",
+            "detail": "a.nav-item \"Queue92\" / a.nav-item \"Invites and devices\" 4px; a.nav-item \"Invites and devices\" / a.nav-item \"Integrity\" 4px"
+          }
+        ]
+      },
+      {
+        "app": "dashboard",
+        "page": "queue",
+        "width": 1920,
+        "issues": [
+          {
+            "rule": "6: 8 px between tap targets",
+            "detail": "a.nav-item \"Queue92\" / a.nav-item \"Invites and devices\" 4px; a.nav-item \"Invites and devices\" / a.nav-item \"Integrity\" 4px"
+          }
+        ]
+      },
+      {
+        "app": "dashboard",
+        "page": "invites",
+        "width": 320,
+        "issues": []
+      },
+      {
+        "app": "dashboard",
+        "page": "invites",
+        "width": 390,
+        "issues": []
+      },
+      {
+        "app": "dashboard",
+        "page": "invites",
+        "width": 768,
+        "issues": []
+      },
+      {
+        "app": "dashboard",
+        "page": "invites",
+        "width": 1280,
+        "issues": [
+          {
+            "rule": "6: 8 px between tap targets",
+            "detail": "a.nav-item \"Queue\" / a.nav-item \"Invites and devices\" 4px; a.nav-item \"Invites and devices\" / a.nav-item \"Integrity\" 4px"
+          }
+        ]
+      },
+      {
+        "app": "dashboard",
+        "page": "invites",
+        "width": 1920,
+        "issues": [
+          {
+            "rule": "6: 8 px between tap targets",
+            "detail": "a.nav-item \"Queue\" / a.nav-item \"Invites and devices\" 4px; a.nav-item \"Invites and devices\" / a.nav-item \"Integrity\" 4px"
+          }
+        ]
+      },
+      {
+        "app": "dashboard",
+        "page": "integrity",
+        "width": 320,
+        "issues": []
+      },
+      {
+        "app": "dashboard",
+        "page": "integrity",
+        "width": 390,
+        "issues": []
+      },
+      {
+        "app": "dashboard",
+        "page": "integrity",
+        "width": 768,
+        "issues": []
+      },
+      {
+        "app": "dashboard",
+        "page": "integrity",
+        "width": 1280,
+        "issues": [
+          {
+            "rule": "6: 8 px between tap targets",
+            "detail": "a.nav-item \"Queue\" / a.nav-item \"Invites and devices\" 4px; a.nav-item \"Invites and devices\" / a.nav-item \"Integrity\" 4px"
+          }
+        ]
+      },
+      {
+        "app": "dashboard",
+        "page": "integrity",
+        "width": 1920,
+        "issues": [
+          {
+            "rule": "6: 8 px between tap targets",
+            "detail": "a.nav-item \"Queue\" / a.nav-item \"Invites and devices\" 4px; a.nav-item \"Invites and devices\" / a.nav-item \"Integrity\" 4px"
+          }
+        ]
+      },
+      {
+        "app": "dashboard",
+        "page": "review",
+        "width": 320,
+        "issues": [
+          {
+            "rule": "6: 8 px between tap targets",
+            "detail": "button.severity-picker__btn \"(text withheld)\" / button.severity-picker__btn \"(text withheld)\" 6px; button.severity-picker__btn \"(text withheld)\" / button.severity-picker__btn \"(text withheld)\" 6px; button.severity-picker__btn \"(text withheld)\" / button.severity-picker__btn \"(text withheld)\" 6px; button.severity-picker__btn \"(text withheld)\" / button.severity-picker__btn \"(text withheld)\" 6px"
+          }
+        ]
+      },
+      {
+        "app": "dashboard",
+        "page": "review",
+        "width": 390,
+        "issues": [
+          {
+            "rule": "6: 8 px between tap targets",
+            "detail": "button.severity-picker__btn \"(text withheld)\" / button.severity-picker__btn \"(text withheld)\" 6px; button.severity-picker__btn \"(text withheld)\" / button.severity-picker__btn \"(text withheld)\" 6px; button.severity-picker__btn \"(text withheld)\" / button.severity-picker__btn \"(text withheld)\" 6px; button.severity-picker__btn \"(text withheld)\" / button.severity-picker__btn \"(text withheld)\" 6px"
+          },
+          {
+            "rule": "9: focus ring 3 px blue-700, 2 px offset",
+            "detail": "audio.player__audio: none 3px rgb(16, 35, 26) offset 0px; audio.player__audio: none 3px rgb(16, 35, 26) offset 0px"
+          }
+        ]
+      },
+      {
+        "app": "dashboard",
+        "page": "review",
+        "width": 768,
+        "issues": [
+          {
+            "rule": "6: 8 px between tap targets",
+            "detail": "button.severity-picker__btn \"(text withheld)\" / button.severity-picker__btn \"(text withheld)\" 6px; button.severity-picker__btn \"(text withheld)\" / button.severity-picker__btn \"(text withheld)\" 6px; button.severity-picker__btn \"(text withheld)\" / button.severity-picker__btn \"(text withheld)\" 6px; button.severity-picker__btn \"(text withheld)\" / button.severity-picker__btn \"(text withheld)\" 6px"
+          }
+        ]
+      },
+      {
+        "app": "dashboard",
+        "page": "review",
+        "width": 1280,
+        "issues": [
+          {
+            "rule": "6: 8 px between tap targets",
+            "detail": "a.nav-item \"Queue92\" / a.nav-item \"Invites and devices\" 4px; a.nav-item \"Invites and devices\" / a.nav-item \"Integrity\" 4px; button.severity-picker__btn \"(text withheld)\" / button.severity-picker__btn \"(text withheld)\" 6px; button.severity-picker__btn \"(text withheld)\" / button.severity-picker__btn \"(text withheld)\" 6px; button.severity-picker__btn \"(text withheld)\" / button.severity-picker__btn \"(text withheld)\" 6px; button.severity-picker__btn \"(text withheld)\" / button.severity-picker__btn \"(text withheld)\" 6px"
+          },
+          {
+            "rule": "9: focus ring 3 px blue-700, 2 px offset",
+            "detail": "audio.player__audio: none 3px rgb(16, 35, 26) offset 0px; audio.player__audio: none 3px rgb(16, 35, 26) offset 0px"
+          }
+        ]
+      },
+      {
+        "app": "dashboard",
+        "page": "review",
+        "width": 1920,
+        "issues": [
+          {
+            "rule": "6: 8 px between tap targets",
+            "detail": "a.nav-item \"Queue92\" / a.nav-item \"Invites and devices\" 4px; a.nav-item \"Invites and devices\" / a.nav-item \"Integrity\" 4px; button.severity-picker__btn \"(text withheld)\" / button.severity-picker__btn \"(text withheld)\" 6px; button.severity-picker__btn \"(text withheld)\" / button.severity-picker__btn \"(text withheld)\" 6px; button.severity-picker__btn \"(text withheld)\" / button.severity-picker__btn \"(text withheld)\" 6px; button.severity-picker__btn \"(text withheld)\" / button.severity-picker__btn \"(text withheld)\" 6px"
+          }
+        ]
+      }
+    ],
+    "bugs": [],
+    "accepted": [
+      {
+        "app": "dashboard",
+        "page": "integrity",
+        "rule": "6: 8 px between tap targets",
+        "reason": "dashboard-02 to dashboard-05 draw the sidebar links 4 px apart. The written rule asks for 8 px: Tofa and Bunmi to settle which wins."
+      },
+      {
+        "app": "dashboard",
+        "page": "invites",
+        "rule": "6: 8 px between tap targets",
+        "reason": "dashboard-02 to dashboard-05 draw the sidebar links 4 px apart. The written rule asks for 8 px: Tofa and Bunmi to settle which wins."
+      },
+      {
+        "app": "dashboard",
+        "page": "queue",
+        "rule": "6: 8 px between tap targets",
+        "reason": "dashboard-02 to dashboard-05 draw the sidebar links 4 px apart. The written rule asks for 8 px: Tofa and Bunmi to settle which wins."
+      },
+      {
+        "app": "dashboard",
+        "page": "review",
+        "rule": "6: 8 px between tap targets",
+        "reason": "dashboard-02 to dashboard-05 draw the sidebar links 4 px apart. The written rule asks for 8 px: Tofa and Bunmi to settle which wins. dashboard-03 and dashboard-06 draw the five severity buttons 6 px apart. The written rule asks for 8 px: Tofa and Bunmi to settle which wins."
+      },
+      {
+        "app": "dashboard",
+        "page": "review",
+        "rule": "6: 8 px between tap targets",
+        "reason": "dashboard-03 and dashboard-06 draw the five severity buttons 6 px apart. The written rule asks for 8 px: Tofa and Bunmi to settle which wins."
+      },
+      {
+        "app": "dashboard",
+        "page": "review",
+        "rule": "9: focus ring 3 px blue-700, 2 px offset",
+        "reason": "The browser's own audio player. Its inner buttons draw the browser's focus indicator, which the page cannot style. Tofa's keyboard check covers it."
+      },
+      {
+        "app": "observer",
+        "page": "my reports",
+        "rule": "6: 8 px between tap targets",
+        "reason": "observer-03 and observer-05 draw the tab bar as a three-column grid with no gap. The written rule asks for 8 px: Tofa and Bunmi to settle which wins."
+      },
+      {
+        "app": "observer",
+        "page": "my reports",
+        "rule": "6: 8 px between tap targets",
+        "reason": "observer-07 (desktop) draws the sidebar links 4 px apart. The written rule asks for 8 px: Tofa and Bunmi to settle which wins."
+      },
+      {
+        "app": "observer",
+        "page": "new report",
+        "rule": "6: 8 px between tap targets",
+        "reason": "observer-03 and observer-05 draw the tab bar as a three-column grid with no gap. The written rule asks for 8 px: Tofa and Bunmi to settle which wins."
+      },
+      {
+        "app": "observer",
+        "page": "new report",
+        "rule": "6: 8 px between tap targets",
+        "reason": "observer-07 (desktop) draws the sidebar links 4 px apart. The written rule asks for 8 px: Tofa and Bunmi to settle which wins."
+      },
+      {
+        "app": "observer",
+        "page": "unit",
+        "rule": "6: 8 px between tap targets",
+        "reason": "observer-07 (desktop) draws the sidebar links 4 px apart. The written rule asks for 8 px: Tofa and Bunmi to settle which wins."
+      },
+      {
+        "app": "observer",
+        "page": "unit",
+        "rule": "6: observer bottom navigation under 900 px",
+        "reason": "design/screens/observer-02-polling-unit shows the unit picker as a step with no navigation bar."
+      }
+    ],
+    "first_load_3g": {
+      "profile": "DevTools Fast 3G: 562.5 ms latency, 1.44 Mbit/s down, cache off, no service worker",
+      "n": 5,
+      "median_load_seconds": 1.87,
+      "median_fcp_seconds": null,
+      "loads": [
+        1.86,
+        1.88,
+        1.87,
+        1.86,
+        1.87
+      ]
+    }
+  }
+}

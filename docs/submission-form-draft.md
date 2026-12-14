@@ -1,0 +1,59 @@
+# Submission form draft
+
+Prepared on Mon 14 Dec 2026 by Claude Code for Tofa. The organisers had published no submission form or channel by 00:10 WAT that day (`docs/ORGANISER_UPDATES.md`), so the fields below follow the written rules and the Slack posts of 10 and 11 Dec. Tofa checks each answer, fills the marked gaps and submits. Nothing here has been sent.
+
+## Answers
+
+| Field | Answer |
+| --- | --- |
+| Team name | Team Farinu |
+| Team members | Tofa (team lead), Bunmi (project manager). Tofa fills in full names and contact details as the form asks. |
+| Track | Track 5: Election Observation and Citizen Accountability (problem statements 5A, 5B, 5C and 5E) |
+| Project name | Plain Sight |
+| Repository URL | https://github.com/tman6290/plainsight (private until Tofa sets it to public; check the link in a signed-out browser before submitting) |
+| Deployment URL | TOFA FILLS THIS: the Azure URL once `prompts/11-azure-deploy.md` has run. If no Azure access arrives, use the fallback sentence below. |
+| Demo video (3 minutes) | https://github.com/tman6290/plainsight/blob/main/docs/demo/plainsight-demo.mp4 (2 min 24 s). Replace with a YouTube link if the form rejects GitHub files. |
+| Licence | Apache-2.0 for the code (`LICENSE`, `NOTICE`). The organisers' starter data is CC BY 4.0. |
+
+## Fallback sentence for the deployment URL
+
+Use this if no Azure access arrives before the deadline:
+
+> The organisers' Azure invitation had not reached the team by the deadline. The repository's Docker setup runs the whole prototype with one command (README, quick start A), and the team will deploy to the hackathon's Azure as soon as access arrives.
+
+## Summary (100 words)
+
+> Plain Sight is voice-first incident reporting for accredited Nigerian election observers. An observer speaks or types a report in Hausa, Yorùbá, Igbo, Pidgin or English, with or without signal. Open models prepare a transcript, an English translation, a category and a severity, each with a confidence score. The phone signs the report, the server records it in a hash-chained audit log, and the observer gets a receipt that anyone can verify. A human coordinator confirms, corrects, merges or rejects each report. The system stores no reporter identity, declares no results and rules on no fraud. Its demo data is synthetic.
+
+## Documents
+
+| Submission item | Path |
+| --- | --- |
+| Working prototype, setup and results summary | `README.md`, `docker-compose.yml` |
+| Problem statement | `docs/PROBLEM_STATEMENT.md` |
+| Methodology | `docs/METHODOLOGY.md` |
+| Evidence: metrics, test-set description, failure cases | `docs/EVALUATION_REPORT.md`, `eval/results/`, `eval/results/failures.md` |
+| Screenshots | `docs/screenshots/` |
+| Model and System Card | `docs/MODEL_CARD.md` |
+| Safety and Limitations | `docs/SAFETY_AND_LIMITATIONS.md` |
+| Datasheet | `docs/DATASHEET.md` |
+| Architecture and threat model | `docs/ARCHITECTURE.md` |
+| Security requirements and proofs | `docs/SECURITY.md` |
+| API reference | `docs/API_REFERENCE.md` |
+| Third-party licences | `docs/THIRD_PARTY_LICENCES.md`, `NOTICE` |
+| AI-assistance disclosure | `README.md` (AI assistance section), `docs/AI_ASSISTANCE_LOG.md` |
+| Fresh-clone test record | `docs/fresh-clone-test.md` |
+| Demo script | `docs/DEMO_SCRIPT.md`, `docs/demo/moment-2.md` |
+| Demo video | Link in `README.md`, Demo section |
+
+## AI-assistance disclosure (three sentences)
+
+> AI tools wrote nearly all of the code and the first drafts of most documents: Claude (Fable 5.2) in the Claude app for planning, document drafts and screen designs, and Claude Code (Fable 5.2) for the code. Tofa and Bunmi made each decision on scope, users, stack and red lines, and the team checks the work through automated tests, a fresh-clone test and an evaluation harness that reproduces each published number. `docs/AI_ASSISTANCE_LOG.md` records each piece of AI-assisted work with the checks that were run, and marks which entries a person has signed off.
+
+## Before submitting
+
+- The repository is public and the link opens in a signed-out browser.
+- The tag `v1.0.0-submission` sits on the submitted commit.
+- The video link plays in a signed-out browser.
+- The form's identity fields are Tofa's to fill.
+- After submitting: confirm receipt with the organisers and note the time in `docs/ORGANISER_UPDATES.md`.

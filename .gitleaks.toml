@@ -1,0 +1,12 @@
+# gitleaks configuration (S8.2). The default rules, with one exception:
+# fields named `key`, `model_key` or `ASR_KEY` that hold the name of a speech
+# or translation model. The scan of 2 Dec 2026 flagged 38 of them, all model names, and nothing else.
+[extend]
+useDefault = true
+
+[allowlist]
+description = "A model's name in a field called key"
+regexTarget = "line"
+regexes = [
+  '''(?i)(model_key|asr_key|\bkey)"?\s*[:=]\s*"(whisper|omniasr|obum|opus-mt|m2m100|madlad|qwen|khaya|naijavox|sbpn|w2v)[a-z0-9.\-]*"''',
+]

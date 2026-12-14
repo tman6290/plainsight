@@ -1,0 +1,201 @@
+# Speech bake-off results
+
+Built by `eval/bakeoff/report.py` from `eval/bakeoff/results/*.json`. Do not edit by hand:
+run `python eval/bakeoff/run.py --report-only`. The prose in sections 5 and 6 comes from
+`eval/bakeoff/notes.md`.
+
+## 1. Setup
+
+- GPU: NVIDIA GeForce RTX 5070 Laptop GPU. Device: cuda. Precision: float16.
+- Decoding: greedy, 30 s windows. No language model, no beam search.
+- Library versions: {"python": "3.15.0", "torch": "2.14.1+cu130", "transformers": "5.24.1"}.
+- Sampling seed: 20261130. Bootstrap: 1,000 resamples, 95% percentile interval.
+- CER and WER are corpus-level: total edits over total reference length, after the
+  normalisation in `normalise.py` (NFC, lower case, punctuation stripped).
+- RTF is model time over audio time, one clip at a time. Below 1 is faster than real time.
+  Decoding with ffmpeg sits outside the timing.
+- Peak VRAM is PyTorch's peak allocation for the model across all of its runs, weights
+  included. The CUDA context adds a few hundred MB on top.
+- Eligible means: licence cleared in `CANDIDATES.md`, ran on the GPU, faster than real time.
+
+## 2. Tables
+
+### Hausa (`ha`)
+
+**Source `fleurs`, clean clips as published**
+
+| Model | n | CER % [95% CI] | WER % [95% CI] | RTF | Peak VRAM, MB | Load, s | Decoded as | Eligible |
+| --- | ---: | --- | --- | ---: | ---: | ---: | --- | --- |
+| `omniasr-ctc-1b` | 100 | 7.1 [6.0, 8.4] | 25.4 [23.0, 28.2] | 0.006 | 2274 | 8.0 | model decides | yes |
+| `omniasr-ctc-300m` | 100 | 9.4 [8.0, 11.2] | 34.0 [30.9, 37.2] | 0.003 | 1033 | 2.2 | model decides | yes |
+| `whisper-large-v3` | 100 | 29.3 [27.0, 31.8] | 86.1 [83.6, 88.5] | 0.065 | 3237 | 5.9 | <\|ha\|> | yes |
+| `whisper-large-v3-turbo` | 100 | 107.6 [66.9, 162.9] | 152.5 [111.1, 209.3] | 0.036 | 1624 | 2.1 | <\|ha\|> | yes |
+
+**Source `fleurs`, the same clips as WebM/Opus at 24 kbit/s**
+
+| Model | n | CER % [95% CI] | WER % [95% CI] | RTF | Peak VRAM, MB | Load, s | Decoded as | Eligible |
+| --- | ---: | --- | --- | ---: | ---: | ---: | --- | --- |
+| `omniasr-ctc-1b` | 100 | 7.1 [6.1, 8.4] | 26.2 [23.6, 29.1] | 0.006 | 2274 | 8.0 | model decides | yes |
+| `omniasr-ctc-300m` | 100 | 9.7 [8.2, 11.5] | 34.7 [31.5, 37.9] | 0.003 | 1033 | 2.2 | model decides | yes |
+| `whisper-large-v3` | 100 | 29.7 [27.2, 32.7] | 86.5 [83.9, 89.3] | 0.063 | 3238 | 5.9 | <\|ha\|> | yes |
+| `whisper-large-v3-turbo` | 100 | 63.2 [43.4, 89.2] | 121.3 [99.2, 149.9] | 0.029 | 1624 | 2.1 | <\|ha\|> | yes |
+
+### Yorùbá (`yo`)
+
+**Source `fleurs`, clean clips as published**
+
+| Model | n | CER % [95% CI] | WER % [95% CI] | CER %, no tone marks | WER %, no tone marks | RTF | Peak VRAM, MB | Load, s | Decoded as | Eligible |
+| --- | ---: | --- | --- | --- | --- | ---: | ---: | ---: | --- | --- |
+| `omniasr-ctc-1b` | 100 | 17.9 [16.1, 19.9] | 54.2 [50.3, 58.8] | 9.3 [8.3, 10.4] | 34.1 [31.4, 37.2] | 0.006 | 2274 | 8.0 | model decides | yes |
+| `omniasr-ctc-300m` | 100 | 20.5 [18.8, 22.6] | 60.9 [57.0, 65.0] | 11.4 [10.4, 12.7] | 41.1 [38.3, 44.4] | 0.003 | 1033 | 2.2 | model decides | yes |
+| `whisper-large-v3-turbo` | 100 | 47.6 [42.3, 55.6] | 105.2 [101.1, 109.9] | 33.3 [28.2, 42.1] | 91.1 [86.8, 96.0] | 0.033 | 1624 | 2.1 | <\|yo\|> | yes |
+| `whisper-large-v3` | 100 | 49.3 [46.3, 52.6] | 99.9 [97.2, 102.8] | 34.0 [31.1, 37.7] | 89.0 [86.5, 91.6] | 0.074 | 3300 | 5.9 | <\|yo\|> | yes |
+
+**Source `fleurs`, the same clips as WebM/Opus at 24 kbit/s**
+
+| Model | n | CER % [95% CI] | WER % [95% CI] | CER %, no tone marks | WER %, no tone marks | RTF | Peak VRAM, MB | Load, s | Decoded as | Eligible |
+| --- | ---: | --- | --- | --- | --- | ---: | ---: | ---: | --- | --- |
+| `omniasr-ctc-1b` | 100 | 18.0 [16.2, 20.1] | 54.8 [51.0, 59.3] | 9.4 [8.4, 10.5] | 34.5 [31.9, 37.7] | 0.006 | 2274 | 8.0 | model decides | yes |
+| `omniasr-ctc-300m` | 100 | 20.7 [18.9, 22.6] | 60.7 [57.1, 64.9] | 11.5 [10.4, 12.6] | 40.6 [37.7, 43.7] | 0.003 | 1033 | 2.2 | model decides | yes |
+| `whisper-large-v3` | 100 | 49.6 [46.6, 52.8] | 99.5 [97.1, 102.1] | 34.3 [31.3, 38.0] | 88.8 [86.4, 91.7] | 0.074 | 3300 | 5.9 | <\|yo\|> | yes |
+| `whisper-large-v3-turbo` | 100 | 62.5 [49.2, 78.5] | 110.5 [103.8, 120.3] | 47.6 [34.1, 64.1] | 96.6 [89.6, 106.2] | 0.036 | 1624 | 2.1 | <\|yo\|> | yes |
+
+### Igbo (`ig`)
+
+**Source `fleurs`, clean clips as published**
+
+| Model | n | CER % [95% CI] | WER % [95% CI] | RTF | Peak VRAM, MB | Load, s | Decoded as | Eligible |
+| --- | ---: | --- | --- | ---: | ---: | ---: | --- | --- |
+| `omniasr-ctc-1b` | 100 | 14.1 [12.2, 15.9] | 45.0 [41.6, 48.3] | 0.006 | 2274 | 8.0 | model decides | yes |
+| `omniasr-ctc-300m` | 100 | 15.8 [14.1, 17.7] | 51.3 [47.8, 55.0] | 0.003 | 1033 | 2.2 | model decides | yes |
+| `whisper-large-v3` | 100 | 41.6 [38.3, 45.7] | 92.6 [90.3, 95.0] | 0.086 | 3300 | 5.9 | model decides | yes |
+| `whisper-large-v3-turbo` | 100 | 77.3 [51.2, 114.3] | 127.7 [97.4, 173.1] | 0.036 | 1624 | 2.1 | model decides | yes |
+
+**Source `fleurs`, the same clips as WebM/Opus at 24 kbit/s**
+
+| Model | n | CER % [95% CI] | WER % [95% CI] | RTF | Peak VRAM, MB | Load, s | Decoded as | Eligible |
+| --- | ---: | --- | --- | ---: | ---: | ---: | --- | --- |
+| `omniasr-ctc-1b` | 100 | 14.7 [12.9, 16.7] | 46.2 [42.6, 49.6] | 0.006 | 2274 | 8.0 | model decides | yes |
+| `omniasr-ctc-300m` | 100 | 16.8 [15.0, 18.8] | 52.8 [49.4, 56.6] | 0.003 | 1033 | 2.2 | model decides | yes |
+| `whisper-large-v3` | 100 | 50.0 [40.6, 66.9] | 98.4 [91.3, 112.1] | 0.095 | 3300 | 5.9 | model decides | yes |
+| `whisper-large-v3-turbo` | 100 | 98.8 [60.6, 145.5] | 168.4 [113.0, 232.9] | 0.035 | 1624 | 2.1 | model decides | yes |
+
+### Nigerian Pidgin (`pcm`)
+
+**Source `pidgin1`, clean clips as published**
+
+| Model | n | CER % [95% CI] | WER % [95% CI] | RTF | Peak VRAM, MB | Load, s | Decoded as | Eligible |
+| --- | ---: | --- | --- | ---: | ---: | ---: | --- | --- |
+| `whisper-pidgin-v1` | 100 | 9.6 [8.2, 11.2] | 21.7 [19.0, 24.5] | 0.037 | 1621 | 2.8 | <\|en\|> | yes |
+| `obum-whisper-medium-pcm` | 100 | 9.9 [8.4, 11.4] | 21.2 [18.3, 23.9] | 0.076 | 1646 | 6.2 | <\|en\|> | yes |
+| `omniasr-ctc-1b` | 100 | 18.8 [17.0, 20.5] | 45.3 [41.7, 48.7] | 0.009 | 2274 | 8.0 | model decides | yes |
+| `omniasr-ctc-300m` | 100 | 24.7 [22.8, 26.9] | 61.7 [58.0, 65.7] | 0.005 | 1033 | 2.2 | model decides | yes |
+| `whisper-large-v3` | 100 | 26.9 [24.0, 29.7] | 53.3 [49.3, 57.4] | 0.094 | 3300 | 5.9 | <\|en\|> | yes |
+| `whisper-large-v3-turbo` | 100 | 27.9 [24.9, 30.7] | 56.2 [51.6, 60.7] | 0.036 | 1624 | 2.1 | <\|en\|> | yes |
+
+**Source `pidgin1`, the same clips as WebM/Opus at 24 kbit/s**
+
+| Model | n | CER % [95% CI] | WER % [95% CI] | RTF | Peak VRAM, MB | Load, s | Decoded as | Eligible |
+| --- | ---: | --- | --- | ---: | ---: | ---: | --- | --- |
+| `whisper-pidgin-v1` | 100 | 9.7 [8.3, 11.3] | 21.6 [18.9, 24.4] | 0.036 | 1621 | 2.8 | <\|en\|> | yes |
+| `obum-whisper-medium-pcm` | 100 | 10.0 [8.5, 11.5] | 21.0 [18.2, 23.7] | 0.076 | 1647 | 6.2 | <\|en\|> | yes |
+| `omniasr-ctc-1b` | 100 | 19.5 [17.6, 21.3] | 46.3 [42.7, 49.8] | 0.009 | 2274 | 8.0 | model decides | yes |
+| `omniasr-ctc-300m` | 100 | 25.0 [23.2, 27.0] | 62.0 [58.3, 66.0] | 0.005 | 1033 | 2.2 | model decides | yes |
+| `whisper-large-v3-turbo` | 100 | 27.3 [24.5, 30.2] | 54.9 [50.7, 59.3] | 0.036 | 1624 | 2.1 | <\|en\|> | yes |
+| `whisper-large-v3` | 100 | 27.3 [24.8, 30.0] | 53.2 [49.3, 57.1] | 0.093 | 3300 | 5.9 | <\|en\|> | yes |
+
+### English (`en`)
+
+**Source `fleurs`, clean clips as published**
+
+| Model | n | CER % [95% CI] | WER % [95% CI] | RTF | Peak VRAM, MB | Load, s | Decoded as | Eligible |
+| --- | ---: | --- | --- | ---: | ---: | ---: | --- | --- |
+| `whisper-large-v3` | 100 | 1.9 [1.3, 2.4] | 4.8 [3.6, 6.0] | 0.083 | 3231 | 5.9 | <\|en\|> | yes |
+| `whisper-large-v3-turbo` | 100 | 2.1 [1.5, 2.7] | 4.9 [3.8, 6.2] | 0.030 | 1621 | 2.1 | <\|en\|> | yes |
+| `omniasr-ctc-1b` | 100 | 3.6 [3.0, 4.3] | 11.7 [9.6, 13.6] | 0.007 | 2158 | 8.0 | model decides | yes |
+| `omniasr-ctc-300m` | 100 | 6.2 [5.3, 7.1] | 18.8 [16.1, 21.2] | 0.004 | 917 | 2.2 | model decides | yes |
+
+**Source `fleurs`, the same clips as WebM/Opus at 24 kbit/s**
+
+| Model | n | CER % [95% CI] | WER % [95% CI] | RTF | Peak VRAM, MB | Load, s | Decoded as | Eligible |
+| --- | ---: | --- | --- | ---: | ---: | ---: | --- | --- |
+| `whisper-large-v3` | 100 | 1.9 [1.4, 2.5] | 4.9 [3.6, 6.1] | 0.082 | 3231 | 5.9 | <\|en\|> | yes |
+| `whisper-large-v3-turbo` | 100 | 2.3 [1.7, 3.0] | 5.3 [4.1, 6.6] | 0.030 | 1621 | 2.1 | <\|en\|> | yes |
+| `omniasr-ctc-1b` | 100 | 4.0 [3.3, 4.8] | 13.0 [11.0, 14.9] | 0.007 | 2158 | 8.0 | model decides | yes |
+| `omniasr-ctc-300m` | 100 | 7.4 [6.2, 8.7] | 20.7 [18.1, 23.2] | 0.004 | 917 | 2.2 | model decides | yes |
+
+## 3. Proposed winner per language
+
+Rule: lowest CER on the clean public clips among eligible models. The Opus column shows what
+the same model scores on the codec the observer app sends.
+
+| Language | Source | Proposed model | CER % [95% CI] | WER % [95% CI] | CER % on Opus copy | RTF | Peak VRAM, MB |
+| --- | --- | --- | --- | --- | --- | ---: | ---: |
+| Hausa | `fleurs` | `omniasr-ctc-1b` | 7.1 [6.0, 8.4] | 25.4 [23.0, 28.2] | 7.1 [6.1, 8.4] | 0.006 | 2274 |
+| Yorùbá | `fleurs` | `omniasr-ctc-1b` | 17.9 [16.1, 19.9] | 54.2 [50.3, 58.8] | 18.0 [16.2, 20.1] | 0.006 | 2274 |
+| Igbo | `fleurs` | `omniasr-ctc-1b` | 14.1 [12.2, 15.9] | 45.0 [41.6, 48.3] | 14.7 [12.9, 16.7] | 0.006 | 2274 |
+| Nigerian Pidgin | `pidgin1` | `whisper-pidgin-v1` | 9.6 [8.2, 11.2] | 21.7 [19.0, 24.5] | 9.7 [8.3, 11.3] | 0.037 | 1621 |
+| English | `fleurs` | `whisper-large-v3` | 1.9 [1.3, 2.4] | 4.8 [3.6, 6.0] | 1.9 [1.4, 2.5] | 0.083 | 3231 |
+
+## 4. Twenty worst transcripts per language
+
+Not printed here. The run writes them to `eval/bakeoff/local/WORST_TRANSCRIPTS.md`, which git
+ignores, for Bunmi and the native-speaker reviewers. Reason: the reference sentences of the
+Pidgin corpus are read news. They name real politicians and parties and repeat allegations
+about named people. The project keeps such text out of its repo (`docs/RED_LINES.md`), so
+the results files hold edit counts per clip and no sentence. The transcripts sit in the
+cache folder beside the audio, and the one command rebuilds them.
+
+## 5. Limits
+
+Read the tables with these in mind.
+
+- **Public clips only.** The team's own test set held no recording on 30 Nov 2026, and no clip came through a phone. Each number here comes from a public corpus. Bunmi is collecting the team's clips (`data/testset/README.md`); the same command scores them once they exist.
+- **Read speech, not reports.** FLEURS holds people reading encyclopaedia sentences in a quiet place. The Pidgin corpus holds a small group of young speakers reading news sentences. An observer speaks freely, under stress, outdoors, about queues and ballot boxes. Expect higher error rates in use.
+- **English is American English here.** No Nigerian-accented English test set passed the licence rule. The English rows show that a model handles English. They overstate what a Nigerian speaker will get.
+- **Possible overlap between training and test data.** The two Pidgin fine-tunes trained on the training split of the same corpus the test clips come from: same domain, same kind of speaker. Their lead over the general models is real on this corpus and may shrink on other Pidgin speech. Whisper and Omnilingual ASR may have seen FLEURS. Treat each number as an upper bound.
+- **One hundred clips per language.** The intervals show the sampling error. Two models whose intervals overlap are not separated by this test.
+- **The Opus copy tests the codec alone.** It re-encodes a clean clip at the app's bitrate. It adds no phone microphone, no street noise and no distance from the mouth.
+- **Yorùbá tone marks.** The stricter score counts a missing or wrong tone mark as an error. The second score removes tone marks from both sides first. The gap between the two is the share of errors that are tone marks alone. A native speaker should judge how much a toneless transcript loses.
+- **Word error rates run high for Hausa, Yorùbá and Igbo.** A word counts as wrong if one letter differs. Character error rate is the fairer measure for these languages, and the winner rule uses it.
+- **Numbers and names.** The scorer does not map "5" to "five". The FLEURS sentences hold many figures and foreign names, and both show up among the worst Hausa transcripts. Observer reports hold fewer of each.
+- **Whisper repeats itself.** On some Hausa, Yorùbá and Igbo clips, Whisper large-v3-turbo fell into a loop and wrote one word or letter hundreds of times. That is why its error rates pass 100% and its intervals are wide. The runs used plain greedy decoding with no repetition guard, the same for each Whisper model.
+- **No language hint for Omnilingual ASR.** The CTC models take none. The smaller one wrote part of a Pidgin clip with Igbo letters, and the larger one wrote one Hausa clip in Arabic script.
+- **Speed is single-clip speed on this laptop.** No batching. Load time is from the local cache and includes reading the weights from disk.
+- **Models not run.** `CANDIDATES.md` lists each one and the reason: licence, size, or time.
+
+## 6. Proposed bar for "good enough for voice"
+
+Tofa and Bunmi set the bar. This is a proposal.
+
+A transcript in this system is a draft for a coordinator who has the audio beside it. It then feeds translation and a category suggestion. The bar asks whether the draft helps more than it misleads.
+
+Proposed, per language, for the proposed model:
+
+1. Character error rate at or below 15% on the clean clips.
+2. The upper end of its 95% interval at or below 20%.
+3. The Opus copy costs no more than 3 points of character error rate.
+4. For Yorùbá, apply 1 and 2 to the score without tone marks, and show the stricter score beside it.
+5. The same three tests on the team's own clips, once at least ten per language exist. Until then a pass is provisional.
+
+A language that fails keeps typed reports and leaves the voice claims, as the risk table in `docs/SPRINT_PLAN.md` says. The table below applies tests 1 to 4 to the numbers above. Test 5 is open for every language.
+
+| Language | Model | 1. CER at or below 15% | 2. Upper bound at or below 20% | 3. Opus cost at or below 3 points | Tests 1 to 3 |
+| --- | --- | --- | --- | --- | --- |
+| Hausa | `omniasr-ctc-1b` | 7.1: pass | 8.4: pass | +0.1: pass | provisional pass |
+| Yorùbá, no tone marks | `omniasr-ctc-1b` | 9.3: pass | 10.4: pass | +0.1: pass | provisional pass |
+| Igbo | `omniasr-ctc-1b` | 14.1: pass | 15.9: pass | +0.6: pass | provisional pass |
+| Nigerian Pidgin | `whisper-pidgin-v1` | 9.6: pass | 11.2: pass | +0.1: pass | provisional pass |
+| English | `whisper-large-v3` | 1.9: pass | 2.4: pass | +0.0: pass | provisional pass |
+
+## 7. Models and weight files
+
+| Model | Hub id | Revision | Licence | Weight file | SHA-256 |
+| --- | --- | --- | --- | --- | --- |
+| `obum-whisper-medium-pcm` | `Mansa-Labs/obum-whisper-medium-nigerian-pidgin` | `a111adbc2488` | CC-BY-4.0 | `model.safetensors` | `4ddf6f1a950519c6f8c43b250e45395582bff5794b848e278f6abb191402a991` |
+| `omniasr-ctc-1b` | `hf-audio/omniasr-ctc-1b-v2` | `9e5b822cfca5` | Apache-2.0 | `model.safetensors` | `0e01db42fe37ee6fc60b69652e0c92433ce94b79009a2bf98735f783f3bab897` |
+| `omniasr-ctc-300m` | `hf-audio/omniasr-ctc-300m-v2` | `fb9c4942543c` | Apache-2.0 | `model.safetensors` | `e44d0377a3b259fe3bad3843b5a0e324f5131666f5c4b09e47d4df9bdd5cf358` |
+| `whisper-large-v3` | `openai/whisper-large-v3` | `06f233fe06e7` | Apache-2.0 | `model.safetensors` | `a8e94b85976e5864ba3e9525c7e6c83b2a1eca42d4b797a0c7c24d778e40fd95` |
+| `whisper-large-v3-turbo` | `openai/whisper-large-v3-turbo` | `41f01f3fe87f` | MIT | `model.safetensors` | `542566a422ae4f3fd23f1ba11add198fca01bbf82e66e6a2857b3f608b1eb9d1` |
+| `whisper-pidgin-v1` | `michaelodafe/whisper-pidgin-v1` | `a27e168161a2` | MIT | `adapter_model.safetensors` | `e29ed10d7cccf1578282606c3276064d42100aed539ee688355cb47d64ea4a14` |
+| `whisper-pidgin-v1` | `openai/whisper-large-v3-turbo` | `41f01f3fe87f` | MIT | `model.safetensors` | `542566a422ae4f3fd23f1ba11add198fca01bbf82e66e6a2857b3f608b1eb9d1` |

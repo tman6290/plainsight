@@ -2,6 +2,8 @@
 
 The team's own hard test set. Owner: Bunmi. Target for v1 (Fri 4 Dec 2026): 25 reports per language in Hausa, Yorùbá, Igbo, Pidgin and English, with labels.
 
+Status on 14 Dec 2026: seven recorded clips (two Hausa, three Yorùbá, two Igbo), none in Pidgin or English. Each row has one labeller, an AI tool, and a reference that no native speaker has checked. The public manifest leaves the reference transcript and translation empty: the speakers agreed to evaluation by the team and not to publication.
+
 The organisers' starter reports are too easy and English only. This set gives the per-language accuracy table its meaning.
 
 ## Layout
@@ -61,7 +63,7 @@ A voice recording is personal data under the Nigeria Data Protection Act 2023. B
 4. Explain how to withdraw: a message to the team, and the team deletes the clips.
 5. Store the agreements outside the repo. The manifest holds the speaker code only.
 
-Ask the legal mentor to check the consent wording (`docs/MENTOR_QUESTIONS.md`, question 5).
+Ask the legal mentor to check the consent wording (the team's list of questions for the mentors, which is not published).
 
 ## Public clips
 

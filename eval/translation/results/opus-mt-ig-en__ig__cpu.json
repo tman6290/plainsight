@@ -1,0 +1,29 @@
+{
+  "schema_version": 1,
+  "model_key": "opus-mt-ig-en",
+  "model_id": "Helsinki-NLP/opus-mt-ig-en",
+  "model_version": "ddd7747ccc8549f67444c862bb0abb422489d5a8",
+  "licence": "Apache-2.0",
+  "language": "ig",
+  "device": "cpu",
+  "sentences": 100,
+  "load_seconds": 32.59,
+  "inputs": {
+    "clean": {
+      "chrf_pp": 32.71,
+      "chrf_pp_low": 30.98,
+      "chrf_pp_high": 34.7,
+      "bleu": 10.12,
+      "empty_outputs": 0,
+      "seconds_per_sentence": 3.648
+    },
+    "asr": {
+      "chrf_pp": 22.19,
+      "chrf_pp_low": 20.86,
+      "chrf_pp_high": 23.6,
+      "bleu": 4.02,
+      "empty_outputs": 0,
+      "seconds_per_sentence": 4.054
+    }
+  }
+}

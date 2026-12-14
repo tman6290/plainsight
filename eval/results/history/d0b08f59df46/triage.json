@@ -1,0 +1,280 @@
+{
+  "suite": "triage",
+  "status": "waiting_for_data",
+  "note": "",
+  "seed": 20261207,
+  "git_commit": "d0b08f59df46b60e69987b91be55b9ea4d0d11a4",
+  "models": [
+    {
+      "stage": "triage",
+      "model_id": "plainsight/tfidf-logreg-baseline",
+      "model_version": "sklearn-1.9.1+data.06ebced5792c",
+      "threshold": "0.6"
+    },
+    {
+      "stage": "triage",
+      "model_id": "organisers/tfidf-logreg-starter-only",
+      "model_version": "sklearn-1.9.1+data.602fb624368f"
+    }
+  ],
+  "hardware": {
+    "os": "Windows 11",
+    "machine": "AMD64",
+    "cpu": "Intel64 Family 6 Model 183 Stepping 1, GenuineIntel",
+    "cpu_count": 32,
+    "python": "3.15.0",
+    "gpu": "NVIDIA GeForce RTX 5070 Laptop GPU, 8151 MiB"
+  },
+  "run_seconds": 0.0,
+  "finished_at": "2026-12-02T10:58:53Z",
+  "data": {
+    "input": "Reference transcript (en, pcm) or reference translation (ha, yo, ig): the triage stage with perfect upstream stages.",
+    "threshold": 0.6,
+    "rows": [
+      {
+        "model": "shipped",
+        "language": "all",
+        "n": 0,
+        "accuracy": null,
+        "macro_f1": null,
+        "severity_exact": null,
+        "severity_within_one": null,
+        "suggested": null,
+        "abstention": null,
+        "right_when_suggested": null
+      },
+      {
+        "model": "shipped",
+        "language": "ha",
+        "n": 0,
+        "accuracy": null,
+        "macro_f1": null,
+        "severity_exact": null,
+        "severity_within_one": null,
+        "suggested": null,
+        "abstention": null,
+        "right_when_suggested": null
+      },
+      {
+        "model": "shipped",
+        "language": "yo",
+        "n": 0,
+        "accuracy": null,
+        "macro_f1": null,
+        "severity_exact": null,
+        "severity_within_one": null,
+        "suggested": null,
+        "abstention": null,
+        "right_when_suggested": null
+      },
+      {
+        "model": "shipped",
+        "language": "ig",
+        "n": 0,
+        "accuracy": null,
+        "macro_f1": null,
+        "severity_exact": null,
+        "severity_within_one": null,
+        "suggested": null,
+        "abstention": null,
+        "right_when_suggested": null
+      },
+      {
+        "model": "shipped",
+        "language": "pcm",
+        "n": 0,
+        "accuracy": null,
+        "macro_f1": null,
+        "severity_exact": null,
+        "severity_within_one": null,
+        "suggested": null,
+        "abstention": null,
+        "right_when_suggested": null
+      },
+      {
+        "model": "shipped",
+        "language": "en",
+        "n": 0,
+        "accuracy": null,
+        "macro_f1": null,
+        "severity_exact": null,
+        "severity_within_one": null,
+        "suggested": null,
+        "abstention": null,
+        "right_when_suggested": null
+      },
+      {
+        "model": "organisers_baseline",
+        "language": "all",
+        "n": 0,
+        "accuracy": null,
+        "macro_f1": null,
+        "severity_exact": null,
+        "severity_within_one": null,
+        "suggested": null,
+        "abstention": null,
+        "right_when_suggested": null
+      },
+      {
+        "model": "organisers_baseline",
+        "language": "ha",
+        "n": 0,
+        "accuracy": null,
+        "macro_f1": null,
+        "severity_exact": null,
+        "severity_within_one": null,
+        "suggested": null,
+        "abstention": null,
+        "right_when_suggested": null
+      },
+      {
+        "model": "organisers_baseline",
+        "language": "yo",
+        "n": 0,
+        "accuracy": null,
+        "macro_f1": null,
+        "severity_exact": null,
+        "severity_within_one": null,
+        "suggested": null,
+        "abstention": null,
+        "right_when_suggested": null
+      },
+      {
+        "model": "organisers_baseline",
+        "language": "ig",
+        "n": 0,
+        "accuracy": null,
+        "macro_f1": null,
+        "severity_exact": null,
+        "severity_within_one": null,
+        "suggested": null,
+        "abstention": null,
+        "right_when_suggested": null
+      },
+      {
+        "model": "organisers_baseline",
+        "language": "pcm",
+        "n": 0,
+        "accuracy": null,
+        "macro_f1": null,
+        "severity_exact": null,
+        "severity_within_one": null,
+        "suggested": null,
+        "abstention": null,
+        "right_when_suggested": null
+      },
+      {
+        "model": "organisers_baseline",
+        "language": "en",
+        "n": 0,
+        "accuracy": null,
+        "macro_f1": null,
+        "severity_exact": null,
+        "severity_within_one": null,
+        "suggested": null,
+        "abstention": null,
+        "right_when_suggested": null
+      }
+    ],
+    "confusion": {
+      "accessibility_barrier": {
+        "accessibility_barrier": 0,
+        "equipment_failure": 0,
+        "information_gap": 0,
+        "intimidation": 0,
+        "logistics_delay": 0,
+        "positive_practice": 0,
+        "queue_management": 0,
+        "none": 0
+      },
+      "equipment_failure": {
+        "accessibility_barrier": 0,
+        "equipment_failure": 0,
+        "information_gap": 0,
+        "intimidation": 0,
+        "logistics_delay": 0,
+        "positive_practice": 0,
+        "queue_management": 0,
+        "none": 0
+      },
+      "information_gap": {
+        "accessibility_barrier": 0,
+        "equipment_failure": 0,
+        "information_gap": 0,
+        "intimidation": 0,
+        "logistics_delay": 0,
+        "positive_practice": 0,
+        "queue_management": 0,
+        "none": 0
+      },
+      "intimidation": {
+        "accessibility_barrier": 0,
+        "equipment_failure": 0,
+        "information_gap": 0,
+        "intimidation": 0,
+        "logistics_delay": 0,
+        "positive_practice": 0,
+        "queue_management": 0,
+        "none": 0
+      },
+      "logistics_delay": {
+        "accessibility_barrier": 0,
+        "equipment_failure": 0,
+        "information_gap": 0,
+        "intimidation": 0,
+        "logistics_delay": 0,
+        "positive_practice": 0,
+        "queue_management": 0,
+        "none": 0
+      },
+      "positive_practice": {
+        "accessibility_barrier": 0,
+        "equipment_failure": 0,
+        "information_gap": 0,
+        "intimidation": 0,
+        "logistics_delay": 0,
+        "positive_practice": 0,
+        "queue_management": 0,
+        "none": 0
+      },
+      "queue_management": {
+        "accessibility_barrier": 0,
+        "equipment_failure": 0,
+        "information_gap": 0,
+        "intimidation": 0,
+        "logistics_delay": 0,
+        "positive_practice": 0,
+        "queue_management": 0,
+        "none": 0
+      }
+    },
+    "calibration": [
+      {
+        "band": "0.0 to 0.2",
+        "n": 0,
+        "accuracy": null
+      },
+      {
+        "band": "0.2 to 0.4",
+        "n": 0,
+        "accuracy": null
+      },
+      {
+        "band": "0.4 to 0.6",
+        "n": 0,
+        "accuracy": null
+      },
+      {
+        "band": "0.6 to 0.8",
+        "n": 0,
+        "accuracy": null
+      },
+      {
+        "band": "0.8 to 1.0",
+        "n": 0,
+        "accuracy": null
+      }
+    ],
+    "cases": []
+  }
+}

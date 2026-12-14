@@ -1,16 +1,25 @@
-# Plain Sight: local stack.
-# Today: the database only. Prompt 03 adds the ai service. Prompt 08 adds the
-# api and both front ends, and pins each image by digest.
+# Plain Sight: the whole stack on one machine.
+#
+#   docker compose up --build        database, API, model service (CPU mode), both front ends, demo data
+#   docker compose up -d db          the database only, for development with `npm run dev`
 #
 # First run:
-#   1. Copy .env.example to .env and set POSTGRES_PASSWORD.
-#   2. docker compose up -d db
+#   1. Copy .env.example to .env. Set POSTGRES_PASSWORD and API_DB_PASSWORD.
+#   2. docker compose up --build
+#   3. Wait for "Plain Sight demo data is ready" and follow the lines under it.
+#      The first start downloads about 5 GB of model weights; AI suggestions
+#      appear once the model service has loaded them.
+#
+# Only the web container and the database publish a port, and both bind to
+# this machine (127.0.0.1). The API and the model service are reachable from
+# inside the Compose network only. Each image is pinned by digest (S9.4).
 
 name: plainsight
 
 services:
   db:
-    image: pgvector/pgvector:pg17
+    # pgvector/pgvector:pg17 on 2 Dec 2026.
+    image: pgvector/pgvector:pg17@sha256:b513c48566e4777cd3370451400000c78eda6a08131d68f4c31d4a76f27bd8fd
     restart: unless-stopped
     environment:
       POSTGRES_USER: ${POSTGRES_USER:-plainsight}
@@ -27,5 +36,149 @@ services:
       timeout: 3s
       retries: 10
 
+  # The model service. Internal only (S6.1): no `ports` entry, so nothing on the
+  # host or the network outside Compose reaches it. The API calls http://ai:8000.
+  # CPU mode by default, with smaller models, so a machine with no GPU still
+  # runs the whole pipeline. For the GPU models:
+  #   docker compose -f docker-compose.yml -f docker-compose.gpu.yml up -d ai
+  # The first start downloads the model weights into the ai-models volume.
+  ai:
+    build:
+      context: .
+      dockerfile: services/ai/Dockerfile
+    restart: unless-stopped
+    environment:
+      PLAINSIGHT_AI_MODE: cpu
+      TRIAGE_CONFIDENCE_THRESHOLD: ${TRIAGE_CONFIDENCE_THRESHOLD:-0.6}
+    expose:
+      - "8000"
+    volumes:
+      - ai-models:/models
+    # S6.4: limits on the process that decodes uploaded media.
+    cpus: 4
+    mem_limit: 12g
+    pids_limit: 512
+    cap_drop:
+      - ALL
+    security_opt:
+      - no-new-privileges:true
+    healthcheck:
+      test:
+        - CMD
+        - python
+        - -c
+        - "import urllib.request; urllib.request.urlopen('http://127.0.0.1:8000/v1/health', timeout=3)"
+      interval: 15s
+      timeout: 5s
+      retries: 5
+      # The first start downloads the weights, which can take most of an
+      # hour on a slow line. Later starts load them in a minute or two.
+      start_period: 3600s
+
+  # One-off: migrations, the 900 fictional polling units, the API's database
+  # role and, on the first run, the server signing key. Then it exits.
+  setup:
+    build:
+      context: .
+      dockerfile: apps/api/Dockerfile
+    image: plainsight-api
+    restart: "no"
+    depends_on:
+      db:
+        condition: service_healthy
+    environment: &api-environment
+      DATABASE_URL: postgres://${POSTGRES_USER:-plainsight}:${POSTGRES_PASSWORD}@db:5432/${POSTGRES_DB:-plainsight}
+      # The API's own login, with no right to change the audit log (S10.2).
+      API_DATABASE_URL: postgres://plainsight_app:${API_DB_PASSWORD:-}@db:5432/${POSTGRES_DB:-plainsight}
+      API_DB_PASSWORD: ${API_DB_PASSWORD:-}
+      CORS_ORIGINS: http://localhost:${OBSERVER_PORT:-5173},http://localhost:${DASHBOARD_PORT:-5174}
+      AI_SERVICE_URL: http://ai:8000
+      AI_WORKER: ${AI_WORKER:-true}
+      AI_TIMEOUT_MS: ${AI_TIMEOUT_MS:-180000}
+      INVITE_TTL_HOURS: ${INVITE_TTL_HOURS:-24}
+      AUDIO_RETENTION_HOURS: ${AUDIO_RETENTION_HOURS:-24}
+      CHECKPOINT_INTERVAL_MINUTES: ${CHECKPOINT_INTERVAL_MINUTES:-15}
+      TAMPER_CHECK_INTERVAL_MINUTES: ${TAMPER_CHECK_INTERVAL_MINUTES:-15}
+    volumes:
+      - api-data:/data
+    command:
+      - sh
+      - -c
+      - >-
+        if [ "$${#API_DB_PASSWORD}" -lt 12 ]; then
+        echo "Set API_DB_PASSWORD in .env (12 characters or more), then run docker compose up again.";
+        exit 1; fi;
+        node --import tsx src/cli/migrate.ts
+        && node --import tsx src/cli/seed.ts
+        && (test -f "$$SERVER_SIGNING_KEY_PATH" || node --import tsx src/cli/generateServerKey.ts)
+
+  # The API. No published port: the web container passes /v1 to it.
+  api:
+    image: plainsight-api
+    restart: unless-stopped
+    depends_on:
+      setup:
+        condition: service_completed_successfully
+    environment: *api-environment
+    expose:
+      - "4000"
+    volumes:
+      - api-data:/data
+    cap_drop:
+      - ALL
+    security_opt:
+      - no-new-privileges:true
+    healthcheck:
+      test:
+        - CMD
+        - node
+        - -e
+        - "fetch('http://127.0.0.1:4000/v1/health').then((r) => process.exit(r.ok ? 0 : 1)).catch(() => process.exit(1))"
+      interval: 10s
+      timeout: 5s
+      retries: 6
+      start_period: 20s
+
+  # Both front ends as static files behind nginx, with the security headers
+  # (S7.1, S7.3) and the limits per client address (S3.5). The observer app
+  # answers on 5173 and the dashboard on 5174, on this machine only.
+  web:
+    build:
+      context: .
+      dockerfile: deploy/web/Dockerfile
+    image: plainsight-web
+    restart: unless-stopped
+    depends_on:
+      api:
+        condition: service_healthy
+    ports:
+      - "127.0.0.1:${OBSERVER_PORT:-5173}:8080"
+      - "127.0.0.1:${DASHBOARD_PORT:-5174}:8081"
+    cap_drop:
+      - ALL
+    security_opt:
+      - no-new-privileges:true
+
+  # One-off: an admin, a throwaway device, a few synthetic reports and three
+  # invites, then the addresses and the next step. It does not wait for the
+  # model service: reports rest in the job queue until the models have loaded.
+  # A later run changes nothing.
+  demo:
+    image: plainsight-api
+    restart: "no"
+    depends_on:
+      api:
+        condition: service_healthy
+    environment:
+      <<: *api-environment
+      DEMO_API_URL: http://api:4000
+      DEMO_OBSERVER_URL: http://localhost:${OBSERVER_PORT:-5173}
+      DEMO_DASHBOARD_URL: http://localhost:${DASHBOARD_PORT:-5174}
+      # Optional. Left empty, the seed makes a random password and prints it once.
+      DEMO_ADMIN_PASSWORD: ${DEMO_ADMIN_PASSWORD:-}
+    command: ["node", "--import", "tsx", "src/cli/seedDemo.ts"]
+
 volumes:
   db-data:
+  ai-models:
+  api-data:

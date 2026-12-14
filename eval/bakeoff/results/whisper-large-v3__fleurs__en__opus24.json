@@ -1,0 +1,939 @@
+{
+ "schema_version": 1,
+ "model_key": "whisper-large-v3",
+ "model_id": "openai/whisper-large-v3",
+ "model_version": "06f233fe06e710322aca913c1bc4249a0d71fce1",
+ "model_family": "whisper",
+ "model_licence": "Apache-2.0",
+ "licence_status": "clear",
+ "model_note": "The floor. No Igbo or Pidgin token.",
+ "weights": [
+  {
+   "repo_id": "openai/whisper-large-v3",
+   "revision": "06f233fe06e710322aca913c1bc4249a0d71fce1",
+   "file": "model.safetensors",
+   "bytes": 3087130976,
+   "sha256": "a8e94b85976e5864ba3e9525c7e6c83b2a1eca42d4b797a0c7c24d778e40fd95"
+  }
+ ],
+ "source": "fleurs",
+ "language": "en",
+ "variant": "opus24",
+ "decode_language": "<|en|>",
+ "decoding": "greedy, 30 s windows",
+ "device": "cuda",
+ "gpu": "NVIDIA GeForce RTX 5070 Laptop GPU",
+ "precision": "float16",
+ "load_seconds": 5.92,
+ "peak_vram_mb": 3231,
+ "peak_vram_reserved_mb": 3510,
+ "limit": null,
+ "seed": 20261130,
+ "versions": {
+  "python": "3.15.0",
+  "torch": "2.14.1+cu130",
+  "transformers": "5.24.1"
+ },
+ "clips": [
+  {
+   "clip_id": "fleurs-en-00001",
+   "audio_seconds": 11.52,
+   "seconds": 0.8606,
+   "char_edits": 0,
+   "char_ref": 109,
+   "word_edits": 0,
+   "word_ref": 17
+  },
+  {
+   "clip_id": "fleurs-en-00004",
+   "audio_seconds": 8.38,
+   "seconds": 0.7101,
+   "char_edits": 5,
+   "char_ref": 116,
+   "word_edits": 1,
+   "word_ref": 21
+  },
+  {
+   "clip_id": "fleurs-en-00021",
+   "audio_seconds": 19.8,
+   "seconds": 1.6755,
+   "char_edits": 4,
+   "char_ref": 320,
+   "word_edits": 2,
+   "word_ref": 52
+  },
+  {
+   "clip_id": "fleurs-en-00026",
+   "audio_seconds": 10.08,
+   "seconds": 0.8365,
+   "char_edits": 8,
+   "char_ref": 166,
+   "word_edits": 1,
+   "word_ref": 25
+  },
+  {
+   "clip_id": "fleurs-en-00043",
+   "audio_seconds": 11.34,
+   "seconds": 1.0269,
+   "char_edits": 7,
+   "char_ref": 202,
+   "word_edits": 2,
+   "word_ref": 32
+  },
+  {
+   "clip_id": "fleurs-en-00054",
+   "audio_seconds": 11.22,
+   "seconds": 0.6466,
+   "char_edits": 0,
+   "char_ref": 105,
+   "word_edits": 0,
+   "word_ref": 15
+  },
+  {
+   "clip_id": "fleurs-en-00058",
+   "audio_seconds": 13.02,
+   "seconds": 0.9924,
+   "char_edits": 3,
+   "char_ref": 233,
+   "word_edits": 2,
+   "word_ref": 33
+  },
+  {
+   "clip_id": "fleurs-en-00064",
+   "audio_seconds": 8.52,
+   "seconds": 0.7026,
+   "char_edits": 3,
+   "char_ref": 98,
+   "word_edits": 3,
+   "word_ref": 18
+  },
+  {
+   "clip_id": "fleurs-en-00066",
+   "audio_seconds": 10.72,
+   "seconds": 0.6634,
+   "char_edits": 0,
+   "char_ref": 119,
+   "word_edits": 0,
+   "word_ref": 22
+  },
+  {
+   "clip_id": "fleurs-en-00067",
+   "audio_seconds": 7.98,
+   "seconds": 0.7357,
+   "char_edits": 0,
+   "char_ref": 119,
+   "word_edits": 0,
+   "word_ref": 22
+  },
+  {
+   "clip_id": "fleurs-en-00069",
+   "audio_seconds": 9.96,
+   "seconds": 1.1104,
+   "char_edits": 9,
+   "char_ref": 155,
+   "word_edits": 6,
+   "word_ref": 27
+  },
+  {
+   "clip_id": "fleurs-en-00074",
+   "audio_seconds": 6.42,
+   "seconds": 0.6153,
+   "char_edits": 0,
+   "char_ref": 94,
+   "word_edits": 0,
+   "word_ref": 17
+  },
+  {
+   "clip_id": "fleurs-en-00075",
+   "audio_seconds": 7.52,
+   "seconds": 0.6245,
+   "char_edits": 0,
+   "char_ref": 94,
+   "word_edits": 0,
+   "word_ref": 17
+  },
+  {
+   "clip_id": "fleurs-en-00079",
+   "audio_seconds": 4.92,
+   "seconds": 0.5264,
+   "char_edits": 1,
+   "char_ref": 61,
+   "word_edits": 1,
+   "word_ref": 11
+  },
+  {
+   "clip_id": "fleurs-en-00083",
+   "audio_seconds": 6.84,
+   "seconds": 0.6152,
+   "char_edits": 0,
+   "char_ref": 117,
+   "word_edits": 0,
+   "word_ref": 19
+  },
+  {
+   "clip_id": "fleurs-en-00092",
+   "audio_seconds": 13.18,
+   "seconds": 1.1325,
+   "char_edits": 7,
+   "char_ref": 151,
+   "word_edits": 6,
+   "word_ref": 29
+  },
+  {
+   "clip_id": "fleurs-en-00094",
+   "audio_seconds": 8.64,
+   "seconds": 0.8516,
+   "char_edits": 0,
+   "char_ref": 150,
+   "word_edits": 0,
+   "word_ref": 26
+  },
+  {
+   "clip_id": "fleurs-en-00101",
+   "audio_seconds": 9.84,
+   "seconds": 0.9849,
+   "char_edits": 0,
+   "char_ref": 158,
+   "word_edits": 0,
+   "word_ref": 27
+  },
+  {
+   "clip_id": "fleurs-en-00105",
+   "audio_seconds": 11.52,
+   "seconds": 1.0168,
+   "char_edits": 0,
+   "char_ref": 206,
+   "word_edits": 0,
+   "word_ref": 32
+  },
+  {
+   "clip_id": "fleurs-en-00128",
+   "audio_seconds": 7.2,
+   "seconds": 0.5981,
+   "char_edits": 0,
+   "char_ref": 103,
+   "word_edits": 0,
+   "word_ref": 16
+  },
+  {
+   "clip_id": "fleurs-en-00133",
+   "audio_seconds": 12.12,
+   "seconds": 1.1613,
+   "char_edits": 6,
+   "char_ref": 177,
+   "word_edits": 4,
+   "word_ref": 31
+  },
+  {
+   "clip_id": "fleurs-en-00137",
+   "audio_seconds": 13.68,
+   "seconds": 1.1092,
+   "char_edits": 1,
+   "char_ref": 160,
+   "word_edits": 2,
+   "word_ref": 30
+  },
+  {
+   "clip_id": "fleurs-en-00142",
+   "audio_seconds": 6.0,
+   "seconds": 0.5897,
+   "char_edits": 4,
+   "char_ref": 51,
+   "word_edits": 1,
+   "word_ref": 9
+  },
+  {
+   "clip_id": "fleurs-en-00151",
+   "audio_seconds": 7.68,
+   "seconds": 0.515,
+   "char_edits": 0,
+   "char_ref": 96,
+   "word_edits": 0,
+   "word_ref": 14
+  },
+  {
+   "clip_id": "fleurs-en-00153",
+   "audio_seconds": 9.36,
+   "seconds": 0.7058,
+   "char_edits": 3,
+   "char_ref": 119,
+   "word_edits": 1,
+   "word_ref": 23
+  },
+  {
+   "clip_id": "fleurs-en-00173",
+   "audio_seconds": 8.96,
+   "seconds": 0.7455,
+   "char_edits": 3,
+   "char_ref": 118,
+   "word_edits": 1,
+   "word_ref": 25
+  },
+  {
+   "clip_id": "fleurs-en-00186",
+   "audio_seconds": 12.44,
+   "seconds": 0.6645,
+   "char_edits": 1,
+   "char_ref": 88,
+   "word_edits": 1,
+   "word_ref": 15
+  },
+  {
+   "clip_id": "fleurs-en-00187",
+   "audio_seconds": 8.62,
+   "seconds": 0.7528,
+   "char_edits": 0,
+   "char_ref": 105,
+   "word_edits": 0,
+   "word_ref": 19
+  },
+  {
+   "clip_id": "fleurs-en-00190",
+   "audio_seconds": 8.52,
+   "seconds": 0.5419,
+   "char_edits": 1,
+   "char_ref": 78,
+   "word_edits": 1,
+   "word_ref": 13
+  },
+  {
+   "clip_id": "fleurs-en-00200",
+   "audio_seconds": 8.58,
+   "seconds": 0.694,
+   "char_edits": 1,
+   "char_ref": 139,
+   "word_edits": 1,
+   "word_ref": 26
+  },
+  {
+   "clip_id": "fleurs-en-00204",
+   "audio_seconds": 4.38,
+   "seconds": 0.6125,
+   "char_edits": 0,
+   "char_ref": 76,
+   "word_edits": 0,
+   "word_ref": 14
+  },
+  {
+   "clip_id": "fleurs-en-00205",
+   "audio_seconds": 11.9,
+   "seconds": 0.8897,
+   "char_edits": 0,
+   "char_ref": 161,
+   "word_edits": 0,
+   "word_ref": 29
+  },
+  {
+   "clip_id": "fleurs-en-00206",
+   "audio_seconds": 8.94,
+   "seconds": 0.8715,
+   "char_edits": 0,
+   "char_ref": 161,
+   "word_edits": 0,
+   "word_ref": 29
+  },
+  {
+   "clip_id": "fleurs-en-00207",
+   "audio_seconds": 5.86,
+   "seconds": 0.5388,
+   "char_edits": 0,
+   "char_ref": 61,
+   "word_edits": 0,
+   "word_ref": 13
+  },
+  {
+   "clip_id": "fleurs-en-00211",
+   "audio_seconds": 13.92,
+   "seconds": 1.0108,
+   "char_edits": 1,
+   "char_ref": 206,
+   "word_edits": 1,
+   "word_ref": 34
+  },
+  {
+   "clip_id": "fleurs-en-00216",
+   "audio_seconds": 8.52,
+   "seconds": 0.84,
+   "char_edits": 5,
+   "char_ref": 136,
+   "word_edits": 1,
+   "word_ref": 21
+  },
+  {
+   "clip_id": "fleurs-en-00220",
+   "audio_seconds": 10.8,
+   "seconds": 0.6752,
+   "char_edits": 1,
+   "char_ref": 106,
+   "word_edits": 1,
+   "word_ref": 16
+  },
+  {
+   "clip_id": "fleurs-en-00237",
+   "audio_seconds": 8.46,
+   "seconds": 0.6579,
+   "char_edits": 0,
+   "char_ref": 128,
+   "word_edits": 0,
+   "word_ref": 19
+  },
+  {
+   "clip_id": "fleurs-en-00240",
+   "audio_seconds": 14.6,
+   "seconds": 1.0459,
+   "char_edits": 3,
+   "char_ref": 178,
+   "word_edits": 1,
+   "word_ref": 23
+  },
+  {
+   "clip_id": "fleurs-en-00242",
+   "audio_seconds": 14.66,
+   "seconds": 0.8842,
+   "char_edits": 0,
+   "char_ref": 160,
+   "word_edits": 0,
+   "word_ref": 28
+  },
+  {
+   "clip_id": "fleurs-en-00246",
+   "audio_seconds": 5.88,
+   "seconds": 0.562,
+   "char_edits": 2,
+   "char_ref": 80,
+   "word_edits": 1,
+   "word_ref": 15
+  },
+  {
+   "clip_id": "fleurs-en-00248",
+   "audio_seconds": 11.1,
+   "seconds": 0.8993,
+   "char_edits": 0,
+   "char_ref": 126,
+   "word_edits": 0,
+   "word_ref": 22
+  },
+  {
+   "clip_id": "fleurs-en-00264",
+   "audio_seconds": 14.28,
+   "seconds": 1.0116,
+   "char_edits": 0,
+   "char_ref": 170,
+   "word_edits": 0,
+   "word_ref": 31
+  },
+  {
+   "clip_id": "fleurs-en-00269",
+   "audio_seconds": 8.04,
+   "seconds": 0.7214,
+   "char_edits": 0,
+   "char_ref": 106,
+   "word_edits": 0,
+   "word_ref": 21
+  },
+  {
+   "clip_id": "fleurs-en-00271",
+   "audio_seconds": 14.9,
+   "seconds": 0.8755,
+   "char_edits": 2,
+   "char_ref": 175,
+   "word_edits": 1,
+   "word_ref": 24
+  },
+  {
+   "clip_id": "fleurs-en-00279",
+   "audio_seconds": 10.74,
+   "seconds": 0.9622,
+   "char_edits": 2,
+   "char_ref": 174,
+   "word_edits": 3,
+   "word_ref": 32
+  },
+  {
+   "clip_id": "fleurs-en-00280",
+   "audio_seconds": 11.34,
+   "seconds": 0.8216,
+   "char_edits": 0,
+   "char_ref": 126,
+   "word_edits": 0,
+   "word_ref": 21
+  },
+  {
+   "clip_id": "fleurs-en-00281",
+   "audio_seconds": 8.82,
+   "seconds": 0.8002,
+   "char_edits": 0,
+   "char_ref": 126,
+   "word_edits": 0,
+   "word_ref": 21
+  },
+  {
+   "clip_id": "fleurs-en-00284",
+   "audio_seconds": 10.32,
+   "seconds": 0.809,
+   "char_edits": 6,
+   "char_ref": 163,
+   "word_edits": 2,
+   "word_ref": 24
+  },
+  {
+   "clip_id": "fleurs-en-00290",
+   "audio_seconds": 10.94,
+   "seconds": 0.7143,
+   "char_edits": 0,
+   "char_ref": 117,
+   "word_edits": 0,
+   "word_ref": 21
+  },
+  {
+   "clip_id": "fleurs-en-00294",
+   "audio_seconds": 4.56,
+   "seconds": 0.4848,
+   "char_edits": 0,
+   "char_ref": 73,
+   "word_edits": 0,
+   "word_ref": 12
+  },
+  {
+   "clip_id": "fleurs-en-00306",
+   "audio_seconds": 7.68,
+   "seconds": 0.7349,
+   "char_edits": 0,
+   "char_ref": 143,
+   "word_edits": 0,
+   "word_ref": 24
+  },
+  {
+   "clip_id": "fleurs-en-00314",
+   "audio_seconds": 9.54,
+   "seconds": 0.6339,
+   "char_edits": 1,
+   "char_ref": 109,
+   "word_edits": 1,
+   "word_ref": 18
+  },
+  {
+   "clip_id": "fleurs-en-00318",
+   "audio_seconds": 15.36,
+   "seconds": 0.9966,
+   "char_edits": 0,
+   "char_ref": 153,
+   "word_edits": 0,
+   "word_ref": 24
+  },
+  {
+   "clip_id": "fleurs-en-00319",
+   "audio_seconds": 10.68,
+   "seconds": 0.9824,
+   "char_edits": 0,
+   "char_ref": 153,
+   "word_edits": 0,
+   "word_ref": 24
+  },
+  {
+   "clip_id": "fleurs-en-00331",
+   "audio_seconds": 6.06,
+   "seconds": 0.6068,
+   "char_edits": 9,
+   "char_ref": 91,
+   "word_edits": 2,
+   "word_ref": 18
+  },
+  {
+   "clip_id": "fleurs-en-00335",
+   "audio_seconds": 8.4,
+   "seconds": 0.8817,
+   "char_edits": 0,
+   "char_ref": 152,
+   "word_edits": 0,
+   "word_ref": 29
+  },
+  {
+   "clip_id": "fleurs-en-00340",
+   "audio_seconds": 17.52,
+   "seconds": 1.4147,
+   "char_edits": 10,
+   "char_ref": 244,
+   "word_edits": 4,
+   "word_ref": 39
+  },
+  {
+   "clip_id": "fleurs-en-00342",
+   "audio_seconds": 14.52,
+   "seconds": 0.8856,
+   "char_edits": 0,
+   "char_ref": 147,
+   "word_edits": 0,
+   "word_ref": 24
+  },
+  {
+   "clip_id": "fleurs-en-00350",
+   "audio_seconds": 14.04,
+   "seconds": 0.8991,
+   "char_edits": 1,
+   "char_ref": 156,
+   "word_edits": 1,
+   "word_ref": 25
+  },
+  {
+   "clip_id": "fleurs-en-00353",
+   "audio_seconds": 6.78,
+   "seconds": 0.7822,
+   "char_edits": 0,
+   "char_ref": 135,
+   "word_edits": 0,
+   "word_ref": 24
+  },
+  {
+   "clip_id": "fleurs-en-00357",
+   "audio_seconds": 4.98,
+   "seconds": 0.669,
+   "char_edits": 3,
+   "char_ref": 96,
+   "word_edits": 1,
+   "word_ref": 18
+  },
+  {
+   "clip_id": "fleurs-en-00370",
+   "audio_seconds": 6.3,
+   "seconds": 0.7463,
+   "char_edits": 4,
+   "char_ref": 102,
+   "word_edits": 2,
+   "word_ref": 17
+  },
+  {
+   "clip_id": "fleurs-en-00374",
+   "audio_seconds": 7.26,
+   "seconds": 0.4957,
+   "char_edits": 8,
+   "char_ref": 71,
+   "word_edits": 1,
+   "word_ref": 11
+  },
+  {
+   "clip_id": "fleurs-en-00386",
+   "audio_seconds": 4.68,
+   "seconds": 0.6366,
+   "char_edits": 6,
+   "char_ref": 78,
+   "word_edits": 3,
+   "word_ref": 15
+  },
+  {
+   "clip_id": "fleurs-en-00405",
+   "audio_seconds": 10.8,
+   "seconds": 0.626,
+   "char_edits": 0,
+   "char_ref": 104,
+   "word_edits": 0,
+   "word_ref": 16
+  },
+  {
+   "clip_id": "fleurs-en-00410",
+   "audio_seconds": 13.12,
+   "seconds": 0.9437,
+   "char_edits": 3,
+   "char_ref": 174,
+   "word_edits": 2,
+   "word_ref": 32
+  },
+  {
+   "clip_id": "fleurs-en-00414",
+   "audio_seconds": 7.68,
+   "seconds": 0.6963,
+   "char_edits": 2,
+   "char_ref": 115,
+   "word_edits": 1,
+   "word_ref": 22
+  },
+  {
+   "clip_id": "fleurs-en-00425",
+   "audio_seconds": 7.8,
+   "seconds": 0.7815,
+   "char_edits": 0,
+   "char_ref": 90,
+   "word_edits": 0,
+   "word_ref": 17
+  },
+  {
+   "clip_id": "fleurs-en-00427",
+   "audio_seconds": 8.58,
+   "seconds": 0.8944,
+   "char_edits": 6,
+   "char_ref": 119,
+   "word_edits": 3,
+   "word_ref": 22
+  },
+  {
+   "clip_id": "fleurs-en-00435",
+   "audio_seconds": 10.32,
+   "seconds": 0.9668,
+   "char_edits": 3,
+   "char_ref": 160,
+   "word_edits": 2,
+   "word_ref": 31
+  },
+  {
+   "clip_id": "fleurs-en-00442",
+   "audio_seconds": 15.0,
+   "seconds": 1.0945,
+   "char_edits": 0,
+   "char_ref": 189,
+   "word_edits": 0,
+   "word_ref": 33
+  },
+  {
+   "clip_id": "fleurs-en-00443",
+   "audio_seconds": 11.4,
+   "seconds": 1.213,
+   "char_edits": 2,
+   "char_ref": 189,
+   "word_edits": 2,
+   "word_ref": 33
+  },
+  {
+   "clip_id": "fleurs-en-00459",
+   "audio_seconds": 6.6,
+   "seconds": 0.7047,
+   "char_edits": 2,
+   "char_ref": 92,
+   "word_edits": 1,
+   "word_ref": 16
+  },
+  {
+   "clip_id": "fleurs-en-00462",
+   "audio_seconds": 6.36,
+   "seconds": 0.9706,
+   "char_edits": 12,
+   "char_ref": 95,
+   "word_edits": 3,
+   "word_ref": 21
+  },
+  {
+   "clip_id": "fleurs-en-00466",
+   "audio_seconds": 6.66,
+   "seconds": 0.4277,
+   "char_edits": 0,
+   "char_ref": 70,
+   "word_edits": 0,
+   "word_ref": 12
+  },
+  {
+   "clip_id": "fleurs-en-00472",
+   "audio_seconds": 14.84,
+   "seconds": 1.0815,
+   "char_edits": 10,
+   "char_ref": 160,
+   "word_edits": 3,
+   "word_ref": 28
+  },
+  {
+   "clip_id": "fleurs-en-00474",
+   "audio_seconds": 8.76,
+   "seconds": 0.8615,
+   "char_edits": 2,
+   "char_ref": 108,
+   "word_edits": 1,
+   "word_ref": 22
+  },
+  {
+   "clip_id": "fleurs-en-00488",
+   "audio_seconds": 12.12,
+   "seconds": 0.8205,
+   "char_edits": 0,
+   "char_ref": 127,
+   "word_edits": 0,
+   "word_ref": 22
+  },
+  {
+   "clip_id": "fleurs-en-00493",
+   "audio_seconds": 12.96,
+   "seconds": 1.1386,
+   "char_edits": 2,
+   "char_ref": 146,
+   "word_edits": 1,
+   "word_ref": 29
+  },
+  {
+   "clip_id": "fleurs-en-00501",
+   "audio_seconds": 8.1,
+   "seconds": 0.7517,
+   "char_edits": 5,
+   "char_ref": 104,
+   "word_edits": 4,
+   "word_ref": 21
+  },
+  {
+   "clip_id": "fleurs-en-00503",
+   "audio_seconds": 11.28,
+   "seconds": 0.8176,
+   "char_edits": 1,
+   "char_ref": 127,
+   "word_edits": 2,
+   "word_ref": 21
+  },
+  {
+   "clip_id": "fleurs-en-00511",
+   "audio_seconds": 8.54,
+   "seconds": 0.7714,
+   "char_edits": 0,
+   "char_ref": 113,
+   "word_edits": 0,
+   "word_ref": 22
+  },
+  {
+   "clip_id": "fleurs-en-00520",
+   "audio_seconds": 15.46,
+   "seconds": 0.9542,
+   "char_edits": 1,
+   "char_ref": 159,
+   "word_edits": 1,
+   "word_ref": 28
+  },
+  {
+   "clip_id": "fleurs-en-00527",
+   "audio_seconds": 9.72,
+   "seconds": 0.6427,
+   "char_edits": 5,
+   "char_ref": 103,
+   "word_edits": 2,
+   "word_ref": 18
+  },
+  {
+   "clip_id": "fleurs-en-00530",
+   "audio_seconds": 9.3,
+   "seconds": 0.991,
+   "char_edits": 2,
+   "char_ref": 155,
+   "word_edits": 1,
+   "word_ref": 24
+  },
+  {
+   "clip_id": "fleurs-en-00550",
+   "audio_seconds": 3.84,
+   "seconds": 0.4739,
+   "char_edits": 3,
+   "char_ref": 60,
+   "word_edits": 1,
+   "word_ref": 10
+  },
+  {
+   "clip_id": "fleurs-en-00562",
+   "audio_seconds": 12.72,
+   "seconds": 0.9689,
+   "char_edits": 0,
+   "char_ref": 139,
+   "word_edits": 0,
+   "word_ref": 27
+  },
+  {
+   "clip_id": "fleurs-en-00564",
+   "audio_seconds": 9.84,
+   "seconds": 0.9418,
+   "char_edits": 0,
+   "char_ref": 140,
+   "word_edits": 0,
+   "word_ref": 23
+  },
+  {
+   "clip_id": "fleurs-en-00567",
+   "audio_seconds": 8.96,
+   "seconds": 0.6532,
+   "char_edits": 6,
+   "char_ref": 101,
+   "word_edits": 1,
+   "word_ref": 17
+  },
+  {
+   "clip_id": "fleurs-en-00568",
+   "audio_seconds": 8.52,
+   "seconds": 0.5809,
+   "char_edits": 1,
+   "char_ref": 97,
+   "word_edits": 1,
+   "word_ref": 14
+  },
+  {
+   "clip_id": "fleurs-en-00578",
+   "audio_seconds": 9.48,
+   "seconds": 1.0298,
+   "char_edits": 0,
+   "char_ref": 149,
+   "word_edits": 0,
+   "word_ref": 21
+  },
+  {
+   "clip_id": "fleurs-en-00584",
+   "audio_seconds": 6.28,
+   "seconds": 0.53,
+   "char_edits": 0,
+   "char_ref": 72,
+   "word_edits": 0,
+   "word_ref": 13
+  },
+  {
+   "clip_id": "fleurs-en-00593",
+   "audio_seconds": 10.08,
+   "seconds": 0.9402,
+   "char_edits": 8,
+   "char_ref": 120,
+   "word_edits": 3,
+   "word_ref": 21
+  },
+  {
+   "clip_id": "fleurs-en-00598",
+   "audio_seconds": 9.9,
+   "seconds": 0.7551,
+   "char_edits": 3,
+   "char_ref": 93,
+   "word_edits": 2,
+   "word_ref": 18
+  },
+  {
+   "clip_id": "fleurs-en-00599",
+   "audio_seconds": 10.14,
+   "seconds": 0.6862,
+   "char_edits": 1,
+   "char_ref": 111,
+   "word_edits": 1,
+   "word_ref": 18
+  },
+  {
+   "clip_id": "fleurs-en-00600",
+   "audio_seconds": 6.18,
+   "seconds": 0.6152,
+   "char_edits": 6,
+   "char_ref": 111,
+   "word_edits": 2,
+   "word_ref": 18
+  },
+  {
+   "clip_id": "fleurs-en-00602",
+   "audio_seconds": 20.74,
+   "seconds": 1.1447,
+   "char_edits": 4,
+   "char_ref": 200,
+   "word_edits": 1,
+   "word_ref": 34
+  },
+  {
+   "clip_id": "fleurs-en-00624",
+   "audio_seconds": 15.6,
+   "seconds": 1.0066,
+   "char_edits": 26,
+   "char_ref": 157,
+   "word_edits": 6,
+   "word_ref": 23
+  },
+  {
+   "clip_id": "fleurs-en-00626",
+   "audio_seconds": 13.02,
+   "seconds": 1.1936,
+   "char_edits": 0,
+   "char_ref": 186,
+   "word_edits": 0,
+   "word_ref": 35
+  }
+ ]
+}
