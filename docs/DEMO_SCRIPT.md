@@ -1,58 +1,42 @@
 # Demo script
 
-Owner: Bunmi, with Tofa. Draft by Fri 11 Dec. Video recorded Sat 12 Dec 2026. Limit: 3 minutes. Demo Day: Tue 15 and Wed 16 Dec, unconfirmed since the organisers' Slack post of 9 Dec. Grand Finale: Sat 19 Dec 2026.
+Owner: Bunmi, with Tofa. Limit: 3 minutes. The video, `docs/demo/plainsight-demo.mp4`, runs 2 minutes 24 seconds. Grand Finale: Sat 19 Dec 2026. Winning teams record a second, 2-minute video for the finale; the organisers send its specifications to winners.
 
-Note, 10 Dec: winning teams record a second video, 2 minutes, for the finale (the solution, how the team built it, the team's experience). The organisers send its specifications to winners. It is separate from this 3-minute demo video.
+## How the video was made
 
-Status: outline. Time each beat with a stopwatch during rehearsal and cut until the run fits.
+An automated browser session (Playwright) drove the running prototype with synthetic data: the observer app at phone width beside the dashboard. A synthetic Hausa voice speaks the scripted observer report, because no team member speaks Hausa, and an AI narration voice reads the captions. `docs/AI_ASSISTANCE_LOG.md`, 14 Dec, lists the tools. No real observer, voter or election data appears.
 
-## The two moments the video must show
+## The two moments the video shows
 
-1. **Offline to dashboard.** Airplane mode on. Record a Hausa report on an Android phone. Airplane mode off. The translated, categorised record lands on the dashboard.
-2. **Tamper evidence.** Edit a stored report in the database. The dashboard flags the mismatch. The observer's receipt proves the original.
+1. **Offline to dashboard.** With no signal, the observer records a Hausa report. The phone signs it and holds it. The network returns, the report reaches the dashboard, and the open models suggest a transcript, an English translation, a category and a severity.
+2. **Tamper evidence.** Acting as the database owner, we edit a stored report. The dashboard's integrity check flags the mismatch, and the observer's receipt still proves what she sent. `docs/demo/moment-2.md` gives the steps.
 
-## Beats (target times to adjust)
+## Beats as recorded
 
-| Time | Beat | On screen |
-| --- | --- | --- |
-| 0:00 to 0:20 | The problem, in one observer's words | Title, one sentence |
-| 0:20 to 1:20 | Moment 1 | Phone and dashboard side by side |
-| 1:20 to 1:50 | The coordinator reviews: audio beside transcript, confirm or correct, reject with a reason | Dashboard |
-| 1:50 to 2:30 | Moment 2 | Database edit, dashboard flag, receipt check |
-| 2:30 to 2:50 | Measured results per language, and one stated limit | Results table |
-| 2:50 to 3:00 | Close: the tool flags, people decide | Title |
+| From about | Beat |
+| --- | --- |
+| 0:00 | Title: Plain Sight, Track 5, Team Farinu. "She has no signal, and she thinks in Hausa." |
+| 0:09 | The phone is set up from an invite; the observer picks Hausa and records. |
+| 0:36 | Offline: the report waits on the phone, signed. |
+| 0:45 | Back online: the report reaches the queue and the AI suggests. |
+| 1:03 | The coordinator decides: confirm or correct, and reject with a reason. The observer sees the outcome. |
+| 1:21 | The signed receipt and the hash-chained log. |
+| 1:39 | Moment 2: the database edit, the dashboard flag, the receipt that still holds. |
+| 1:57 | Speech accuracy per language on the team's recorded clips, with the sample size stated. |
+| 2:15 | Close: "The tool flags. People decide." |
 
-## Setup checklist
+## Live demo at the finale
 
-- Phone reaches the API over HTTPS on a real network (a tunnel or the hosted demo). `adb reverse` keeps working in airplane mode and would fake the result.
-- Seeded database with a handful of earlier reports.
-- A Hausa speaker, or a recorded Hausa clip played aloud. Say which one the video uses.
-- A backup recording of each moment.
-- Screen recorder on the laptop, a second phone filming the first.
+- Hosted: the observer app and the dashboard on the hackathon's Azure (`deploy/azure/README.md`). A judge signs in to the dashboard as `demo-admin`, creates an invite, and opens its link on a phone.
+- Laptop fallback: `docker compose up --build` (README, quick start A). Do the first run the day before: it downloads about 5 GB of model weights.
+- A phone needs HTTPS for the microphone, Web Crypto and the service worker. The hosted demo has it; on a laptop, use a tunnel (`docs/IOS_NOTES.md`, section 2). `adb reverse` keeps working in airplane mode and would fake moment 1.
+- `AUDIO_RETENTION_HOURS=0` shows audio deletion within the demo. The hosted demo sets it.
 
 ## Questions judges may ask
-
-Collect them here with a one-line answer each. Start with: Who can read the audio? What stops a coordinator from burying a report? What does a signature prove, and what does it leave open? How did the team verify the AI-written code?
-
-## Draft notes from the build
-
-**DRAFT FOR BUNMI, 2 Dec 2026.** Claude Code prepared this section from facts already in the repo, so that the document's sections have material to start from. Nothing above it was changed. It needs Bunmi's judgement, wording and sign-off before any of it counts as the team's statement. Delete this note, and the words "draft", once she has made the text her own.
-
-### Getting the demo stack up
-
-- On the laptop, with Docker Desktop open: copy `.env.example` to `.env`, set the two passwords, run `docker compose up --build`, and wait for "Plain Sight demo data is ready". The lines under it give the dashboard address, the demo admin's password and three invite links. The first run downloads the model weights and takes a long time; do it the day before.
-- For the video, the GPU models are better and faster: start the model service with the GPU override (`README.md`, quick start).
-- Set `AUDIO_RETENTION_HOURS=0` in `.env` to show audio deletion within the recording.
-- Moment 2, step by step: `docs/demo/moment-2.md`.
-- The phone needs HTTPS: `docs/IOS_NOTES.md`, section 2.
-
-### First answers to the judges' questions, from the repo
-
-Each needs Bunmi's wording and a rehearsal.
 
 - **Who can read the audio?** A signed-in coordinator, on the review desk, until the recording is deleted after review. The observer's phone deletes its copy once the server confirms receipt. No one else: the audio route needs a session.
 - **What stops a coordinator from burying a report?** There is no delete. A rejection needs a reason, is logged with the coordinator's id, and the observer's phone shows "not accepted" with the kind of reason. The observer holds a signed receipt that proves the report arrived.
 - **What does a signature prove, and what does it leave open?** Which enrolled device sent the report, and that nobody changed it since. Not that the report is true, and not who held the phone.
-- **How did the team verify the AI-written code?** Tests beside each feature, a security requirement list with a named proof per row, and a log of each AI-assisted change with the checks run (`docs/AI_ASSISTANCE_LOG.md`). Say honestly where Tofa's own review stands on the day.
-- **How accurate is it?** Point to the per-language table in `docs/EVALUATION_REPORT.md` and name the weakest language. Until the test set is scored, say that the only speech numbers are on public read speech.
+- **How did the team verify the AI-written code?** Tests beside each feature, a security requirement list with a named proof per row, and a log of each AI-assisted change with the checks run (`docs/AI_ASSISTANCE_LOG.md`). Each entry there says whether a person has signed it off.
+- **How accurate is it?** Point to the per-language table in `docs/EVALUATION_REPORT.md` and name the weakest language. On the team's seven recorded clips Hausa is the strongest and Yorùbá the weakest; say that the sample is two or three clips per language.
 - **Could a party use it?** It takes no reports from the public, holds no voter data, and the party-swap test shows the triage output ignores which fictional party a report names.

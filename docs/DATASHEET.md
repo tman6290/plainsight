@@ -1,6 +1,6 @@
 # Datasheet: Plain Sight multilingual observer report test set
 
-Organisers' template (`docs/05_templates/DATASHEET.md`, CC BY 4.0, Rise Networks), copied at commit `47ea94a`. Owner: Bunmi. Final by Fri 11 Dec 2026. Status: template with notes. The rules ask for one datasheet per dataset the team creates or uses. Copy this file for each further dataset (the organisers' starter pack, each public speech corpus).
+Organisers' template (`docs/05_templates/DATASHEET.md`, CC BY 4.0, Rise Networks), copied at commit `47ea94a`. Owner: Bunmi. The rules ask for one datasheet per dataset the team creates or uses. This file holds all four, in sections A to D below, each answering the template's eight questions.
 
 1. **Motivation:** why created, by whom, funded by.
 2. **Composition:** what each record is, counts, fields (attach data dictionary), label definitions, class balance, missing data. Is it synthetic, public, or authorised? Any personal or sensitive data? (Answer must be no or explain lawful basis and safeguards.)
@@ -11,9 +11,9 @@ Organisers' template (`docs/05_templates/DATASHEET.md`, CC BY 4.0, Rise Networks
 7. **Maintenance:** owner, update schedule, how to report errors, retention/deletion.
 8. **Known limitations and biases:** coverage by language, region, gender, disability; synthetic-data artefacts.
 
-## Notes so far (28 Nov 2026)
+## Planning rules for the test set (28 Nov 2026)
 
-- **Our test set:** 25 reports per language (Hausa, Yorùbá, Igbo, Pidgin, English), paraphrased and code-switched, with labels for category and severity. Volunteer recordings plus public clips for Hausa.
+- **Target:** 25 reports per language (Hausa, Yorùbá, Igbo, Pidgin, English), paraphrased and code-switched, with labels for category and severity. Section D says how far the set got.
 - **Consent:** each volunteer agrees in writing before recording. `data/testset/README.md` lists the fields to capture. A voice recording is personal data under the NDPA 2023.
 - **Content rules:** fictional parties, fictional polling units (`SIM-#####`), no real person's name.
 - **Held out:** the test set trains nothing. The harness checks for leakage.
@@ -22,7 +22,7 @@ Organisers' template (`docs/05_templates/DATASHEET.md`, CC BY 4.0, Rise Networks
 
 ## Public speech corpora used by the bake-off (1 Dec 2026)
 
-Each needs its own datasheet by Fri 11 Dec. Facts so far, from `eval/bakeoff/CANDIDATES.md`:
+From `eval/bakeoff/CANDIDATES.md`. Section B below answers the remaining questions.
 
 | Corpus | Licence | What we used | How |
 | --- | --- | --- | --- |
@@ -38,7 +38,7 @@ Each needs its own datasheet by Fri 11 Dec. Facts so far, from `eval/bakeoff/CAN
 
 ## Synthetic sets of the evaluation harness (2 Dec 2026)
 
-Three small sets that the prompt 07 suites run on while the team's test set is being built. All in `eval/data/`, written by Claude Code for this project, licensed with the repo.
+Three small sets that the prompt 07 suites run on. All in `eval/data/`, written by Claude Code for this project, licensed with the repo.
 
 - **`neutrality_reports.csv`:** 24 reports (14 English, 10 Pidgin) with a slot for a fictional party (Party A to Party E). For the party-swap test only.
 - **`masking_cases.csv`:** 56 sentences with fictional personal names marked `[[like this]]`, ten with no name. Names are common Nigerian given names and surnames in invented pairs; well-known public figures were avoided on purpose. For the name-masking test only.
@@ -46,9 +46,7 @@ Three small sets that the prompt 07 suites run on while the team's test set is b
 - **Leakage:** the harness checks each set against the training data before it runs (`eval/harness/leakage.py`).
 - **Limits:** one author for all three; no native speaker has reviewed the Pidgin lines; the code-switched variants in the robustness suite are made by rule, not by a speaker. They measure the rules and the model, not real observer speech.
 
-## Draft answers to the eight questions, per dataset
-
-**DRAFT FOR BUNMI, 2 Dec 2026.** Claude Code prepared this section from facts already in the repo, so that the document's sections have material to start from. Nothing above it was changed. It needs Bunmi's judgement, wording and sign-off before any of it counts as the team's statement. Delete this note, and the words "draft", once she has made the text her own.
+## The eight questions, per dataset
 
 ### A. The organisers' synthetic starter pack (`data/starter`)
 
@@ -81,4 +79,11 @@ For all five: no personal data, fictional parties and names only, one author, no
 
 ### D. The team's multilingual test set (`data/testset`)
 
-Bunmi's to write once the set exists. On 2 Dec 2026 the folder holds a README and templates and no rows. Facts the answers can start from: the planned size and content rules in the notes at the top of this file; consent fields in `data/testset/README.md`; audio stays out of git unless a speaker agreed in writing to publication; the harness checks it for leakage against training and tuning data before each run. The licence is the team's to decide.
+1. **Motivation.** Built by Team Farinu to measure the prototype on real voices in Nigerian languages, which the organisers' English starter reports cannot do.
+2. **Composition.** Seven voice recordings on 14 Dec 2026: two Hausa, three Yorùbá, two Igbo; none in Pidgin or English. One row per clip in `data/testset/manifest.csv` (columns in `data/testset/README.md`): clip id, language, speaker code, consent flag, variation (plain, noisy or code-switched), a category and a severity from 0 to 4, a fictional polling unit, and flags for any party or person named. Each row is authorised by its speaker's consent for evaluation by the team. A voice is personal data under the NDPA 2023, so the speakers appear only as codes (S01 to S07).
+3. **Collection.** Volunteers aged 18 or over recorded voice notes on their own phones, not through the app, in early December 2026, after giving written agreement to evaluation by the team (`data/testset/README.md`, Consent). Each report uses a fictional `SIM-#####` unit and names no real person. One recording (`ig-002`) was withdrawn because its speaker referred to a real official.
+4. **Preprocessing.** One clip trimmed (`yo-002.trim.mp4`). For five clips the team supplied a reference transcript; for two (`yo-001`, `yo-002`) an AI tool drafted it. No native speaker has checked any reference or translation. Category and severity labels are provisional, with one labeller, an AI tool.
+5. **Uses.** Held-out evaluation only: speech, translation, triage and end-to-end accuracy in `EVALUATION_REPORT.md`. It trains and tunes nothing, and the harness checks it for leakage before each run. It must not be used to train a model or to identify a speaker.
+6. **Distribution.** The manifest ships with the repo with the reference transcript and translation left empty. The recordings and reference text stay on the team's laptop: every row has `consent_public = no`.
+7. **Maintenance.** Owner: Bunmi. A speaker withdraws with a message to the team, and the team deletes that speaker's clips. The consent records sit outside the repository.
+8. **Limits.** A smoke test, not a benchmark: seven clips, two or three per language, no Pidgin or English, few speakers, voice notes rather than recordings made in the app, and unchecked references, so a wrong reference counts against the model.
