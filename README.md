@@ -30,7 +30,7 @@ Track 5 brief, problem statements 5A, 5B, 5C and 5E. Full statement: `docs/PROBL
 ## Demo
 
 - Video (2 minutes 24 seconds): [docs/demo/plainsight-demo.mp4](docs/demo/plainsight-demo.mp4), 11.7 MB. Synthetic data only. The narration and the Hausa report voice are AI-generated (see `docs/AI_ASSISTANCE_LOG.md`, 14 Dec).
-- Hosted demo link: none. The organisers' Azure invitation had not reached the team by the deadline (Mon 14 Dec 2026, 12:00 noon WAT), so the Docker setup below is the fallback. The team will deploy to the hackathon's Azure as soon as access arrives.
+- Hosted demo: on the hackathon's Azure, deployed with `deploy/azure` (its README gives the runbook). Until it is live, the Docker setup below is the way to run the prototype. Judges get the demo sign-in through the submission form.
 - History: the public repository holds the prototype as submitted, in one commit. `docs/AI_ASSISTANCE_LOG.md` carries the record of the work, task by task.
 - The two moments the demo shows: a report filed in airplane mode reaches the dashboard once the network returns; and a report edited in the database is flagged while the observer's receipt proves the original (`docs/demo/moment-2.md`).
 
@@ -267,7 +267,8 @@ The hackathon's code of conduct asks teams to say which parts AI tools wrote and
 | Speech bake-off, model service, evaluation harness | Wrote the runners, ran them, wrote up the results | Tofa approved the larger model download and set the rule "nothing that could disqualify the team" for licence calls |
 | Synthetic data (paraphrases, dev set, harness sets) | Wrote all of it | None yet: no native speaker has reviewed the Pidgin lines |
 | Test set | Drafted or reconciled the reference transcripts and translations and wrote the labels; no native speaker has checked them | The team collected the volunteers' recordings and their consent |
-| Usability sessions, problem statement, safety statement, datasheet, methodology, demo script | Templates, harness and marked drafts only | Bunmi's work, in progress |
+| Usability sessions | Templates and the harness | Not run: no participants were available in the sprint |
+| Problem statement, methodology, datasheet, safety statement, demo script | Drafted each from the team's notes and decisions, with sources | Tofa and Bunmi set what each records; Tofa approved the final text |
 | Docker setup, licence audit, security pass, this README | Wrote and ran them | Tofa's review is open |
 
 **How it was verified.** Each task ended with the tool running the tests, lint and type checks and recording the commands and results in the log, beside a list of checks for Tofa to do by hand. Security requirements carry a named test or a recorded manual check each (`docs/SECURITY.md`, section 14). Evaluation numbers are generated from result files, and the run fails on a hand-typed number.

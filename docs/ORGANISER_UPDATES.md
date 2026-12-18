@@ -1,6 +1,6 @@
 # Organiser updates
 
-What the organisers have said on Slack, relayed by Tofa through the Claude app. Claude Code cannot read Slack, so this file is its copy. Newest first. Last updated: Mon 14 Dec 2026, 00:30 WAT. Since 14 Dec the Claude app reads the organisers' Slack directly.
+What the organisers have said on Slack, relayed by Tofa through the Claude app. Claude Code cannot read Slack, so this file is its copy. Newest first. Last updated: Fri 18 Dec 2026, 09:00 WAT. Since 14 Dec the Claude app reads the organisers' Slack directly.
 
 Where this file and the organisers' repository disagree, this file wins: Slack is newer. Their repository (`Rise-Networks-AI-Labs/-AI4Elections-Hackathon`) still sits at commit `47ea94a` of 21 Nov 2026, checked again on 14 Dec at 00:10 WAT. It still says 13 Dec and never mentions Azure.
 
@@ -8,16 +8,28 @@ Where this file and the organisers' repository disagree, this file wins: Slack i
 
 | Item | Position | Source |
 | --- | --- | --- |
-| Deadline | Mon 14 Dec 2026, 12:00 noon. No time zone given; assume WAT. Team target: Sun 13 Dec. | Slack, 1 Dec and 9 Dec |
+| Deadline | Unknown. On Mon 14 Dec, 10:27 WAT, the organisers said the sprint "may be extended" and that they would confirm a new date. None announced by Fri 18 Dec, 09:00 WAT. The original was Mon 14 Dec, 12:00 noon. | Slack, 14 Dec |
 | What to submit | A deployment URL on the hackathon's Microsoft Azure, alongside the project repository URL. | Slack, 10 Dec |
-| Hosting | Teams host and deploy on the organisers' Azure, reached through an invitation link. A team that already hosts elsewhere must host again on the organisers' Azure. No invitation had arrived by 14 Dec, 00:10 WAT. | Slack, 10 and 11 Dec |
+| Hosting | Teams host and deploy on the organisers' Azure. Tofa accepted the invitation on 15 Dec: Contributor on `rg-ai4elections-team-Farinu`, Azure subscription 1, South Africa North. Access goes to team leads only. Any extra resource needs a request with five points (resource, purpose, justification, expected usage, deployment needs). `Microsoft.CognitiveServices` is not registered on the subscription (17 Dec), so no Azure AI resource can be created yet. | Slack, 10, 11, 14 to 17 Dec; email of 14 Dec |
 | Repository | The team's own repository. No fork of the organisers' template. | Slack, 27 Nov |
 | Grand Finale | Sat 19 Dec 2026. | Slack, 9 Dec |
 | Winners' video | 2 minutes, played at the finale. Separate from the 3-minute demo video. | Slack, 9 Dec |
-| Submission form or channel | Unpublished at 14 Dec, 00:10 WAT. Finalists asked for it on 13 Dec and got no answer. | |
-| Extension | None announced. | |
+| Submission form or channel | Unpublished at 18 Dec, 09:00 WAT. Comms told one team to "just share the link of your project" when submission opens. | Slack, 14 Dec |
+| Demo video | Still not said whether the submission needs one (asked again on 17 Dec, no answer). Ours exists: `docs/demo/plainsight-demo.mp4`. | |
 
 ## Log
+
+### Mon 14 to Thu 17 Dec 2026
+
+Read by the Claude app from Slack and Tofa's inbox. Detail in the project's daily update notes.
+
+- 14 Dec, 10:27 WAT: the sprint "may be extended"; a new date to follow. None followed by 18 Dec, 09:00.
+- 14 Dec, 17:47 WAT: the Azure invitation reached Tofa by email. Access is limited to the team's own resource group; no high-cost resource without prior approval.
+- 15 Dec: Labs registered `Microsoft.App`, `Microsoft.OperationalInsights` and `Microsoft.ContainerRegistry`. Extra resources need a request with five points. Another team's PostgreSQL Flexible Server (Burstable B1ms) in South Africa North failed for lack of capacity. Tofa asked Labs for a PostgreSQL server at 18:35; no reply by 18 Dec.
+- 16 Dec: Labs posted a list of recommended services (virtual machines among them, "where necessary") and asked teams to prefer cost-effective options. Azure access goes to team leads only.
+- 17 Dec: another team found `Microsoft.CognitiveServices` not registered, which blocks Azure Speech and Azure OpenAI until Labs registers it.
+- Our response: `deploy/azure` (18 Dec) deploys on one virtual machine and needs neither PostgreSQL Flexible Server nor any Azure AI resource.
+
 
 ### Mon 14 Dec 2026, 00:10 WAT: state on deadline day
 

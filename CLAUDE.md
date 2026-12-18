@@ -15,19 +15,17 @@ Hackathon prototype for #AI4Elections 2026 (Rise Networks), Track 5: Election Ob
 - `docs/ORGANISER_UPDATES.md` holds what the organisers said on Slack, which you cannot read. Read it at the start of a session. Where it and the organisers' repo disagree, it wins.
 - `docs/SPRINT_PLAN.md` holds the milestones. At the start of a session, compare today's date with that table and tell Tofa if the work runs behind.
 
-## Where things stand (Mon 14 Dec 2026, 00:30 WAT: deadline day)
+## Where things stand (Fri 18 Dec 2026, 09:00 WAT)
 
-Written by the Claude app, from the organisers' Slack posts. Compare the date above with today before you rely on it.
+Compare the date above with today before you rely on it.
 
-- **Deadline: today, Mon 14 Dec 2026, 12:00 noon WAT.** No extension announced.
-- **The organisers are silent since Fri 11 Dec.** No Azure invitation has reached any team, and no submission form exists. `docs/ORGANISER_UPDATES.md` has the detail.
-- **The submission needs two URLs:** a deployment URL on the hackathon's own Microsoft Azure, and the repository URL (Slack, 10 Dec). A team hosted elsewhere must host again on that Azure (Slack, 11 Dec).
-- **Nothing is deployed.** No Azure access yet. Propose the deployment and wait for Tofa's go-ahead before you create a cloud resource. Synthetic data only. `prompts/11-azure-deploy.md` is ready for the moment access arrives.
-- **Code:** the latest work sits on `feat/stt-providers` (last commit 6 Dec), 88 commits ahead of `main`. `origin/main` holds only the first commit. The repo is still private. The working tree holds uncommitted document edits from 10 and 14 Dec.
-- **History:** two things in the branch history must not go public: public-corpus sentences that name real politicians (commit `5afc996`, prompt 02 branch) and the text of clip `ig-002`. `prompts/10-submission-day.md` proposes a release branch with a clean history.
+- **Deadline: unknown.** On 14 Dec the organisers said the sprint may be extended. No new date and no submission link by 18 Dec, 09:00. Grand Finale: Sat 19 Dec, unless they move it. `docs/ORGANISER_UPDATES.md` has the detail.
+- **Submitted code:** GitHub `main` holds `release/submission` (9ca78fa, tag `v1.0.0-submission`, pushed 14 Dec), a clean single-commit history. The repo is still private. Work after it goes on branches off `release/submission`.
+- **The submission needs two URLs:** a deployment URL on the hackathon's Azure and the repository URL (Slack, 10 Dec).
+- **Azure:** Tofa has Contributor on `rg-ai4elections-team-Farinu` (South Africa North). Nothing is deployed yet. `deploy/azure/README.md` deploys one virtual machine with HTTPS and needs nothing from Labs beyond what exists. Tofa runs it from his laptop; propose and wait for his go-ahead before you create a cloud resource.
+- **Branch `chore/11-azure-deploy` (18 Dec):** the Azure kit, web-container changes for a TLS proxy, migration 009, UI fixes from an audit, and the problem statement, methodology, datasheet, demo script and safety statement in their final form (Tofa's decision, 18 Dec). Waiting for Tofa's review and merge.
 - **Test set:** seven rows in `data/testset/manifest.csv`. Each has `consent_public = no`, so no recording goes into the repo, a video or a third-party service.
-- **Still open:** `npm run docs:check` says 10 of 16 documents are open (run 14 Dec). The evaluation tables wait for `eval/run_all.py`. Sign-offs in `docs/AI_ASSISTANCE_LOG.md` and `docs/SECURITY.md` wait for Tofa. The 3-minute video, the flip to public and the submission itself remain.
-- **Today's prompt:** `prompts/10-submission-day.md`.
+- **Still open:** sign-offs in `docs/AI_ASSISTANCE_LOG.md` and the "Checked by" cells of `docs/SECURITY.md`, section 14, wait for Tofa; the four compliance boxes in `docs/SAFETY_AND_LIMITATIONS.md` wait for a person; the flip to public and the submission itself.
 
 ## Hard rules
 
@@ -73,6 +71,7 @@ data/testset      our multilingual test set (Bunmi owns it), held out from train
 design            UI references: DESIGN.md, tokens.css, 13 screens (HTML and PNG), fonts
 eval              bake-off and evaluation harness, results
 deploy/web        web container: both static builds behind nginx
+deploy/azure      hosted demo: one Azure machine, HTTPS through Caddy, deploy script
 scripts           licence audit, documents check, model service launcher
 docs              architecture, rules, submission documents, logs
 prompts           one task prompt per milestone
@@ -160,6 +159,7 @@ npm run typecheck
 npm run build               # production builds of both front ends
 npm run licence:audit       # each dependency, model and dataset against the permissive list; writes docs/THIRD_PARTY_LICENCES.md
 npm run docs:check          # submission documents: missing files and placeholder text
+npm run azure -- check      # the hosted demo on the hackathon's Azure: check, create, ship, status (deploy/azure/README.md)
 docker compose up --build   # the whole stack in containers, CPU models, demo data (README, quick start A)
 eval/.venv/Scripts/python scripts/licence_audit_python.py   # after a change to a requirements file, before licence:audit
 npx vitest run --project api        # one project: shared, api, observer or dashboard

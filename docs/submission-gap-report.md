@@ -1,5 +1,7 @@
 # Submission gap report
 
+Superseded: a record of 2 Dec 2026. Every item below was closed or restated by 18 Dec; `docs/submission-form-draft.md` holds the current state.
+
 Prompt 09, steps 1 to 3, run early on 2 Dec 2026 by Claude Code. The prompt is planned for Sat 12 Dec. Run it again on that day: this file says what was true eleven days before the deadline.
 
 Update, 10 Dec 2026 (from Tofa, through the Claude app): this report predates two Slack posts. The deadline is confirmed as Mon 14 Dec 2026, 12:00 noon. The submission now needs an Azure deployment URL alongside the repository URL, which this report does not cover. `docs/ORGANISER_UPDATES.md` has the detail.

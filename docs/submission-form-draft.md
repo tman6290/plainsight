@@ -1,6 +1,6 @@
 # Submission form draft
 
-Prepared on Mon 14 Dec 2026 by Claude Code for Tofa. The organisers had published no submission form or channel by 00:10 WAT that day (`docs/ORGANISER_UPDATES.md`), so the fields below follow the written rules and the Slack posts of 10 and 11 Dec. Tofa checks each answer, fills the marked gaps and submits. Nothing here has been sent.
+Prepared on Mon 14 Dec 2026 by Claude Code for Tofa; deployment rows updated 18 Dec. The organisers had published no submission form or channel by 00:10 WAT that day (`docs/ORGANISER_UPDATES.md`), so the fields below follow the written rules and the Slack posts of 10 and 11 Dec. Tofa checks each answer, fills the marked gaps and submits. Nothing here has been sent.
 
 ## Answers
 
@@ -11,15 +11,16 @@ Prepared on Mon 14 Dec 2026 by Claude Code for Tofa. The organisers had publishe
 | Track | Track 5: Election Observation and Citizen Accountability (problem statements 5A, 5B, 5C and 5E) |
 | Project name | Plain Sight |
 | Repository URL | https://github.com/tman6290/plainsight (private until Tofa sets it to public; check the link in a signed-out browser before submitting) |
-| Deployment URL | TOFA FILLS THIS: the Azure URL once `prompts/11-azure-deploy.md` has run. If no Azure access arrives, use the fallback sentence below. |
+| Deployment URL | https://plainsight-observer.southafricanorth.cloudapp.azure.com (observer app) and https://plainsight-dashboard.southafricanorth.cloudapp.azure.com (dashboard), once `npm run azure -- status` passes (`deploy/azure/README.md`). If the form takes one URL, give the dashboard's and put the observer app's in the description. If the deployment is not live when the form opens, use the fallback sentence below. |
+| Demo sign-in for judges | Dashboard user name `demo-admin`; password from `npm run azure -- password`. Only in the form, never in the repository. A judge creates an invite on "Invites and devices" and opens its link on a phone. |
 | Demo video (3 minutes) | https://github.com/tman6290/plainsight/blob/main/docs/demo/plainsight-demo.mp4 (2 min 24 s). Replace with a YouTube link if the form rejects GitHub files. |
 | Licence | Apache-2.0 for the code (`LICENSE`, `NOTICE`). The organisers' starter data is CC BY 4.0. |
 
 ## Fallback sentence for the deployment URL
 
-Use this if no Azure access arrives before the deadline:
+Use this if the deployment is not live when the form opens:
 
-> The organisers' Azure invitation had not reached the team by the deadline. The repository's Docker setup runs the whole prototype with one command (README, quick start A), and the team will deploy to the hackathon's Azure as soon as access arrives.
+> The deployment to the hackathon's Azure is prepared (`deploy/azure` in the repository) and goes live as soon as it can run. Meanwhile the repository's Docker setup runs the whole prototype with one command (README, quick start A).
 
 ## Summary (100 words)
 
