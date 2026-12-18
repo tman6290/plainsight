@@ -395,6 +395,28 @@ describe("S4.5: the log is append-only", () => {
     expect(await allEntries()).toHaveLength(2);
   });
 
+  it("the API role can clear a report's audio path and change no other column", async () => {
+    for (const column of [
+      "text",
+      "payload_canonical",
+      "payload_sha256",
+      "signature",
+      "pu_id",
+      "device_id",
+      "received_at",
+      "status",
+    ]) {
+      await expect(
+        ctx.apiPool.query(
+          `UPDATE reports SET ${column} = ${column} WHERE false`,
+        ),
+      ).rejects.toMatchObject({ code: "42501" });
+    }
+    await expect(
+      ctx.apiPool.query("UPDATE reports SET audio_path = NULL WHERE false"),
+    ).resolves.toBeDefined();
+  });
+
   it("the API role cannot delete a report, a device or an AI output", async () => {
     for (const table of ["reports", "devices", "ai_outputs"]) {
       await expect(
