@@ -84,7 +84,7 @@ def _missing(name: str) -> str:
 
 def _status_line(doc: dict[str, Any]) -> str:
     if doc["status"] == "waiting_for_data":
-        return "_Status: waiting for Bunmi's test set. The suite ran on what exists and found nothing to score._"
+        return "_Status: waiting for data from sessions with participants. The suite ran on what exists and found nothing to score._"
     if doc["status"] == "skipped":
         return f"_Status: not run. {doc['note']}_"
     return ""

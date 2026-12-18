@@ -2,8 +2,8 @@
 
 Input, expected output, actual output and a one-line guess at the cause.
 Test-set words appear only for typed rows or clips whose speaker agreed to
-publication; other rows show the clip id alone. Bunmi picks the cases for the
-submission and writes what the team tried.
+publication; other rows show the clip id alone. The team picks the cases to
+show in the submission.
 """
 
 from __future__ import annotations

@@ -176,7 +176,7 @@ def run(run_: Run, pipeline: TextPipeline, rows: list[manifest.Row]) -> dict[str
         models=pipeline.models,
         data=data,
         seconds=time.perf_counter() - started,
-        note="Synthetic reports, fictional parties only. Test-set rows wait for Bunmi's data."
+        note="Synthetic reports, fictional parties only. The recorded test-set clips name no party, so they add no rows here."
         if not rows
         else "",
     )

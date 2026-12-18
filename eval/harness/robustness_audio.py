@@ -229,5 +229,5 @@ def run(
         seconds=time.perf_counter() - started,
         note=""
         if testset_clips(rows)
-        else "Public clips only; the test set's clips wait for Bunmi's data.",
+        else "Public clips only; the recorded test-set clips did not run through this suite.",
     )

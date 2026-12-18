@@ -206,7 +206,7 @@ From the review sessions in `eval/usability/review_timing.csv`: coordinator time
 
 Agreement between suggestion and decision: n/a. Share sent to manual review (no suggestion): n/a.
 
-_Status: waiting for Bunmi's test set. The suite ran on what exists and found nothing to score._
+_Status: waiting for data from sessions with participants. The suite ran on what exists and found nothing to score._
 <!-- END GENERATED: human_in_the_loop -->
 
 ## 6. Robustness
@@ -328,7 +328,7 @@ Bunmi's sessions with consenting participants, by code only (`eval/usability/ses
 | --- | --- | --- | --- | --- | --- |
 | n/a | n/a | n/a | n/a | n/a | n/a |
 
-_Status: waiting for Bunmi's test set. The suite ran on what exists and found nothing to score._
+_Status: waiting for data from sessions with participants. The suite ran on what exists and found nothing to score._
 <!-- END GENERATED: usability -->
 
 Design and accessibility audit of both apps at five widths against `design/DESIGN.md`, sections six and nine, with axe. Each mismatch is logged as a bug in `eval/results/design_bugs.md`.
@@ -366,7 +366,7 @@ Not checked by the script: 9: shortcuts C and E (they would record a review on t
 
 ## 8. Failure cases
 
-`eval/results/failures.md` lists the ten worst cases per suite, generated. Bunmi picks the ones for the submission and writes what the team tried.
+`eval/results/failures.md` lists the ten worst cases per suite, generated.
 
 ## 9. Reproducibility
 
