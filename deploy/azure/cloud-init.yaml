@@ -1,0 +1,12 @@
+#cloud-config
+# First boot of the Plain Sight demo machine (deploy/azure/README.md).
+# Packages come from Ubuntu's own signed archive only: Docker, Compose and
+# Caddy. bootstrap.sh does the rest once the code arrives.
+package_update: true
+package_upgrade: true
+packages:
+  - docker.io
+  - docker-compose-v2
+  - caddy
+runcmd:
+  - [systemctl, enable, --now, docker]

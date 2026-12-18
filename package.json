@@ -31,7 +31,8 @@
     "checkpoint:export": "npm run checkpoint:export -w @plainsight/api --",
     "tamper:check": "npm run tamper:check -w @plainsight/api",
     "receipt:verify": "npm run receipt:verify -w @plainsight/api --",
-    "stt:bench": "npm run stt:bench -w @plainsight/api --"
+    "stt:bench": "npm run stt:bench -w @plainsight/api --",
+    "azure": "node deploy/azure/deploy.mjs"
   },
   "devDependencies": {
     "@eslint/js": "10.0.1",

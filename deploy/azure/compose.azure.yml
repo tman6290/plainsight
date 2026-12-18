@@ -1,0 +1,49 @@
+# Overlay for the hosted demo on the hackathon's Azure (deploy/azure/README.md).
+# bootstrap.sh runs it on the virtual machine:
+#
+#   docker compose --env-file /etc/plainsight/plainsight.env \
+#     -f docker-compose.yml -f deploy/azure/compose.azure.yml up -d --build
+#
+# What it changes from the laptop setup:
+# - Caddy, on the host, serves HTTPS on two names and forwards to the web
+#   container's two ports on 127.0.0.1. Nothing else is published.
+# - The Compose network gets a fixed range, so nginx can trust Caddy's
+#   X-Forwarded-For for its limits per client (and nothing else's).
+# - The API accepts the two public origins, the dashboard's invite links point
+#   at the public observer app, and the browsers get Strict-Transport-Security.
+
+networks:
+  default:
+    ipam:
+      config:
+        - subnet: 172.31.250.0/24
+          gateway: 172.31.250.1
+
+x-public-origins: &public-origins
+  CORS_ORIGINS: ${PUBLIC_OBSERVER_ORIGIN:?Set PUBLIC_OBSERVER_ORIGIN},${PUBLIC_DASHBOARD_ORIGIN:?Set PUBLIC_DASHBOARD_ORIGIN}
+
+services:
+  ai:
+    # The laptop file asks for 4 CPUs; a smaller machine gets what it has.
+    cpus: ${AI_CPUS:-4}
+    mem_limit: ${AI_MEM_LIMIT:-12g}
+
+  setup:
+    environment: *public-origins
+
+  api:
+    environment: *public-origins
+
+  web:
+    build:
+      args:
+        HSTS: "true"
+        # Caddy, on the host, reaches the published ports through the gateway.
+        TRUSTED_PROXY: 172.31.250.1
+        OBSERVER_ORIGIN: ${PUBLIC_OBSERVER_ORIGIN}
+
+  demo:
+    environment:
+      <<: *public-origins
+      DEMO_OBSERVER_URL: ${PUBLIC_OBSERVER_ORIGIN}
+      DEMO_DASHBOARD_URL: ${PUBLIC_DASHBOARD_ORIGIN}
