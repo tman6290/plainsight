@@ -16,14 +16,24 @@ RUN npm ci --workspace @plainsight/observer --workspace @plainsight/dashboard \
 COPY packages/shared packages/shared
 COPY apps/observer apps/observer
 COPY apps/dashboard apps/dashboard
-RUN npm run build --workspace @plainsight/observer --workspace @plainsight/dashboard
+# Where the dashboard's invite links point. Empty serves a laptop, where the
+# dashboard on port 5174 points at the observer app on 5173. A host that gives
+# each app its own name sets the observer app's origin here, for example
+# https://observer.example.org (deploy/azure).
+ARG OBSERVER_ORIGIN=""
+RUN VITE_OBSERVER_ORIGIN="${OBSERVER_ORIGIN}" \
+    npm run build --workspace @plainsight/observer --workspace @plainsight/dashboard
 
 # The nginx configuration, with the security headers taken from the same
 # function the Vite servers use (packages/shared/src/headers.ts).
 # HSTS=true adds Strict-Transport-Security, for a host that serves HTTPS.
+# TRUSTED_PROXY names the one address (or range) of a TLS proxy in front, whose
+# X-Forwarded-For nginx believes for its limits per client. Empty trusts none.
 ARG HSTS=false
+ARG TRUSTED_PROXY=""
 COPY deploy/web/render-nginx.mjs deploy/web/render-nginx.mjs
-RUN PLAINSIGHT_HSTS=${HSTS} node deploy/web/render-nginx.mjs /app/nginx.conf
+RUN PLAINSIGHT_HSTS=${HSTS} PLAINSIGHT_TRUSTED_PROXY="${TRUSTED_PROXY}" \
+    node deploy/web/render-nginx.mjs /app/nginx.conf
 
 # Runs as a user with no privileges (uid 101) and listens on 8080 and 8081.
 FROM nginxinc/nginx-unprivileged:stable-alpine@sha256:f5116ed4606f3eb015dd4a8e28cb9b351476dc0ad4bc6e9f93b19cec130cdf03

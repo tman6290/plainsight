@@ -9,6 +9,36 @@ import { frontEndSecurityHeaders } from "../../packages/shared/src/headers.ts";
 
 const hsts = process.env.PLAINSIGHT_HSTS === "true";
 
+// A hosted setup puts a TLS proxy in front of this container. Without this
+// setting nginx counts every request against the proxy's address, so one busy
+// client would lock out all others. With it, nginx takes the client address
+// from X-Forwarded-For, but only when the request comes from this one address
+// or range. Empty (the default) trusts no proxy.
+const trustedProxy = (process.env.PLAINSIGHT_TRUSTED_PROXY ?? "").trim();
+const IPV4_OR_CIDR =
+  /^(\d{1,3})\.(\d{1,3})\.(\d{1,3})\.(\d{1,3})(\/(\d{1,2}))?$/;
+if (trustedProxy !== "") {
+  const m = IPV4_OR_CIDR.exec(trustedProxy);
+  const octetsOk = m && m.slice(1, 5).every((o) => Number(o) <= 255);
+  const prefixOk = !m?.[6] || (Number(m[6]) >= 8 && Number(m[6]) <= 32);
+  if (!m || !octetsOk || !prefixOk) {
+    process.stderr.write(
+      `PLAINSIGHT_TRUSTED_PROXY must be one IPv4 address or a range from /8 to /32, not "${trustedProxy}".\n`,
+    );
+    process.exit(1);
+  }
+}
+const realIp =
+  trustedProxy === ""
+    ? ""
+    : `
+  # The TLS proxy in front (deploy/azure) sets X-Forwarded-For to the client
+  # address and drops any value the client sent. Trusted from it alone.
+  set_real_ip_from ${trustedProxy};
+  real_ip_header X-Forwarded-For;
+  real_ip_recursive off;
+`;
+
 const headerLines = (microphone, indent) =>
   Object.entries(frontEndSecurityHeaders({ microphone, dev: false, hsts }))
     .map(([name, value]) => `${indent}add_header ${name} "${value}" always;`)
@@ -27,8 +57,9 @@ const server = ({ port, root, microphone }) => `
     root ${root};
     set $api http://api:4000;
 
-    # The API. nginx adds no X-Forwarded-For and no X-Real-IP: the API never
-    # learns a client address (S3.5, S5.1).
+    # The API. nginx clears X-Forwarded-For, X-Real-IP and Forwarded, whether a
+    # client or a proxy sent them: the API never learns a client address
+    # (S3.5, S5.1).
     location /v1/ {
       limit_req zone=per_address burst=60 nodelay;
       limit_req zone=sign_in burst=5 nodelay;
@@ -37,6 +68,9 @@ const server = ({ port, root, microphone }) => `
       proxy_http_version 1.1;
       proxy_set_header Host $http_host;
       proxy_set_header Connection "";
+      proxy_set_header X-Forwarded-For "";
+      proxy_set_header X-Real-IP "";
+      proxy_set_header Forwarded "";
       proxy_read_timeout 300s;
     }
 
@@ -129,7 +163,7 @@ http {
   limit_req_zone $upload_key zone=upload:10m rate=30r/m;
   limit_req_status 429;
   limit_req_log_level error;
-${server({ port: 8080, root: "/srv/observer", microphone: true })}
+${realIp}${server({ port: 8080, root: "/srv/observer", microphone: true })}
 ${server({ port: 8081, root: "/srv/dashboard", microphone: false })}
 }
 `;

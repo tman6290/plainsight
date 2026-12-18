@@ -50,14 +50,21 @@ describe("front-end security headers", () => {
 });
 
 describe("the web container's nginx configuration", () => {
-  const render = (hsts: boolean): string => {
+  const render = (hsts: boolean, trustedProxy = ""): string => {
     const dir = mkdtempSync(join(tmpdir(), "plainsight-nginx-"));
     try {
       const out = join(dir, "nginx.conf");
       execFileSync(
         process.execPath,
         [join(root, "deploy", "web", "render-nginx.mjs"), out],
-        { env: { ...process.env, PLAINSIGHT_HSTS: hsts ? "true" : "false" } },
+        {
+          env: {
+            ...process.env,
+            PLAINSIGHT_HSTS: hsts ? "true" : "false",
+            PLAINSIGHT_TRUSTED_PROXY: trustedProxy,
+          },
+          stdio: ["ignore", "pipe", "pipe"],
+        },
       );
       return readFileSync(out, "utf8");
     } finally {
@@ -85,9 +92,32 @@ describe("the web container's nginx configuration", () => {
     const conf = render(false);
     expect(conf).toContain("access_log off;");
     expect(conf).toContain("error_log /dev/stderr crit;");
-    expect(conf).not.toMatch(/proxy_set_header\s+X-Forwarded-For/);
-    expect(conf).not.toMatch(/proxy_set_header\s+X-Real-IP/);
+    // Each forwarding header is cleared, never filled, for both apps.
+    for (const name of ["X-Forwarded-For", "X-Real-IP", "Forwarded"]) {
+      const lines =
+        conf.match(new RegExp(`proxy_set_header\\s+${name}\\s+[^;]*;`, "g")) ??
+        [];
+      expect(lines).toHaveLength(2);
+      for (const line of lines) expect(line).toMatch(/""\s*;$/);
+    }
     expect(conf).not.toContain("$remote_addr;");
+    expect(conf).not.toContain("$proxy_add_x_forwarded_for");
+  });
+
+  it("trusts no proxy unless one is named, and then only that one", () => {
+    expect(render(false)).not.toContain("set_real_ip_from");
+    const behindProxy = render(true, "172.31.250.1");
+    expect(behindProxy).toContain("set_real_ip_from 172.31.250.1;");
+    expect(behindProxy).toContain("real_ip_header X-Forwarded-For;");
+    expect(behindProxy).toContain("real_ip_recursive off;");
+    // The API still learns nothing: the cleared headers stay.
+    expect(behindProxy).toMatch(/proxy_set_header\s+X-Forwarded-For\s+"";/);
+  });
+
+  it("refuses a trusted proxy that is not one IPv4 address or range", () => {
+    for (const bad of ["0.0.0.0/0", "999.1.1.1", "1.2.3.4; evil", "any"]) {
+      expect(() => render(false, bad)).toThrow();
+    }
   });
 
   it("limits sign-in, enrolment and uploads per client address (S1.7, S2.3, S3.5)", () => {
