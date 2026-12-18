@@ -638,7 +638,7 @@ describe("ranked queue", () => {
     const reason = (id: string) =>
       listed.reports.find((r) => r.report_id === id)?.rank_reason;
     expect(reason(high)).toBe("Severity 4");
-    expect(reason(manual)).toBe("No AI suggestion: needs a person");
+    expect(reason(manual)).toBe("No severity yet: a person should look soon");
     expect(reason(unsure)).toBe("Severity 3, low confidence");
     expect(reason(linkedA)).toBe("Severity 1, 1 linked report");
     expect(listed.counts).toEqual({ waiting: 7, manual: 1, reviewed: 1 });

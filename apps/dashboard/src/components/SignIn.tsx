@@ -78,7 +78,7 @@ export function SignIn({ notice, onSignedIn }: SignInProps) {
     <div className="signin">
       <div className="ps-band signin__band" aria-hidden="true" />
       <div className="signin__body">
-        <section className="signin__hero ps-weave">
+        <header className="signin__hero ps-weave">
           <div className="brand">
             <AppMark size={44} />
             <span className="brand__name brand__name--hero">{APP_NAME}</span>
@@ -88,7 +88,7 @@ export function SignIn({ notice, onSignedIn }: SignInProps) {
             <p className="signin__lede">{messages.heroBody}</p>
           </div>
           <p className="signin__fine">{messages.heroNote}</p>
-        </section>
+        </header>
 
         <main className="signin__panel">
           <form className="signin__form" onSubmit={(e) => void submit(e)}>

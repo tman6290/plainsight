@@ -424,8 +424,10 @@
 }
 
 .desk__pair .btn-secondary {
-  flex: 1 1 150px;
+  /* Each label stays on one line; the pair stacks when the column is narrow. */
+  flex: 1 1 180px;
   padding: 0 var(--ps-space-3);
+  white-space: nowrap;
 }
 
 .desk__decision [aria-disabled="true"] {
@@ -533,6 +535,11 @@
 
 @media (max-width: 899.98px) {
   .desk__keys {
+    display: none;
+  }
+
+  /* Phones and tablets: no keyboard, so no key badges. */
+  .desk__decision .key {
     display: none;
   }
 

@@ -244,7 +244,7 @@ export function rankOf(report: Rankable): Rank {
     report.confidence !== null &&
     report.confidence < LOW_CONFIDENCE_BELOW;
   const parts: string[] = [];
-  if (noSuggestion) parts.push("No AI suggestion: needs a person");
+  if (noSuggestion) parts.push("No severity yet: a person should look soon");
   else parts.push(`Severity ${String(report.severity)}`);
   if (lowConfidence) parts.push("low confidence");
   if (report.linked > 0)

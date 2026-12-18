@@ -214,6 +214,12 @@ p {
   font-weight: 700;
 }
 
+/* A decision that went through: green, not the amber of a warning. */
+.notice--ok {
+  background: var(--ps-green-100);
+  color: var(--ps-green-900);
+}
+
 .panel {
   display: flex;
   flex-direction: column;

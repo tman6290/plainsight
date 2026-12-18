@@ -144,7 +144,7 @@ describe("rankOf: the queue's one ranking rule", () => {
       "Severity 3, low confidence",
     );
     expect(rankOf(rankable({ severity: null, confidence: 0.2 })).reason).toBe(
-      "No AI suggestion: needs a person",
+      "No severity yet: a person should look soon",
     );
     expect(rankOf(rankable({ confidence: LOW_CONFIDENCE_BELOW })).reason).toBe(
       "Severity 2",

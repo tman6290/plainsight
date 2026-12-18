@@ -245,7 +245,11 @@ export function ReportFlow({ unit }: { unit: PollingUnit }) {
             </span>
             <span className="unitrow__text">
               <span className="unitrow__label">{t("unit.label")}</span>
-              <span className="unitrow__value">{unitLabel(unit)}</span>
+              <span className="unitrow__value">
+                {/* Unit codes break at spaces only, never inside "L1-W1". */}
+                <span className="unitrow__part">{unit.pu_id}</span> ·{" "}
+                <span className="unitrow__part">{unit.ward}</span>
+              </span>
             </span>
             <span className="unitrow__action">{t("unit.change")}</span>
           </Link>

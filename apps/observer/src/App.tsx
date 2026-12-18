@@ -156,7 +156,8 @@ export function App() {
     <div className="app">
       <div className="ps-band" aria-hidden="true" />
       <div className="app__body">
-        <aside className="sidebar ps-weave">
+        {/* The banner landmark: an aside here would duplicate the one beside the report (axe landmark-unique). */}
+        <header className="sidebar ps-weave">
           <span className="brand brand--light">
             <Mark size={34} light />
             <span className="brand__name">{t("app.name")}</span>
@@ -174,7 +175,7 @@ export function App() {
           >
             {online ? t("net.online") : t("net.offline")}
           </span>
-        </aside>
+        </header>
         <main ref={mainRef} tabIndex={-1} className="main">
           {updateBanner}
           <TrustSync online={online} />

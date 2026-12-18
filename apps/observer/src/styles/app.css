@@ -696,6 +696,10 @@ a {
   color: var(--ps-ink-soft);
 }
 
+.unitrow__part {
+  white-space: nowrap;
+}
+
 .unitrow__value {
   font-weight: 700;
   overflow-wrap: anywhere;

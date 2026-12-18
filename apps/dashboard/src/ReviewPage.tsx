@@ -565,7 +565,10 @@ function Desk({ detail, onNavigate, onSaved, onConflict }: DeskProps) {
                 </strong>
                 <span className="meta">
                   {view.kind === "working"
-                    ? messages.aiPendingBody
+                    ? report.status === "received" ||
+                      report.status === "in_review"
+                      ? messages.aiPendingBody
+                      : messages.aiPendingDecided
                     : view.kind === "failed"
                       ? messages.aiFailed
                       : messages.aiNoSuggestionBody}
@@ -949,7 +952,17 @@ export function ReviewPage({
       </header>
 
       <div className="notice-slot" role="status">
-        {notice !== "" && <p className="notice">{notice}</p>}
+        {notice !== "" && (
+          <p
+            className={
+              (Object.values(messages.saved) as string[]).includes(notice)
+                ? "notice notice--ok"
+                : "notice"
+            }
+          >
+            {notice}
+          </p>
+        )}
       </div>
 
       {load.kind === "loading" && (
