@@ -65,7 +65,7 @@ function DashIcon() {
 type DevicesState =
   | { kind: "loading" }
   | { kind: "failed" }
-  | { kind: "ready"; devices: readonly DeviceInfo[] };
+  | { kind: "ready"; devices: readonly DeviceInfo[]; inviteTtlHours: number };
 
 /** Load the device list once; "Try again" loads it again. A 401 sends the coordinator to sign in. */
 function useDevices(enabled: boolean, onUnauthorised: () => void) {
@@ -79,8 +79,8 @@ function useDevices(enabled: boolean, onUnauthorised: () => void) {
     const own = new AbortController();
     setState({ kind: "loading" });
     fetchDevices(own.signal).then(
-      (devices) => {
-        if (!own.signal.aborted) setState({ kind: "ready", devices });
+      (list) => {
+        if (!own.signal.aborted) setState({ kind: "ready", ...list });
       },
       (error: unknown) => {
         if (own.signal.aborted) return;
@@ -99,7 +99,7 @@ function useDevices(enabled: boolean, onUnauthorised: () => void) {
     setState((prev) =>
       prev.kind === "ready"
         ? {
-            kind: "ready",
+            ...prev,
             devices: prev.devices.map((item) =>
               item.device_id === device.device_id ? device : item,
             ),
@@ -112,8 +112,11 @@ function useDevices(enabled: boolean, onUnauthorised: () => void) {
 
 function CreateInvites({
   onInvites,
+  inviteTtlHours,
 }: {
   onInvites: (batch: readonly NewInvite[]) => void;
+  /** Null until the server has said. */
+  inviteTtlHours: number | null;
 }) {
   const { session, expire } = useSession();
   const [count, setCount] = useState("5");
@@ -188,7 +191,11 @@ function CreateInvites({
           <span className="field__label field__label--plain">
             {messages.expiryLabel}
           </span>
-          <p className="fixed-value">{messages.expiryValue}</p>
+          <p className="fixed-value">
+            {inviteTtlHours === null
+              ? "…"
+              : messages.expiryValue(inviteTtlHours)}
+          </p>
         </div>
         <button
           type="submit"
@@ -301,9 +308,13 @@ function deviceDetails(device: DeviceInfo): string {
   return parts.join(" · ");
 }
 
-function DevicesCard() {
+function DevicesCard({
+  devicesHook,
+}: {
+  devicesHook: ReturnType<typeof useDevices>;
+}) {
   const { session, expire } = useSession();
-  const { state, retry, replace } = useDevices(true, expire);
+  const { state, retry, replace } = devicesHook;
   const [target, setTarget] = useState<DeviceInfo | null>(null);
   const [pending, setPending] = useState(false);
   const [failed, setFailed] = useState(false);
@@ -442,6 +453,26 @@ function DevicesCard() {
   );
 }
 
+/** One fetch of the device list serves both cards. */
+function AdminCards({
+  invites,
+  onInvites,
+}: Pick<InvitesPageProps, "invites" | "onInvites">) {
+  const { expire } = useSession();
+  const devicesHook = useDevices(true, expire);
+  const ttl =
+    devicesHook.state.kind === "ready"
+      ? devicesHook.state.inviteTtlHours
+      : null;
+  return (
+    <>
+      <CreateInvites onInvites={onInvites} inviteTtlHours={ttl} />
+      {invites.length > 0 && <NewInvitesCard invites={invites} />}
+      <DevicesCard devicesHook={devicesHook} />
+    </>
+  );
+}
+
 export function InvitesPage({ invites, onInvites, ...nav }: InvitesPageProps) {
   const { session } = useSession();
   const isAdmin = session.coordinator.role === "admin";
@@ -460,13 +491,7 @@ export function InvitesPage({ invites, onInvites, ...nav }: InvitesPageProps) {
         </div>
       )}
 
-      {isAdmin && (
-        <>
-          <CreateInvites onInvites={onInvites} />
-          {invites.length > 0 && <NewInvitesCard invites={invites} />}
-          <DevicesCard />
-        </>
-      )}
+      {isAdmin && <AdminCards invites={invites} onInvites={onInvites} />}
     </Layout>
   );
 }

@@ -181,7 +181,7 @@ Each report also carries (prompt 06):
 - `review`: the latest review (see `POST /v1/reports/:id/reviews`), or null.
 - `category`, `severity`: the coordinator's values once reviewed (null after a rejection), the AI's before.
 - `linked_count`: reports linked to this one by the corroboration rule.
-- `rank_reason`: why the report sits where it does, in words: `"Severity 4, 2 linked reports"`, `"No AI suggestion: needs a person"`.
+- `rank_reason`: why the report sits where it does, in words: `"Severity 4, 2 linked reports"`, `"No severity yet: a person should look soon"`.
 
 The response carries no device id, no file path and no canonical payload.
 
@@ -382,9 +382,12 @@ Admin only. Each enrolled device, newest first.
       "report_count": 4,
       "last_report_at": "2026-12-03T10:42:00.000Z"
     }
-  ]
+  ],
+  "invite_ttl_hours": 24
 }
 ```
+
+`invite_ttl_hours` is the server's `INVITE_TTL_HOURS`: how long a new invite lasts. The dashboard shows it beside the invite form.
 
 ### `POST /v1/devices/:id/revoke`
 
@@ -601,3 +604,4 @@ Limits:
 | 0.1.0 | 2 Dec 2026 | Prompt 05. `POST /v1/reports` also returns `receipt` and `signature`. New, no sign-in: `GET /v1/keys`, `GET /v1/checkpoint`, `GET /v1/checkpoints`, `GET /v1/audit/entries`. New, dashboard: `POST /v1/checkpoints` (admin), `GET /v1/integrity`, `POST /v1/integrity/check` |
 | 0.1.0 | 2 Dec 2026 | Prompt 06. Breaking: `GET /v1/reports` is the ranked queue (`view` and filters; new fields `language`, `audio_deleted`, `review`, `category`, `severity`, `linked_count`, `rank_reason`; `status` gains the review states); the old order, newest first, is gone. New, dashboard: `GET /v1/reports/:id`, `POST /v1/reports/:id/reviews`, `POST /v1/exports`. New, phone: `GET /v1/reports/status` with a signed request |
 | 0.1.0 | 2 Dec 2026 | Prompt 08. No endpoint changed. New setting `API_HOST` (the interface the API binds to; 127.0.0.1 by default). In Docker Compose, nginx adds limits per client address and answers `429 rate_limited` itself |
+| 0.1.0 | 18 Dec 2026 | Prompt 11. `GET /v1/devices` also returns `invite_ttl_hours`. `rank_reason` for a report with no suggested severity now reads "No severity yet: a person should look soon". nginx clears `X-Forwarded-For`, `X-Real-IP` and `Forwarded` before a request reaches the API |

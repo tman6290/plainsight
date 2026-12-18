@@ -93,7 +93,10 @@ export const messages = {
   observersLabel: "How many observers?",
   countHint: "Enter a number from 1 to 50.",
   expiryLabel: "Invites expire",
-  expiryValue: "After 24 hours",
+  expiryValue: (hours: number) =>
+    hours % 24 === 0 && hours > 24
+      ? `After ${String(hours / 24)} days`
+      : `After ${String(hours)} ${hours === 1 ? "hour" : "hours"}`,
   createInvites: (count: number): string =>
     `Create ${count} ${count === 1 ? "invite" : "invites"}`,
   createInvitesGeneric: "Create invites",
@@ -410,6 +413,8 @@ export const messages = {
   aiNoSuggestionBody:
     "The AI gave no confident suggestion. Read the report and choose a category and a severity.",
   aiPendingBody: "The AI is still working on this report. You can decide now.",
+  aiPendingDecided:
+    "The AI is still working on this report. Its suggestion will show beside your decision.",
   reasonPrefix: "Reason:",
   decisionTitle: "Your decision",
   decisionChange: "Change this decision",

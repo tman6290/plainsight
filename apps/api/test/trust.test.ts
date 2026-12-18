@@ -520,7 +520,9 @@ describe("S1.5, S1.6: devices", () => {
   it("lists devices with report counts for an admin", async () => {
     await postReport(ctx.app, typedPayload()).expect(201);
     const res = await dash(ctx.app).get("/v1/devices").expect(200);
-    const { devices } = deviceListSchema.parse(res.body);
+    const { devices, invite_ttl_hours } = deviceListSchema.parse(res.body);
+    // The dashboard shows how long a new invite lasts from this value.
+    expect(invite_ttl_hours).toBe(24);
     expect(devices).toHaveLength(1);
     expect(devices[0]).toMatchObject({
       device_id: testDevice.deviceId,

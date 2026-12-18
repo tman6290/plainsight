@@ -14,6 +14,7 @@ import { sessionOf, type SessionGuards } from "../services/sessions.js";
 export function deviceRoutes(
   devices: DeviceService,
   guards: SessionGuards,
+  inviteTtlHours: number,
 ): Router {
   const router = Router();
 
@@ -60,7 +61,10 @@ export function deviceRoutes(
 
   router.get("/devices", ...guards.admin, (_req, res, next) => {
     void (async () => {
-      const answer: DeviceList = { devices: await devices.list() };
+      const answer: DeviceList = {
+        devices: await devices.list(),
+        invite_ttl_hours: inviteTtlHours,
+      };
       res.json(answer);
     })().catch(next);
   });

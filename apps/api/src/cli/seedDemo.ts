@@ -112,6 +112,12 @@ async function expectOk(answer: Response, what: string): Promise<unknown> {
   return answer.json();
 }
 
+/** "24 hours", "7 days", "36 hours". */
+function lifetime(hours: number): string {
+  if (hours % 24 === 0 && hours > 24) return `${hours / 24} days`;
+  return hours === 1 ? "1 hour" : `${hours} hours`;
+}
+
 async function main(): Promise<void> {
   const config = loadConfig();
   const api = env("DEMO_API_URL", `http://127.0.0.1:${config.port}`);
@@ -237,6 +243,24 @@ async function main(): Promise<void> {
   }
 
   const invites = await mint(INVITE_COUNT);
+  // Check the log and sign a checkpoint now, so a fresh dashboard shows the
+  // demo reports as checked instead of "0 entries" until the first scheduled
+  // run, and a receipt has a checkpoint to point at. Both are niceties: a
+  // failure warns and the seed still prints its invite links.
+  for (const [path, what] of [
+    ["/v1/integrity/check", "The integrity check"],
+    ["/v1/checkpoints", "Signing a checkpoint"],
+  ] as const) {
+    const answer = await fetch(`${api}${path}`, {
+      method: "POST",
+      headers: asAdmin,
+    }).catch(() => null);
+    if (!answer?.ok) {
+      process.stderr.write(
+        `${what} did not run (status ${String(answer?.status ?? "none")}). The scheduled run catches up.\n`,
+      );
+    }
+  }
   await fetch(`${api}/v1/session`, { method: "DELETE", headers: asAdmin });
 
   process.stdout.write(
@@ -256,7 +280,7 @@ async function main(): Promise<void> {
       '  service at all, they read "With the AI".',
       "",
       "Next step: enrol this browser as an observer. Open one of these links.",
-      "Each works once and expires in 24 hours:",
+      `Each works once and expires in ${lifetime(config.inviteTtlHours)}:`,
       ...invites.map((code) => `  ${observerUrl}/join#${code}`),
       "",
       "Then file a report in the observer app and review it on the dashboard.",

@@ -127,7 +127,7 @@ export function createApp({
   });
   v1.use(pollingUnitRoutes(pool));
   v1.use(sessionRoutes(sessions, guards));
-  v1.use(deviceRoutes(devices, guards));
+  v1.use(deviceRoutes(devices, guards, config.inviteTtlHours));
   // The desk first: its /reports/status must not be read as a report id.
   v1.use(
     deskRoutes({

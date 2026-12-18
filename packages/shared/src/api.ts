@@ -81,7 +81,11 @@ export const deviceSchema = z.object({
 });
 export type DeviceInfo = z.infer<typeof deviceSchema>;
 
-export const deviceListSchema = z.object({ devices: z.array(deviceSchema) });
+export const deviceListSchema = z.object({
+  devices: z.array(deviceSchema),
+  /** How long a new invite lasts, from the server's INVITE_TTL_HOURS. */
+  invite_ttl_hours: z.number().int().min(1).max(168),
+});
 export type DeviceList = z.infer<typeof deviceListSchema>;
 
 export const deviceIdParamSchema = z.strictObject({

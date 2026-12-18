@@ -202,11 +202,12 @@ export function createInvites(
   });
 }
 
-export async function fetchDevices(
-  signal: AbortSignal,
-): Promise<readonly DeviceInfo[]> {
+export async function fetchDevices(signal: AbortSignal): Promise<{
+  devices: readonly DeviceInfo[];
+  inviteTtlHours: number;
+}> {
   const list = await callParsed("/v1/devices", deviceListSchema, { signal });
-  return list.devices;
+  return { devices: list.devices, inviteTtlHours: list.invite_ttl_hours };
 }
 
 /** The revoke route answers {device}. Unwrap it and check the device with the shared schema. */
