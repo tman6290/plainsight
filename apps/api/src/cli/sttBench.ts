@@ -12,6 +12,7 @@ import { createLocalProvider } from "../services/stt/local.js";
 import {
   clipCounts,
   normalise,
+  normaliseFolded,
   normaliseToneless,
   rate,
 } from "../services/stt/score.js";
@@ -192,13 +193,15 @@ for (const provider of providers) {
       count(skipped, `${provider.name}: not a WebM or MP4 recording`);
       continue;
     }
-    // "yo, tone marks removed" is the second Yorùbá score of the bake-off.
+    // The second Yorùbá and Hausa scores of the bake-off.
     const rows: Array<[string, (text: string) => string]> = [
       [clip.language, normalise],
       ["all", normalise],
     ];
     if (clip.language === "yo")
       rows.push(["yo, tone marks removed", normaliseToneless]);
+    if (clip.language === "ha")
+      rows.push(["ha, marks folded", normaliseFolded]);
 
     let text: string;
     let ms: number;
@@ -241,7 +244,12 @@ const header = [
   "Time",
 ];
 const table: string[][] = [header];
-const rowOrder = [...LANGUAGE_CODES, "yo, tone marks removed", "all"];
+const rowOrder = [
+  ...LANGUAGE_CODES,
+  "ha, marks folded",
+  "yo, tone marks removed",
+  "all",
+];
 for (const provider of providers) {
   for (const row of rowOrder) {
     const tally = tallies.get(`${provider.name}\t${row}`);

@@ -9,7 +9,7 @@ from pathlib import Path
 sys.path.insert(0, str(Path(__file__).resolve().parents[1]))
 
 from metrics import bootstrap, clip_counts, edit_distance
-from normalise import normalise, normalise_toneless, strip_tone_marks
+from normalise import normalise, normalise_folded, normalise_toneless, strip_tone_marks
 
 
 def test_lower_case_and_punctuation() -> None:
@@ -42,6 +42,22 @@ def test_hausa_glottal_apostrophe_survives() -> None:
 def test_quote_marks_around_a_word_go() -> None:
     assert normalise("ya ce 'akwati' ya ɓace") == "ya ce akwati ya ɓace"
     assert normalise("“Rumfar zaɓe” a buɗe take") == "rumfar zaɓe a buɗe take"
+
+
+def test_hausa_folded_drops_hooks_marks_and_apostrophes() -> None:
+    assert normalise_folded("Ɗan ƙasa, ɓarawo, Ƴar uwa!") == "dan kasa barawo yar uwa"
+    assert normalise_folded("Sana’a da ʼyan sanda") == "sanaa da yan sanda"
+    assert normalise_folded("bàbbá sâ") == "babba sa"
+
+
+def test_hausa_folded_treats_both_spellings_of_the_glottal_y_alike() -> None:
+    assert normalise_folded("ƴan sanda") == normalise_folded("'yan sanda") == "yan sanda"
+
+
+def test_hausa_strict_score_still_counts_hooked_letters() -> None:
+    ref, hyp = "ƙofar ɗakin", "kofar dakin"
+    assert clip_counts(normalise(ref), normalise(hyp)).word_edits == 2
+    assert clip_counts(normalise_folded(ref), normalise_folded(hyp)).word_edits == 0
 
 
 # Yorùbá

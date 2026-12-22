@@ -26,6 +26,15 @@ const TONE_MARKS = new Set([
   "\u030C",
 ]);
 
+// Hausa hooked letters and the plain letter each one folds to. Unicode does not
+// decompose them, so NFD alone leaves them in place.
+const HOOKED = new Map([
+  ["\u0253", "b"],
+  ["\u0257", "d"],
+  ["\u0199", "k"],
+  ["\u01B4", "y"],
+]);
+
 // Punctuation, symbols, separators and control characters split words.
 const SPLITTER = /^[\p{P}\p{S}\p{Z}\p{C}]$/u;
 
@@ -93,6 +102,24 @@ export function stripToneMarks(text: string): string {
 /** `normalise`, then tone marks removed. */
 export function normaliseToneless(text: string): string {
   return stripToneMarks(normalise(text));
+}
+
+/**
+ * Folds hooked letters, then removes every diacritic and apostrophe. Expects
+ * text that went through `normalise`: lower case, one apostrophe form.
+ */
+export function foldMarks(text: string): string {
+  let plain = "";
+  for (const ch of text) plain += HOOKED.get(ch) ?? ch;
+  let kept = "";
+  for (const ch of plain.normalize("NFD"))
+    if (ch !== "'" && !/^\p{Mn}$/u.test(ch)) kept += ch;
+  return kept.normalize("NFC");
+}
+
+/** `normalise`, then all marks folded: the second Hausa score. */
+export function normaliseFolded(text: string): string {
+  return foldMarks(normalise(text));
 }
 
 /** Levenshtein distance between two token sequences. */

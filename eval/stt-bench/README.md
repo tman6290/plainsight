@@ -57,6 +57,7 @@ This is the run of 6 Dec 2026: the team's first eight clips, local models, GPU m
 - WER and CER are corpus-level: total edits over total reference length.
 - The text is normalised first, by the same rules as the speech bake-off. `apps/api/src/services/stt/score.ts` is a port of `eval/bakeoff/normalise.py` and `eval/bakeoff/metrics.py`, and `apps/api/test/stt.score.test.ts` pins it to the Python results.
 - Yorùbá gets a second row with tone marks removed, as in the bake-off.
+- Hausa gets a second row with all marks folded: hooked letters become plain letters, and diacritics and apostrophes go, on both sides. The sample above predates that row.
 - Time is the mean per clip, as the provider reports it. For the local provider it is the speech model's own time, without translation and triage. For Azure it is the whole HTTP call, network included. Do not compare the two as like for like.
 - A failed clip shows as a count and an error code. The run prints no transcript, no reference and no file name.
 
@@ -64,6 +65,6 @@ This is the run of 6 Dec 2026: the team's first eight clips, local models, GPU m
 
 - No confidence interval. With a handful of clips a difference of a few points means little.
 - Digits count as written: "5" and "five" are different words.
-- Hausa hooked letters count as written. A reference typed without them is scored against a model that writes them, and the other way round.
+- In the main Hausa row, hooked letters count as written. A reference typed without them is scored against a model that writes them, and the other way round. The marks-folded row shows how much of the error that is.
 - A reference that no native speaker has checked puts its own errors into the score.
 - The benchmark has run against the local provider only. No live Azure call has been made.
