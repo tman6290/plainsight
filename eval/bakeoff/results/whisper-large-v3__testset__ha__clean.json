@@ -1,0 +1,65 @@
+{
+ "schema_version": 1,
+ "model_key": "whisper-large-v3",
+ "model_id": "openai/whisper-large-v3",
+ "model_version": "06f233fe06e710322aca913c1bc4249a0d71fce1",
+ "model_family": "whisper",
+ "model_licence": "Apache-2.0",
+ "licence_status": "clear",
+ "model_note": "The floor. No Igbo or Pidgin token.",
+ "weights": [
+  {
+   "repo_id": "openai/whisper-large-v3",
+   "revision": "06f233fe06e710322aca913c1bc4249a0d71fce1",
+   "file": "model.safetensors",
+   "bytes": 3087130976,
+   "sha256": "a8e94b85976e5864ba3e9525c7e6c83b2a1eca42d4b797a0c7c24d778e40fd95"
+  }
+ ],
+ "source": "testset",
+ "language": "ha",
+ "variant": "clean",
+ "decode_language": "<|ha|>",
+ "decoding": "greedy, 30 s windows",
+ "device": "cuda",
+ "gpu": "NVIDIA GeForce RTX 5070 Laptop GPU",
+ "precision": "float16",
+ "load_seconds": 2.83,
+ "peak_vram_mb": 3300,
+ "peak_vram_reserved_mb": 3564,
+ "limit": null,
+ "seed": 20261130,
+ "versions": {
+  "python": "3.15.0",
+  "torch": "2.14.1+cu130",
+  "transformers": "5.24.1"
+ },
+ "clips": [
+  {
+   "clip_id": "ha-001",
+   "audio_seconds": 30.699,
+   "seconds": 2.4651,
+   "char_edits": 109,
+   "char_ref": 327,
+   "word_edits": 62,
+   "word_ref": 81,
+   "folded_char_edits": 103,
+   "folded_char_ref": 325,
+   "folded_word_edits": 62,
+   "folded_word_ref": 81
+  },
+  {
+   "clip_id": "ha-002",
+   "audio_seconds": 33.195,
+   "seconds": 2.7778,
+   "char_edits": 114,
+   "char_ref": 331,
+   "word_edits": 70,
+   "word_ref": 88,
+   "folded_char_edits": 114,
+   "folded_char_ref": 331,
+   "folded_word_edits": 70,
+   "folded_word_ref": 88
+  }
+ ]
+}

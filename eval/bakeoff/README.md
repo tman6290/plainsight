@@ -6,6 +6,7 @@ The speech bake-off from `prompts/02-speech-bakeoff.md`: which open speech-to-te
 | --- | --- |
 | `CANDIDATES.md` | Each model and test corpus, its licence, its source, and whether it stays in |
 | `run.py` | The one command: fetch clips, score models, build the report |
+| `candidates.py` | Models under test that the service does not know yet, each pinned |
 | `corpora.py` | Pinned test splits, the seeded sample, the Opus copy |
 | `normalise.py`, `metrics.py` | Text normalisation, WER, CER, bootstrap intervals |
 | `report.py` | Builds `RESULTS.md` from `results/*.json` |
@@ -35,6 +36,7 @@ On Linux or macOS the interpreter sits at `eval/.venv/bin/python`.
 - Extracted clips, their reference sentences and each model's transcripts go to `~/.cache/plainsight-bakeoff`. Set `PLAINSIGHT_BAKEOFF_CACHE` to move them.
 - `--rescore` rebuilds `results/*.json` from the cached transcripts after a change to `normalise.py`.
 - A second run skips finished work. `--force` redoes it. `--report-only` rebuilds `RESULTS.md` from the stored results.
+- `--testset <folder>` names the folder that holds the team's full `manifest.csv` and `audio/`. The public manifest withholds the reference transcripts; a row without one is skipped, never scored. The transcripts stay in the cache folder and `results/*.json` holds counts only.
 - `--limit 3 --models whisper-large-v3-turbo` is a smoke test. It writes to `smoke/` and leaves the evidence alone.
 
 ## Tests
@@ -47,5 +49,5 @@ eval/.venv/Scripts/python -m pytest eval/bakeoff/tests services/ai/tests
 
 - No audio and no model weight enters git. `.gitignore` blocks both.
 - No sentence from a public corpus enters git. The Pidgin corpus is read news that names real politicians and parties.
-- A model enters `registry.py` only with a full commit hash and a row in `CANDIDATES.md`.
+- A model enters `registry.py` or `candidates.py` only with a full commit hash and a row in `CANDIDATES.md`. It moves from `candidates.py` to `registry.py` when Tofa picks it.
 - No number in `RESULTS.md` is typed by hand.

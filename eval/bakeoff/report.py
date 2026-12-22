@@ -10,7 +10,7 @@ import json
 from pathlib import Path
 
 from metrics import Score, bootstrap, clip_counts, rate
-from normalise import normalise, normalise_toneless
+from normalise import normalise, normalise_folded, normalise_toneless
 
 HERE = Path(__file__).resolve().parent
 LANGUAGE_NAMES = {"ha": "Hausa", "yo": "Yorùbá", "ig": "Igbo", "pcm": "Nigerian Pidgin", "en": "English"}
@@ -19,6 +19,16 @@ VARIANT_NAMES = {
     "clean": "clean clips as published",
     "opus24": "the same clips as WebM/Opus at 24 kbit/s",
 }
+# The second score some languages get: field prefix, column label, text form.
+SECOND_FORMS = {
+    "yo": ("toneless_", "no tone marks", normalise_toneless),
+    "ha": ("folded_", "marks folded", normalise_folded),
+}
+TEAM_SOURCE = "testset"
+# results/<this folder>: a rerun of the CTC models with the cutting the service
+# uses since Dec 2026 (pieces of 15 s or less, cut at pauses). The main results
+# are the run of 30 Nov, with 30 s windows.
+SERVICE_CUT = "service-cut"
 WORST = 20
 
 
@@ -41,7 +51,11 @@ def count_clips(clips: list[dict], language: str) -> list[dict]:
     """
     counted = []
     for clip in clips:
-        counts = clip_counts(normalise(clip["reference"]), normalise(clip["hypothesis"]))
+        reference = normalise(clip["reference"])
+        if not reference:
+            # Zero edits over zero words would read as a perfect score.
+            raise ValueError(f"clip {clip['clip_id']} has no reference text to score against")
+        counts = clip_counts(reference, normalise(clip["hypothesis"]))
         row = {
             "clip_id": clip["clip_id"],
             "audio_seconds": clip["audio_seconds"],
@@ -51,22 +65,21 @@ def count_clips(clips: list[dict], language: str) -> list[dict]:
             "word_edits": counts.word_edits,
             "word_ref": counts.word_ref,
         }
-        if language == "yo":
-            flat = clip_counts(
-                normalise_toneless(clip["reference"]), normalise_toneless(clip["hypothesis"])
-            )
+        if language in SECOND_FORMS:
+            prefix, _, form = SECOND_FORMS[language]
+            flat = clip_counts(form(clip["reference"]), form(clip["hypothesis"]))
             row |= {
-                "toneless_char_edits": flat.char_edits,
-                "toneless_char_ref": flat.char_ref,
-                "toneless_word_edits": flat.word_edits,
-                "toneless_word_ref": flat.word_ref,
+                prefix + "char_edits": flat.char_edits,
+                prefix + "char_ref": flat.char_ref,
+                prefix + "word_edits": flat.word_edits,
+                prefix + "word_ref": flat.word_ref,
             }
         counted.append(row)
     return counted
 
 
-def score(result: dict, *, toneless: bool = False) -> dict:
-    prefix = "toneless_" if toneless else ""
+def score(result: dict, *, second: bool = False) -> dict:
+    prefix = SECOND_FORMS[result["language"]][0] if second else ""
     clips = result["clips"]
     audio = sum(c["audio_seconds"] for c in clips)
     spent = sum(c["seconds"] for c in clips)
@@ -99,11 +112,11 @@ def eligible(result: dict, scored: dict) -> tuple[bool, str]:
 
 
 def table(results: list[dict], language: str) -> list[str]:
-    toneless = language == "yo"
+    second = SECOND_FORMS.get(language)
     head = "| Model | n | CER % [95% CI] | WER % [95% CI] |"
     rule = "| --- | ---: | --- | --- |"
-    if toneless:
-        head += " CER %, no tone marks | WER %, no tone marks |"
+    if second:
+        head += f" CER %, {second[1]} | WER %, {second[1]} |"
         rule += " --- | --- |"
     head += " RTF | Peak VRAM, MB | Load, s | Decoded as | Eligible |"
     rule += " ---: | ---: | ---: | --- | --- |"
@@ -111,8 +124,8 @@ def table(results: list[dict], language: str) -> list[str]:
     scored_rows = sorted(((score(r), r) for r in results), key=lambda item: item[0]["cer"].value)
     for scored, result in scored_rows:
         row = f"| `{result['model_key']}` | {scored['n']} | {pct(scored['cer'])} | {pct(scored['wer'])} |"
-        if toneless:
-            flat = score(result, toneless=True)
+        if second:
+            flat = score(result, second=True)
             row += f" {pct(flat['cer'])} | {pct(flat['wer'])} |"
         ok, why = eligible(result, scored)
         vram = result["peak_vram_mb"] if result["peak_vram_mb"] is not None else "n/a"
@@ -140,7 +153,7 @@ def pick_winners(results: list[dict]) -> list[tuple[str, str, dict]]:
     """(language, source, result) of the proposed model for each clean source."""
     groups: dict[tuple[str, str], list[dict]] = {}
     for result in results:
-        if result["variant"] == "clean":
+        if result["variant"] == "clean" and result["source"] != TEAM_SOURCE:
             groups.setdefault((result["language"], result["source"]), []).append(result)
     picked = []
     for language in LANGUAGE_ORDER:
@@ -209,7 +222,7 @@ def bar_table(winners: list[tuple[str, str, dict]], groups: dict) -> list[str]:
     ]
     for language, source, result in winners:
         toneless = language == "yo"
-        clean = score(result, toneless=toneless)["cer"]
+        clean = score(result, second=toneless)["cer"]
         opus_result = next(
             (
                 r
@@ -227,7 +240,7 @@ def bar_table(winners: list[tuple[str, str, dict]], groups: dict) -> list[str]:
             tests.append(False)
             cells.append("not run")
         else:
-            cost = score(opus_result, toneless=toneless)["cer"].value - clean.value
+            cost = score(opus_result, second=toneless)["cer"].value - clean.value
             tests.append(cost <= BAR_OPUS_COST)
             cells.append(f"{cost * 100:+.1f}: {'pass' if tests[2] else 'fail'}")
         name = LANGUAGE_NAMES[language] + (", no tone marks" if toneless else "")
@@ -286,7 +299,10 @@ def build(results_dir: Path) -> str:
         out += [f"### {LANGUAGE_NAMES[language]} (`{language}`)", ""]
         for key in keys:
             _, source, variant = key
-            out += [f"**Source `{source}`, {VARIANT_NAMES.get(variant, variant)}**", ""]
+            caption = VARIANT_NAMES.get(variant, variant)
+            if source == TEAM_SOURCE:
+                caption = "the team's own natural-speech clips, references not checked by a native speaker"
+            out += [f"**Source `{source}`, {caption}**", ""]
             out += table(groups[key], language)
             out += [""]
 
@@ -301,7 +317,9 @@ def build(results_dir: Path) -> str:
     ]
     winners: list[tuple[str, str, dict]] = []
     for language in LANGUAGE_ORDER:
-        clean = sorted(k for k in groups if k[0] == language and k[2] == "clean")
+        clean = sorted(
+            k for k in groups if k[0] == language and k[2] == "clean" and k[1] != TEAM_SOURCE
+        )
         if not clean:
             out.append(f"| {LANGUAGE_NAMES[language]} | none | not measured | | | | | |")
             continue
@@ -356,8 +374,68 @@ def build(results_dir: Path) -> str:
                 f"| `{result['model_key']}` | `{weight['repo_id']}` | `{weight['revision'][:12]}` |"
                 f" {result['model_licence']} | `{weight['file']}` | `{weight['sha256']}` |"
             )
-    out += [""]
+    out += ["", *choice_table(groups, load_results(results_dir / SERVICE_CUT))]
     return "\n".join(out)
+
+
+def choice_table(
+    groups: dict[tuple[str, str, str], list[dict]], service_cut: list[dict]
+) -> list[str]:
+    """One row per language and model: what Tofa picks a provider from (prompt 12, step 5)."""
+    lines = [
+        "## 8. Comparison for the choice per language",
+        "",
+        "Every model on Hausa, Yorùbá and Igbo, lowest CER on the clean public clips first. Second form:",
+        "marks folded for Hausa, no tone marks for Yorùbá. Time per clip is model time on FLEURS and on",
+        "the team's clips, which run longer. The team's clips are two or three per language: a smoke test.",
+        "",
+        "A row marked \"service cut\" is the same model on the same public clips, with the audio cut at",
+        "pauses into pieces of 15 s or less, as the service does today. Compare a new model with that",
+        "row. The other Omnilingual CTC rows come from the run of 30 Nov 2026, with 30 s windows on the",
+        "public clips. The CTC rows cut the team's clips as the service does.",
+        "",
+        "| Language | Model | FLEURS clean, CER / WER % | Second form, CER / WER % | FLEURS Opus, CER / WER % | Team clips, CER / WER % (n) | s per clip, FLEURS / team | Peak VRAM, MB | Licence |",
+        "| --- | --- | --- | --- | --- | --- | --- | ---: | --- |",
+    ]
+
+    def both(result: dict | None, *, second: bool = False) -> str:
+        if result is None:
+            return "not run"
+        got = score(result, second=second)
+        return f"{got['cer'].value * 100:.1f} / {got['wer'].value * 100:.1f}"
+
+    def per_clip(result: dict | None) -> str:
+        if result is None:
+            return "not run"
+        return f"{sum(c['seconds'] for c in result['clips']) / len(result['clips']):.2f}"
+
+    for language in ("ha", "yo", "ig"):
+
+        def find(source: str, variant: str, key: str, code: str = language) -> dict | None:
+            rows = groups.get((code, source, variant), [])
+            return next((r for r in rows if r["model_key"] == key), None)
+
+        recut = {
+            (r["model_key"], r["variant"]): r
+            for r in service_cut
+            if r["language"] == language and r["source"] == "fleurs"
+        }
+        rows = [(r, False) for r in groups.get((language, "fleurs", "clean"), [])]
+        rows += [(r, True) for (_, variant), r in recut.items() if variant == "clean"]
+        for result, is_recut in sorted(rows, key=lambda item: score(item[0])["cer"].value):
+            key = result["model_key"]
+            opus = recut.get((key, "opus24")) if is_recut else find("fleurs", "opus24", key)
+            label = f"`{key}`" + (", service cut" if is_recut else "")
+            team = find(TEAM_SOURCE, "clean", key)
+            second = both(result, second=True) if language in SECOND_FORMS else "none"
+            count = f" ({len(team['clips'])})" if team else ""
+            lines.append(
+                f"| {LANGUAGE_NAMES[language]} | {label} | {both(result)} | {second} |"
+                f" {both(opus)} | {both(team)}{count} |"
+                f" {per_clip(result)} / {per_clip(team)} | {result['peak_vram_mb']} |"
+                f" {result['model_licence']} |"
+            )
+    return [*lines, ""]
 
 
 if __name__ == "__main__":

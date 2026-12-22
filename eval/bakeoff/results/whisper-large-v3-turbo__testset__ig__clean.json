@@ -1,0 +1,57 @@
+{
+ "schema_version": 1,
+ "model_key": "whisper-large-v3-turbo",
+ "model_id": "openai/whisper-large-v3-turbo",
+ "model_version": "41f01f3fe87f28c78e2fbf8b568835947dd65ed9",
+ "model_family": "whisper",
+ "model_licence": "MIT",
+ "licence_status": "clear",
+ "model_note": "Smaller decoder. No Igbo or Pidgin token.",
+ "weights": [
+  {
+   "repo_id": "openai/whisper-large-v3-turbo",
+   "revision": "41f01f3fe87f28c78e2fbf8b568835947dd65ed9",
+   "file": "model.safetensors",
+   "bytes": 1617824864,
+   "sha256": "542566a422ae4f3fd23f1ba11add198fca01bbf82e66e6a2857b3f608b1eb9d1"
+  }
+ ],
+ "source": "testset",
+ "language": "ig",
+ "variant": "clean",
+ "decode_language": null,
+ "decoding": "greedy, 30 s windows",
+ "device": "cuda",
+ "gpu": "NVIDIA GeForce RTX 5070 Laptop GPU",
+ "precision": "float16",
+ "load_seconds": 1.61,
+ "peak_vram_mb": 1624,
+ "peak_vram_reserved_mb": 1794,
+ "limit": null,
+ "seed": 20261130,
+ "versions": {
+  "python": "3.15.0",
+  "torch": "2.14.1+cu130",
+  "transformers": "5.24.1"
+ },
+ "clips": [
+  {
+   "clip_id": "ig-001",
+   "audio_seconds": 14.187,
+   "seconds": 0.3344,
+   "char_edits": 116,
+   "char_ref": 164,
+   "word_edits": 35,
+   "word_ref": 35
+  },
+  {
+   "clip_id": "ig-003",
+   "audio_seconds": 35.06,
+   "seconds": 0.5173,
+   "char_edits": 449,
+   "char_ref": 497,
+   "word_edits": 116,
+   "word_ref": 120
+  }
+ ]
+}

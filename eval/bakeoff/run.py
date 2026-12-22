@@ -58,6 +58,21 @@ def parse_args(argv: list[str] | None = None) -> argparse.Namespace:
         "--variants", default=",".join(VARIANTS), help="clean, opus24 or both (default: both)"
     )
     parser.add_argument("--limit", type=int, help="score the first N clips only (smoke test)")
+    parser.add_argument(
+        "--set",
+        dest="result_set",
+        choices=(report.SERVICE_CUT,),
+        help="write to results/<set>/ and leave the main results alone. service-cut: the CTC models "
+        "with the cutting the service uses today; section 8 of RESULTS.md shows both",
+    )
+    parser.add_argument("--sources", help="comma-separated: fleurs, pidgin1, testset (default: all)")
+    parser.add_argument(
+        "--testset",
+        type=Path,
+        default=REPO / "data" / "testset",
+        help="folder with the team's manifest.csv and audio/ (default: data/testset). The public "
+        "manifest withholds the reference transcripts, so scoring needs the private copy",
+    )
     parser.add_argument("--device", default="cuda", choices=("cuda", "cpu"))
     parser.add_argument("--full-precision", action="store_true", help="float32 instead of float16")
     parser.add_argument("--force", action="store_true", help="redo results that already exist")
@@ -77,7 +92,9 @@ def split_arg(value: str | None) -> list[str] | None:
     return [part.strip() for part in value.split(",") if part.strip()] if value else None
 
 
-def load_sources(languages: list[str] | None) -> dict[tuple[str, str], list[dict[str, object]]]:
+def load_sources(
+    languages: list[str] | None, testset: Path
+) -> dict[tuple[str, str], list[dict[str, object]]]:
     """Manifests by (source, language): public corpora, then the team's own clips."""
     sources: dict[tuple[str, str], list[dict[str, object]]] = {}
     for path in sorted(corpora.MANIFEST_DIR.glob("*.jsonl")):
@@ -89,22 +106,26 @@ def load_sources(languages: list[str] | None) -> dict[tuple[str, str], list[dict
                 sources[key] = [
                     {**row, "reference": references[str(row["clip_id"])]} for row in rows
                 ]
-    for (source, language), rows in load_testset().items():
+    for (source, language), rows in load_testset(testset).items():
         if languages is None or language in languages:
             sources[(source, language)] = rows
     return sources
 
 
-def load_testset() -> dict[tuple[str, str], list[dict[str, object]]]:
-    """Voice rows of data/testset/manifest.csv whose audio sits on this machine."""
-    manifest = REPO / "data" / "testset" / "manifest.csv"
+def load_testset(testset: Path) -> dict[tuple[str, str], list[dict[str, object]]]:
+    """Voice rows of the team's manifest.csv whose audio and reference sit on this machine."""
+    manifest = testset / "manifest.csv"
     grouped: dict[tuple[str, str], list[dict[str, object]]] = {}
     if not manifest.exists():
         return grouped
     with manifest.open(encoding="utf-8", newline="") as handle:
         for row in csv.DictReader(handle):
-            audio = REPO / "data" / "testset" / "audio" / (row.get("audio_file") or "")
-            if row.get("input_mode") != "voice" or not row.get("audio_file") or not audio.exists():
+            # The manifest writes paths as audio/<name>.
+            audio = testset / "audio" / Path(row.get("audio_file") or "").name
+            if row.get("input_mode") != "voice" or not row.get("audio_file") or not audio.is_file():
+                continue
+            if not (row.get("reference_transcript") or "").strip():
+                print(f"[testset] {row['clip_id']} skipped: no reference transcript", flush=True)
                 continue
             grouped.setdefault(("testset", row["language"]), []).append(
                 {
@@ -132,6 +153,8 @@ def result_path(model: str, source: str, language: str, variant: str) -> Path:
 def raw_dir() -> Path:
     """Transcripts with their reference sentences: in the cache, never in git."""
     folder = corpora.cache_dir() / ("raw-smoke" if RESULTS_DIR.name == "smoke" else "raw")
+    if RESULTS_DIR.name == report.SERVICE_CUT:
+        folder = folder / RESULTS_DIR.name
     folder.mkdir(parents=True, exist_ok=True)
     return folder
 
@@ -185,14 +208,14 @@ def score_model(key: str, jobs: list[tuple[str, str, str]], sources, args) -> No
     import numpy as np
     import torch
     import transformers
-    from plainsight_ai.asr import create_adapter
+    from candidates import create
     from plainsight_ai.audio import SAMPLE_RATE, decode_to_pcm16k, duration_seconds
 
     on_gpu = args.device == "cuda"
     if on_gpu:
         torch.cuda.empty_cache()
         torch.cuda.reset_peak_memory_stats()
-    adapter = create_adapter(key, device=args.device, half=not args.full_precision)
+    adapter = create(key, device=args.device, half=not args.full_precision)
     spec = adapter.spec
     print(f"[{key}] loading {spec.repo_id}@{spec.revision[:8]}", flush=True)
     adapter.load()
@@ -232,7 +255,10 @@ def score_model(key: str, jobs: list[tuple[str, str, str]], sources, args) -> No
             "language": language,
             "variant": variant,
             "decode_language": decode_language,
-            "decoding": "greedy, 30 s windows",
+            "decoding": (
+                f"greedy, {adapter.window_seconds:g} s windows"
+                + (" cut at pauses" if adapter.pause_split else "")
+            ),
             "device": args.device,
             "gpu": torch.cuda.get_device_name(0) if on_gpu else None,
             "precision": "float32" if args.full_precision or not on_gpu else "float16",
@@ -263,24 +289,26 @@ def score_model(key: str, jobs: list[tuple[str, str, str]], sources, args) -> No
 
 def main(argv: list[str] | None = None) -> int:
     args = parse_args(argv)
+    global RESULTS_DIR
+    if args.result_set:
+        RESULTS_DIR = HERE / "results" / args.result_set
     if args.limit:
         # A smoke run writes beside the evidence, never into it.
-        global RESULTS_DIR
         RESULTS_DIR = HERE / "smoke"
     languages = split_arg(args.languages)
     variants = split_arg(args.variants) or list(VARIANTS)
 
-    from plainsight_ai.asr import SPECS
+    from candidates import ALL_SPECS
 
-    model_keys = split_arg(args.models) or [spec.key for spec in SPECS]
-    specs = {spec.key: spec for spec in SPECS}
+    model_keys = split_arg(args.models) or [spec.key for spec in ALL_SPECS]
+    specs = {spec.key: spec for spec in ALL_SPECS}
     unknown = [key for key in model_keys if key not in specs]
     if unknown:
         print(f"unknown model key: {', '.join(unknown)}", file=sys.stderr)
         return 2
 
     if args.list:
-        for spec in SPECS:
+        for spec in ALL_SPECS:
             print(f"{spec.key:28} {spec.repo_id}@{spec.revision[:8]}  {','.join(spec.languages)}")
         for corpus in corpora.CORPORA:
             print(f"{corpus.key + '_' + corpus.language:28} {corpus.repo_id}@{corpus.revision[:8]}")
@@ -309,7 +337,10 @@ def main(argv: list[str] | None = None) -> int:
         if args.fetch_only:
             return 0
 
-        sources = load_sources(languages)
+        sources = load_sources(languages, args.testset)
+        wanted = split_arg(args.sources)
+        if wanted:
+            sources = {key: rows for key, rows in sources.items() if key[0] in wanted}
         for (source, language), rows in sources.items():
             if source != "testset":
                 bad = [r["clip_id"] for r in rows if not corpora.verify_audio(r)]
@@ -331,6 +362,8 @@ def main(argv: list[str] | None = None) -> int:
     if args.limit:
         print(f"smoke run: results in {RESULTS_DIR}, RESULTS.md untouched")
         return 0
+    # The report always starts from the main results, whichever set this run wrote.
+    RESULTS_DIR = HERE / "results"
     text = report.build(RESULTS_DIR)
     with (HERE / "RESULTS.md").open("w", encoding="utf-8", newline="\n") as handle:
         handle.write(text)

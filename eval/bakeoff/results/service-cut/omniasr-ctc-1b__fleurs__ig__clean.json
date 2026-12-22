@@ -1,0 +1,939 @@
+{
+ "schema_version": 1,
+ "model_key": "omniasr-ctc-1b",
+ "model_id": "hf-audio/omniasr-ctc-1b-v2",
+ "model_version": "9e5b822cfca5bdbb03d8a0d42ff736189e15f5b2",
+ "model_family": "ctc",
+ "model_licence": "Apache-2.0",
+ "licence_status": "clear",
+ "model_note": "Meta Omnilingual ASR, CTC, 975M parameters.",
+ "weights": [
+  {
+   "repo_id": "hf-audio/omniasr-ctc-1b-v2",
+   "revision": "9e5b822cfca5bdbb03d8a0d42ff736189e15f5b2",
+   "file": "model.safetensors",
+   "bytes": 3902801784,
+   "sha256": "0e01db42fe37ee6fc60b69652e0c92433ce94b79009a2bf98735f783f3bab897"
+  }
+ ],
+ "source": "fleurs",
+ "language": "ig",
+ "variant": "clean",
+ "decode_language": null,
+ "decoding": "greedy, 15 s windows cut at pauses",
+ "device": "cuda",
+ "gpu": "NVIDIA GeForce RTX 5070 Laptop GPU",
+ "precision": "float16",
+ "load_seconds": 5.9,
+ "peak_vram_mb": 2085,
+ "peak_vram_reserved_mb": 2592,
+ "limit": null,
+ "seed": 20261130,
+ "versions": {
+  "python": "3.15.0",
+  "torch": "2.14.1+cu130",
+  "transformers": "5.24.1"
+ },
+ "clips": [
+  {
+   "clip_id": "fleurs-ig-00001",
+   "audio_seconds": 19.92,
+   "seconds": 0.1092,
+   "char_edits": 21,
+   "char_ref": 113,
+   "word_edits": 10,
+   "word_ref": 19
+  },
+  {
+   "clip_id": "fleurs-ig-00026",
+   "audio_seconds": 13.74,
+   "seconds": 0.072,
+   "char_edits": 12,
+   "char_ref": 94,
+   "word_edits": 9,
+   "word_ref": 17
+  },
+  {
+   "clip_id": "fleurs-ig-00043",
+   "audio_seconds": 9.12,
+   "seconds": 0.0503,
+   "char_edits": 8,
+   "char_ref": 99,
+   "word_edits": 8,
+   "word_ref": 16
+  },
+  {
+   "clip_id": "fleurs-ig-00054",
+   "audio_seconds": 5.34,
+   "seconds": 0.0453,
+   "char_edits": 7,
+   "char_ref": 48,
+   "word_edits": 7,
+   "word_ref": 9
+  },
+  {
+   "clip_id": "fleurs-ig-00058",
+   "audio_seconds": 16.92,
+   "seconds": 0.0935,
+   "char_edits": 18,
+   "char_ref": 185,
+   "word_edits": 11,
+   "word_ref": 33
+  },
+  {
+   "clip_id": "fleurs-ig-00067",
+   "audio_seconds": 16.08,
+   "seconds": 0.0957,
+   "char_edits": 22,
+   "char_ref": 113,
+   "word_edits": 9,
+   "word_ref": 23
+  },
+  {
+   "clip_id": "fleurs-ig-00069",
+   "audio_seconds": 24.9,
+   "seconds": 0.1454,
+   "char_edits": 14,
+   "char_ref": 143,
+   "word_edits": 10,
+   "word_ref": 28
+  },
+  {
+   "clip_id": "fleurs-ig-00074",
+   "audio_seconds": 13.8,
+   "seconds": 0.0735,
+   "char_edits": 10,
+   "char_ref": 153,
+   "word_edits": 9,
+   "word_ref": 30
+  },
+  {
+   "clip_id": "fleurs-ig-00075",
+   "audio_seconds": 14.88,
+   "seconds": 0.0794,
+   "char_edits": 23,
+   "char_ref": 86,
+   "word_edits": 15,
+   "word_ref": 16
+  },
+  {
+   "clip_id": "fleurs-ig-00079",
+   "audio_seconds": 27.6,
+   "seconds": 0.1558,
+   "char_edits": 15,
+   "char_ref": 195,
+   "word_edits": 10,
+   "word_ref": 39
+  },
+  {
+   "clip_id": "fleurs-ig-00092",
+   "audio_seconds": 11.88,
+   "seconds": 0.0647,
+   "char_edits": 36,
+   "char_ref": 94,
+   "word_edits": 14,
+   "word_ref": 16
+  },
+  {
+   "clip_id": "fleurs-ig-00094",
+   "audio_seconds": 15.12,
+   "seconds": 0.0886,
+   "char_edits": 44,
+   "char_ref": 84,
+   "word_edits": 15,
+   "word_ref": 17
+  },
+  {
+   "clip_id": "fleurs-ig-00101",
+   "audio_seconds": 15.66,
+   "seconds": 0.0976,
+   "char_edits": 5,
+   "char_ref": 94,
+   "word_edits": 3,
+   "word_ref": 18
+  },
+  {
+   "clip_id": "fleurs-ig-00105",
+   "audio_seconds": 13.98,
+   "seconds": 0.0752,
+   "char_edits": 20,
+   "char_ref": 104,
+   "word_edits": 13,
+   "word_ref": 21
+  },
+  {
+   "clip_id": "fleurs-ig-00128",
+   "audio_seconds": 20.52,
+   "seconds": 0.1147,
+   "char_edits": 13,
+   "char_ref": 128,
+   "word_edits": 7,
+   "word_ref": 23
+  },
+  {
+   "clip_id": "fleurs-ig-00133",
+   "audio_seconds": 25.8,
+   "seconds": 0.1434,
+   "char_edits": 16,
+   "char_ref": 130,
+   "word_edits": 15,
+   "word_ref": 27
+  },
+  {
+   "clip_id": "fleurs-ig-00142",
+   "audio_seconds": 11.88,
+   "seconds": 0.0656,
+   "char_edits": 12,
+   "char_ref": 131,
+   "word_edits": 9,
+   "word_ref": 27
+  },
+  {
+   "clip_id": "fleurs-ig-00153",
+   "audio_seconds": 15.36,
+   "seconds": 0.0919,
+   "char_edits": 15,
+   "char_ref": 177,
+   "word_edits": 13,
+   "word_ref": 33
+  },
+  {
+   "clip_id": "fleurs-ig-00173",
+   "audio_seconds": 10.44,
+   "seconds": 0.0577,
+   "char_edits": 17,
+   "char_ref": 108,
+   "word_edits": 14,
+   "word_ref": 22
+  },
+  {
+   "clip_id": "fleurs-ig-00186",
+   "audio_seconds": 23.64,
+   "seconds": 0.1263,
+   "char_edits": 16,
+   "char_ref": 123,
+   "word_edits": 10,
+   "word_ref": 25
+  },
+  {
+   "clip_id": "fleurs-ig-00190",
+   "audio_seconds": 13.38,
+   "seconds": 0.0723,
+   "char_edits": 21,
+   "char_ref": 143,
+   "word_edits": 18,
+   "word_ref": 28
+  },
+  {
+   "clip_id": "fleurs-ig-00204",
+   "audio_seconds": 5.82,
+   "seconds": 0.0438,
+   "char_edits": 7,
+   "char_ref": 60,
+   "word_edits": 5,
+   "word_ref": 11
+  },
+  {
+   "clip_id": "fleurs-ig-00205",
+   "audio_seconds": 26.76,
+   "seconds": 0.1442,
+   "char_edits": 14,
+   "char_ref": 165,
+   "word_edits": 15,
+   "word_ref": 40
+  },
+  {
+   "clip_id": "fleurs-ig-00206",
+   "audio_seconds": 32.76,
+   "seconds": 0.1812,
+   "char_edits": 16,
+   "char_ref": 165,
+   "word_edits": 11,
+   "word_ref": 40
+  },
+  {
+   "clip_id": "fleurs-ig-00207",
+   "audio_seconds": 23.52,
+   "seconds": 0.1281,
+   "char_edits": 29,
+   "char_ref": 165,
+   "word_edits": 18,
+   "word_ref": 40
+  },
+  {
+   "clip_id": "fleurs-ig-00211",
+   "audio_seconds": 8.64,
+   "seconds": 0.0468,
+   "char_edits": 2,
+   "char_ref": 93,
+   "word_edits": 4,
+   "word_ref": 20
+  },
+  {
+   "clip_id": "fleurs-ig-00220",
+   "audio_seconds": 12.78,
+   "seconds": 0.0643,
+   "char_edits": 12,
+   "char_ref": 77,
+   "word_edits": 9,
+   "word_ref": 14
+  },
+  {
+   "clip_id": "fleurs-ig-00237",
+   "audio_seconds": 24.66,
+   "seconds": 0.1405,
+   "char_edits": 28,
+   "char_ref": 296,
+   "word_edits": 30,
+   "word_ref": 51
+  },
+  {
+   "clip_id": "fleurs-ig-00240",
+   "audio_seconds": 10.2,
+   "seconds": 0.051,
+   "char_edits": 10,
+   "char_ref": 120,
+   "word_edits": 8,
+   "word_ref": 21
+  },
+  {
+   "clip_id": "fleurs-ig-00264",
+   "audio_seconds": 32.64,
+   "seconds": 0.1719,
+   "char_edits": 76,
+   "char_ref": 216,
+   "word_edits": 32,
+   "word_ref": 48
+  },
+  {
+   "clip_id": "fleurs-ig-00271",
+   "audio_seconds": 14.28,
+   "seconds": 0.0762,
+   "char_edits": 18,
+   "char_ref": 191,
+   "word_edits": 11,
+   "word_ref": 37
+  },
+  {
+   "clip_id": "fleurs-ig-00280",
+   "audio_seconds": 36.42,
+   "seconds": 0.2017,
+   "char_edits": 56,
+   "char_ref": 212,
+   "word_edits": 27,
+   "word_ref": 41
+  },
+  {
+   "clip_id": "fleurs-ig-00281",
+   "audio_seconds": 14.22,
+   "seconds": 0.0786,
+   "char_edits": 24,
+   "char_ref": 109,
+   "word_edits": 13,
+   "word_ref": 23
+  },
+  {
+   "clip_id": "fleurs-ig-00290",
+   "audio_seconds": 10.92,
+   "seconds": 0.0551,
+   "char_edits": 11,
+   "char_ref": 119,
+   "word_edits": 6,
+   "word_ref": 24
+  },
+  {
+   "clip_id": "fleurs-ig-00306",
+   "audio_seconds": 24.9,
+   "seconds": 0.1437,
+   "char_edits": 37,
+   "char_ref": 126,
+   "word_edits": 16,
+   "word_ref": 23
+  },
+  {
+   "clip_id": "fleurs-ig-00318",
+   "audio_seconds": 19.56,
+   "seconds": 0.1116,
+   "char_edits": 33,
+   "char_ref": 125,
+   "word_edits": 17,
+   "word_ref": 25
+  },
+  {
+   "clip_id": "fleurs-ig-00319",
+   "audio_seconds": 44.82,
+   "seconds": 0.2595,
+   "char_edits": 57,
+   "char_ref": 224,
+   "word_edits": 27,
+   "word_ref": 42
+  },
+  {
+   "clip_id": "fleurs-ig-00331",
+   "audio_seconds": 7.5,
+   "seconds": 0.0444,
+   "char_edits": 5,
+   "char_ref": 72,
+   "word_edits": 6,
+   "word_ref": 13
+  },
+  {
+   "clip_id": "fleurs-ig-00335",
+   "audio_seconds": 27.78,
+   "seconds": 0.1466,
+   "char_edits": 17,
+   "char_ref": 139,
+   "word_edits": 7,
+   "word_ref": 25
+  },
+  {
+   "clip_id": "fleurs-ig-00340",
+   "audio_seconds": 34.92,
+   "seconds": 0.1898,
+   "char_edits": 82,
+   "char_ref": 227,
+   "word_edits": 41,
+   "word_ref": 49
+  },
+  {
+   "clip_id": "fleurs-ig-00350",
+   "audio_seconds": 13.2,
+   "seconds": 0.0674,
+   "char_edits": 7,
+   "char_ref": 142,
+   "word_edits": 5,
+   "word_ref": 27
+  },
+  {
+   "clip_id": "fleurs-ig-00353",
+   "audio_seconds": 33.18,
+   "seconds": 0.1881,
+   "char_edits": 16,
+   "char_ref": 125,
+   "word_edits": 14,
+   "word_ref": 24
+  },
+  {
+   "clip_id": "fleurs-ig-00357",
+   "audio_seconds": 10.14,
+   "seconds": 0.0547,
+   "char_edits": 24,
+   "char_ref": 118,
+   "word_edits": 15,
+   "word_ref": 21
+  },
+  {
+   "clip_id": "fleurs-ig-00374",
+   "audio_seconds": 34.38,
+   "seconds": 0.1952,
+   "char_edits": 52,
+   "char_ref": 242,
+   "word_edits": 26,
+   "word_ref": 49
+  },
+  {
+   "clip_id": "fleurs-ig-00386",
+   "audio_seconds": 18.3,
+   "seconds": 0.0959,
+   "char_edits": 24,
+   "char_ref": 84,
+   "word_edits": 15,
+   "word_ref": 13
+  },
+  {
+   "clip_id": "fleurs-ig-00405",
+   "audio_seconds": 13.44,
+   "seconds": 0.0708,
+   "char_edits": 13,
+   "char_ref": 155,
+   "word_edits": 12,
+   "word_ref": 35
+  },
+  {
+   "clip_id": "fleurs-ig-00425",
+   "audio_seconds": 24.66,
+   "seconds": 0.1348,
+   "char_edits": 12,
+   "char_ref": 147,
+   "word_edits": 9,
+   "word_ref": 27
+  },
+  {
+   "clip_id": "fleurs-ig-00427",
+   "audio_seconds": 15.24,
+   "seconds": 0.0889,
+   "char_edits": 14,
+   "char_ref": 97,
+   "word_edits": 9,
+   "word_ref": 16
+  },
+  {
+   "clip_id": "fleurs-ig-00459",
+   "audio_seconds": 10.98,
+   "seconds": 0.0571,
+   "char_edits": 9,
+   "char_ref": 119,
+   "word_edits": 8,
+   "word_ref": 27
+  },
+  {
+   "clip_id": "fleurs-ig-00474",
+   "audio_seconds": 24.9,
+   "seconds": 0.1329,
+   "char_edits": 24,
+   "char_ref": 152,
+   "word_edits": 12,
+   "word_ref": 27
+  },
+  {
+   "clip_id": "fleurs-ig-00520",
+   "audio_seconds": 28.86,
+   "seconds": 0.1609,
+   "char_edits": 32,
+   "char_ref": 153,
+   "word_edits": 17,
+   "word_ref": 30
+  },
+  {
+   "clip_id": "fleurs-ig-00527",
+   "audio_seconds": 11.7,
+   "seconds": 0.0604,
+   "char_edits": 7,
+   "char_ref": 127,
+   "word_edits": 6,
+   "word_ref": 22
+  },
+  {
+   "clip_id": "fleurs-ig-00550",
+   "audio_seconds": 10.92,
+   "seconds": 0.0526,
+   "char_edits": 14,
+   "char_ref": 68,
+   "word_edits": 9,
+   "word_ref": 15
+  },
+  {
+   "clip_id": "fleurs-ig-00562",
+   "audio_seconds": 17.58,
+   "seconds": 0.1014,
+   "char_edits": 29,
+   "char_ref": 198,
+   "word_edits": 15,
+   "word_ref": 38
+  },
+  {
+   "clip_id": "fleurs-ig-00567",
+   "audio_seconds": 15.66,
+   "seconds": 0.0889,
+   "char_edits": 33,
+   "char_ref": 104,
+   "word_edits": 13,
+   "word_ref": 23
+  },
+  {
+   "clip_id": "fleurs-ig-00578",
+   "audio_seconds": 20.76,
+   "seconds": 0.1112,
+   "char_edits": 4,
+   "char_ref": 105,
+   "word_edits": 4,
+   "word_ref": 22
+  },
+  {
+   "clip_id": "fleurs-ig-00584",
+   "audio_seconds": 13.92,
+   "seconds": 0.0741,
+   "char_edits": 21,
+   "char_ref": 156,
+   "word_edits": 13,
+   "word_ref": 25
+  },
+  {
+   "clip_id": "fleurs-ig-00593",
+   "audio_seconds": 17.58,
+   "seconds": 0.102,
+   "char_edits": 37,
+   "char_ref": 112,
+   "word_edits": 17,
+   "word_ref": 22
+  },
+  {
+   "clip_id": "fleurs-ig-00598",
+   "audio_seconds": 19.98,
+   "seconds": 0.1035,
+   "char_edits": 39,
+   "char_ref": 223,
+   "word_edits": 28,
+   "word_ref": 39
+  },
+  {
+   "clip_id": "fleurs-ig-00602",
+   "audio_seconds": 7.02,
+   "seconds": 0.0449,
+   "char_edits": 8,
+   "char_ref": 81,
+   "word_edits": 6,
+   "word_ref": 16
+  },
+  {
+   "clip_id": "fleurs-ig-00637",
+   "audio_seconds": 8.58,
+   "seconds": 0.0466,
+   "char_edits": 20,
+   "char_ref": 105,
+   "word_edits": 11,
+   "word_ref": 20
+  },
+  {
+   "clip_id": "fleurs-ig-00639",
+   "audio_seconds": 18.66,
+   "seconds": 0.1035,
+   "char_edits": 23,
+   "char_ref": 85,
+   "word_edits": 12,
+   "word_ref": 13
+  },
+  {
+   "clip_id": "fleurs-ig-00644",
+   "audio_seconds": 20.58,
+   "seconds": 0.1093,
+   "char_edits": 27,
+   "char_ref": 185,
+   "word_edits": 17,
+   "word_ref": 34
+  },
+  {
+   "clip_id": "fleurs-ig-00654",
+   "audio_seconds": 19.74,
+   "seconds": 0.1152,
+   "char_edits": 22,
+   "char_ref": 221,
+   "word_edits": 17,
+   "word_ref": 40
+  },
+  {
+   "clip_id": "fleurs-ig-00664",
+   "audio_seconds": 20.4,
+   "seconds": 0.1063,
+   "char_edits": 37,
+   "char_ref": 116,
+   "word_edits": 20,
+   "word_ref": 23
+  },
+  {
+   "clip_id": "fleurs-ig-00672",
+   "audio_seconds": 12.54,
+   "seconds": 0.0646,
+   "char_edits": 5,
+   "char_ref": 156,
+   "word_edits": 7,
+   "word_ref": 30
+  },
+  {
+   "clip_id": "fleurs-ig-00678",
+   "audio_seconds": 9.42,
+   "seconds": 0.0521,
+   "char_edits": 10,
+   "char_ref": 88,
+   "word_edits": 8,
+   "word_ref": 15
+  },
+  {
+   "clip_id": "fleurs-ig-00679",
+   "audio_seconds": 19.74,
+   "seconds": 0.1071,
+   "char_edits": 9,
+   "char_ref": 88,
+   "word_edits": 7,
+   "word_ref": 15
+  },
+  {
+   "clip_id": "fleurs-ig-00683",
+   "audio_seconds": 8.22,
+   "seconds": 0.0483,
+   "char_edits": 5,
+   "char_ref": 83,
+   "word_edits": 4,
+   "word_ref": 15
+  },
+  {
+   "clip_id": "fleurs-ig-00685",
+   "audio_seconds": 16.86,
+   "seconds": 0.0966,
+   "char_edits": 40,
+   "char_ref": 83,
+   "word_edits": 11,
+   "word_ref": 15
+  },
+  {
+   "clip_id": "fleurs-ig-00691",
+   "audio_seconds": 23.64,
+   "seconds": 0.1285,
+   "char_edits": 19,
+   "char_ref": 158,
+   "word_edits": 14,
+   "word_ref": 30
+  },
+  {
+   "clip_id": "fleurs-ig-00720",
+   "audio_seconds": 10.86,
+   "seconds": 0.0598,
+   "char_edits": 8,
+   "char_ref": 115,
+   "word_edits": 9,
+   "word_ref": 23
+  },
+  {
+   "clip_id": "fleurs-ig-00727",
+   "audio_seconds": 12.78,
+   "seconds": 0.0637,
+   "char_edits": 21,
+   "char_ref": 156,
+   "word_edits": 17,
+   "word_ref": 30
+  },
+  {
+   "clip_id": "fleurs-ig-00738",
+   "audio_seconds": 7.5,
+   "seconds": 0.0436,
+   "char_edits": 18,
+   "char_ref": 93,
+   "word_edits": 10,
+   "word_ref": 14
+  },
+  {
+   "clip_id": "fleurs-ig-00743",
+   "audio_seconds": 18.36,
+   "seconds": 0.0997,
+   "char_edits": 15,
+   "char_ref": 92,
+   "word_edits": 11,
+   "word_ref": 19
+  },
+  {
+   "clip_id": "fleurs-ig-00751",
+   "audio_seconds": 18.24,
+   "seconds": 0.1008,
+   "char_edits": 13,
+   "char_ref": 113,
+   "word_edits": 11,
+   "word_ref": 24
+  },
+  {
+   "clip_id": "fleurs-ig-00753",
+   "audio_seconds": 25.26,
+   "seconds": 0.1399,
+   "char_edits": 21,
+   "char_ref": 269,
+   "word_edits": 23,
+   "word_ref": 60
+  },
+  {
+   "clip_id": "fleurs-ig-00761",
+   "audio_seconds": 10.26,
+   "seconds": 0.0522,
+   "char_edits": 5,
+   "char_ref": 112,
+   "word_edits": 6,
+   "word_ref": 19
+  },
+  {
+   "clip_id": "fleurs-ig-00779",
+   "audio_seconds": 6.36,
+   "seconds": 0.0436,
+   "char_edits": 1,
+   "char_ref": 69,
+   "word_edits": 2,
+   "word_ref": 15
+  },
+  {
+   "clip_id": "fleurs-ig-00793",
+   "audio_seconds": 25.8,
+   "seconds": 0.145,
+   "char_edits": 38,
+   "char_ref": 160,
+   "word_edits": 21,
+   "word_ref": 30
+  },
+  {
+   "clip_id": "fleurs-ig-00801",
+   "audio_seconds": 9.42,
+   "seconds": 0.0484,
+   "char_edits": 4,
+   "char_ref": 74,
+   "word_edits": 3,
+   "word_ref": 16
+  },
+  {
+   "clip_id": "fleurs-ig-00810",
+   "audio_seconds": 10.08,
+   "seconds": 0.05,
+   "char_edits": 10,
+   "char_ref": 56,
+   "word_edits": 6,
+   "word_ref": 9
+  },
+  {
+   "clip_id": "fleurs-ig-00820",
+   "audio_seconds": 9.3,
+   "seconds": 0.0493,
+   "char_edits": 4,
+   "char_ref": 110,
+   "word_edits": 3,
+   "word_ref": 21
+  },
+  {
+   "clip_id": "fleurs-ig-00823",
+   "audio_seconds": 15.72,
+   "seconds": 0.0956,
+   "char_edits": 2,
+   "char_ref": 62,
+   "word_edits": 1,
+   "word_ref": 11
+  },
+  {
+   "clip_id": "fleurs-ig-00829",
+   "audio_seconds": 12.18,
+   "seconds": 0.0655,
+   "char_edits": 6,
+   "char_ref": 130,
+   "word_edits": 8,
+   "word_ref": 25
+  },
+  {
+   "clip_id": "fleurs-ig-00830",
+   "audio_seconds": 38.04,
+   "seconds": 0.2066,
+   "char_edits": 48,
+   "char_ref": 201,
+   "word_edits": 28,
+   "word_ref": 39
+  },
+  {
+   "clip_id": "fleurs-ig-00857",
+   "audio_seconds": 14.22,
+   "seconds": 0.0771,
+   "char_edits": 11,
+   "char_ref": 166,
+   "word_edits": 8,
+   "word_ref": 35
+  },
+  {
+   "clip_id": "fleurs-ig-00859",
+   "audio_seconds": 28.32,
+   "seconds": 0.1579,
+   "char_edits": 6,
+   "char_ref": 123,
+   "word_edits": 7,
+   "word_ref": 27
+  },
+  {
+   "clip_id": "fleurs-ig-00869",
+   "audio_seconds": 19.38,
+   "seconds": 0.1033,
+   "char_edits": 19,
+   "char_ref": 201,
+   "word_edits": 16,
+   "word_ref": 42
+  },
+  {
+   "clip_id": "fleurs-ig-00871",
+   "audio_seconds": 7.14,
+   "seconds": 0.0461,
+   "char_edits": 6,
+   "char_ref": 70,
+   "word_edits": 5,
+   "word_ref": 15
+  },
+  {
+   "clip_id": "fleurs-ig-00878",
+   "audio_seconds": 19.56,
+   "seconds": 0.1033,
+   "char_edits": 17,
+   "char_ref": 120,
+   "word_edits": 10,
+   "word_ref": 24
+  },
+  {
+   "clip_id": "fleurs-ig-00891",
+   "audio_seconds": 20.04,
+   "seconds": 0.1078,
+   "char_edits": 11,
+   "char_ref": 111,
+   "word_edits": 10,
+   "word_ref": 23
+  },
+  {
+   "clip_id": "fleurs-ig-00892",
+   "audio_seconds": 10.02,
+   "seconds": 0.0513,
+   "char_edits": 7,
+   "char_ref": 111,
+   "word_edits": 7,
+   "word_ref": 23
+  },
+  {
+   "clip_id": "fleurs-ig-00893",
+   "audio_seconds": 10.44,
+   "seconds": 0.0523,
+   "char_edits": 4,
+   "char_ref": 111,
+   "word_edits": 5,
+   "word_ref": 23
+  },
+  {
+   "clip_id": "fleurs-ig-00899",
+   "audio_seconds": 18.0,
+   "seconds": 0.0961,
+   "char_edits": 16,
+   "char_ref": 185,
+   "word_edits": 16,
+   "word_ref": 37
+  },
+  {
+   "clip_id": "fleurs-ig-00901",
+   "audio_seconds": 37.56,
+   "seconds": 0.2021,
+   "char_edits": 41,
+   "char_ref": 185,
+   "word_edits": 25,
+   "word_ref": 37
+  },
+  {
+   "clip_id": "fleurs-ig-00905",
+   "audio_seconds": 13.62,
+   "seconds": 0.0696,
+   "char_edits": 9,
+   "char_ref": 69,
+   "word_edits": 7,
+   "word_ref": 14
+  },
+  {
+   "clip_id": "fleurs-ig-00921",
+   "audio_seconds": 13.56,
+   "seconds": 0.0688,
+   "char_edits": 35,
+   "char_ref": 107,
+   "word_edits": 16,
+   "word_ref": 19
+  },
+  {
+   "clip_id": "fleurs-ig-00927",
+   "audio_seconds": 18.48,
+   "seconds": 0.0965,
+   "char_edits": 10,
+   "char_ref": 126,
+   "word_edits": 6,
+   "word_ref": 25
+  },
+  {
+   "clip_id": "fleurs-ig-00931",
+   "audio_seconds": 21.9,
+   "seconds": 0.1209,
+   "char_edits": 35,
+   "char_ref": 180,
+   "word_edits": 14,
+   "word_ref": 37
+  }
+ ]
+}
