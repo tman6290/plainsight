@@ -547,3 +547,24 @@ The hackathon code of conduct asks each team to disclose AI-tool assistance: whi
 - Independent review: a separate Claude agent, which had not seen the work, reviewed the branch. It found that `check` would stop on a role that cannot read subscription-level quota, Caddy logged client addresses on failed requests, a cut-off `create` could leave the dashboard's address unattached, the install died with a dropped SSH connection, the demo seed could lose its invite links on a failed check, and smaller points (one trusted address instead of a range, a root-only log, retries, an email for the certificate fallback, a burstable machine size). Each is fixed on this branch, and a killed install no longer reports success.
 - Checks for Tofa by hand: read the diff, the documents commit above all. Run `npm run azure -- check`, then decide on `create`. After `ship`, run `status`, sign in, file a typed and a voice report from a phone, and time the voice report. Tick the four compliance boxes in `docs/SAFETY_AND_LIMITATIONS.md` only after checking each.
 - Sign-off: PENDING
+
+### 2026-12-22: repository check and push (Tofa's brief of 22 Dec, part 0)
+- Asked for by Tofa. Tool: Claude Code (Opus 5.6). Branch: `release/submission`. No file changed.
+- Checks run by the tool on `a9e56d3`: `npm ci`; `npm run typecheck` -> exit 0; `npm run lint` -> exit 0; `npm test`, its four projects at the same time -> 28 files, 560 tests passed.
+- Pushed on Tofa's instruction: `git push origin release/submission:main`, a fast-forward from `9ca78fa` to `a9e56d3`. No force, no tag, no other branch.
+- Checks for Tofa by hand: none.
+- Sign-off: PENDING
+
+### 2026-12-22: prompt 12, steps 3 and 4, and the groundwork for step 1
+- Asked for by Tofa. Tool: Claude Code (Opus 5.6). Branch: `chore/12-speech-lift`. Nothing pushed.
+- AI wrote: the marks-folded Hausa score in `eval/bakeoff/normalise.py`, `report.py` and `apps/api/src/services/stt/score.ts`, its row in `npm run stt:bench`, and tests for each; the adapter for the Omnilingual ASR LLM variants (`services/ai/plainsight_ai/asr/llm.py`) and their pins (`eval/bakeoff/candidates.py`); the `--testset`, `--sources` and `--set` options of `eval/bakeoff/run.py`; section 8 of `RESULTS.md`; the rows of 22 Dec in `CANDIDATES.md`; two notes in `docs/MODEL_CARD.md`; this entry. `registry.py` is unchanged.
+- Human wrote or decided: nothing yet. Tofa picks the provider per language.
+- Checks run by the tool:
+  - Rescoring from the cached transcripts changed no strict score: all 44 stored result files are identical apart from the new Hausa fields.
+  - Four local models scored on the team's seven clips, offline. The row for the model in use (WER 52.7% Hausa, 84.5% Yorùbá, 74.2% Igbo) equals the harness's own result of 14 Dec.
+  - Omnilingual CTC 1B and 300M rerun on the FLEURS clips with the service's present cutting. For the 1B model, WER moves from 25.4% to 30.6% in Hausa, from 45.0% to 47.5% in Igbo and from 54.2% to 54.3% in Yorùbá. The documents still quote the older figures; `RESULTS.md`, section 8, shows both.
+  - The model hub's file lists, read without downloading a weight file: both LLM variants exist as safetensors (6.55 and 9.15 GB), Apache-2.0.
+- A fault found and fixed on the way: the public manifest withholds the reference transcripts, and the runner scored the empty references as 0% error. Those files were deleted before any use. The runner now skips such a row and the scorer stops on an empty reference; a test covers each.
+- Not done or not verified: no LLM variant has been loaded or scored (the download waits for Tofa's yes), so its adapter has never run. The claims in the three rows of excluded models were read on their cards, not measured. Step 2 (Azure) and step 5 have not started. No native speaker has checked the references.
+- Checks for Tofa by hand: read the diff; decide on the download; read section 8 of `RESULTS.md`.
+- Sign-off: PENDING
