@@ -558,7 +558,8 @@ The hackathon code of conduct asks each team to disclose AI-tool assistance: whi
   - `GET /v1/health` over HTTPS on both names: 200, `{"status":"ok","version":"0.1.0"}`. The response headers match `headers.ts` value for value on both apps.
   - `docker ps`: `ai`, `api` and `db` healthy, `web` up. Memory in use: 4.8 of 15 GB.
   - In a browser at 390 px: opened an invite, set up the device, filed one typed synthetic report, opened its receipt ("Signature valid", log entry 18).
+  - Tofa signed in to the dashboard (the tool may not type a password into a hosted site). The tool then read the queue: 10 reports waiting, the typed one and both voice ones among them, and "Log intact, 25 entries".
   - Two voice reports with a 9.5 s synthetic English voice, sent by a script with its own device: the AI step took 11.8 and 12.0 s on the CPU. A copy with the polling unit changed was refused (401 `bad_signature`).
-- Not done or not verified: the dashboard sign-in and the report in the queue wait for Tofa, because the tool may not type a password into a hosted site; no real phone, no voice report in Hausa, Yorùbá, Igbo or Pidgin on the machine, and no restart of the machine.
+- Not done or not verified: no real phone, no voice report in Hausa, Yorùbá, Igbo or Pidgin on the machine, and no restart of the machine.
 - Checks for Tofa by hand: enrol the iPhone with an invite and file one typed and one voice report. Leave the deployment untouched until the Grand Finale ends, then follow "Teardown".
 - Sign-off: PENDING
