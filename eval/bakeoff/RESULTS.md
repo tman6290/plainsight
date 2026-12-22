@@ -26,8 +26,8 @@ run `python eval/bakeoff/run.py --report-only`. The prose in sections 5 and 6 co
 
 | Model | n | CER % [95% CI] | WER % [95% CI] | CER %, marks folded | WER %, marks folded | RTF | Peak VRAM, MB | Load, s | Decoded as | Eligible |
 | --- | ---: | --- | --- | --- | --- | ---: | ---: | ---: | --- | --- |
-| `omniasr-ctc-1b` | 100 | 7.1 [6.0, 8.4] | 25.4 [23.0, 28.2] | 6.4 [5.3, 7.7] | 22.6 [20.3, 25.3] | 0.006 | 2274 | 8.0 | model decides | yes |
-| `omniasr-ctc-300m` | 100 | 9.4 [8.0, 11.2] | 34.0 [30.9, 37.2] | 8.7 [7.3, 10.5] | 31.5 [28.4, 34.7] | 0.003 | 1033 | 2.2 | model decides | yes |
+| `omniasr-ctc-1b` | 100 | 10.7 [8.1, 14.0] | 30.6 [27.1, 34.7] | 9.9 [7.2, 13.2] | 27.3 [23.8, 31.3] | 0.006 | 2085 | 5.9 | model decides | yes |
+| `omniasr-ctc-300m` | 100 | 11.8 [9.4, 14.9] | 37.4 [33.9, 41.7] | 11.0 [8.6, 14.1] | 34.9 [31.3, 38.9] | 0.003 | 844 | 4.0 | model decides | yes |
 | `whisper-large-v3` | 100 | 29.3 [27.0, 31.8] | 86.1 [83.6, 88.5] | 28.7 [26.4, 31.2] | 85.2 [82.8, 87.7] | 0.065 | 3237 | 5.9 | <\|ha\|> | yes |
 | `whisper-large-v3-turbo` | 100 | 107.6 [66.9, 162.9] | 152.5 [111.1, 209.3] | 105.6 [66.0, 161.2] | 152.1 [110.6, 208.8] | 0.036 | 1624 | 2.1 | <\|ha\|> | yes |
 
@@ -35,8 +35,8 @@ run `python eval/bakeoff/run.py --report-only`. The prose in sections 5 and 6 co
 
 | Model | n | CER % [95% CI] | WER % [95% CI] | CER %, marks folded | WER %, marks folded | RTF | Peak VRAM, MB | Load, s | Decoded as | Eligible |
 | --- | ---: | --- | --- | --- | --- | ---: | ---: | ---: | --- | --- |
-| `omniasr-ctc-1b` | 100 | 7.1 [6.1, 8.4] | 26.2 [23.6, 29.1] | 6.4 [5.4, 7.7] | 23.4 [20.9, 26.2] | 0.006 | 2274 | 8.0 | model decides | yes |
-| `omniasr-ctc-300m` | 100 | 9.7 [8.2, 11.5] | 34.7 [31.5, 37.9] | 9.0 [7.5, 10.8] | 32.2 [29.0, 35.4] | 0.003 | 1033 | 2.2 | model decides | yes |
+| `omniasr-ctc-1b` | 100 | 11.0 [8.3, 14.5] | 30.8 [27.2, 35.2] | 10.2 [7.4, 13.7] | 27.5 [23.8, 31.7] | 0.006 | 2085 | 5.9 | model decides | yes |
+| `omniasr-ctc-300m` | 100 | 12.2 [9.8, 15.3] | 38.8 [35.1, 43.1] | 11.3 [8.9, 14.5] | 36.0 [32.4, 40.3] | 0.003 | 844 | 4.0 | model decides | yes |
 | `whisper-large-v3` | 100 | 29.7 [27.2, 32.7] | 86.5 [83.9, 89.3] | 29.2 [26.6, 32.2] | 85.9 [83.3, 88.8] | 0.063 | 3238 | 5.9 | <\|ha\|> | yes |
 | `whisper-large-v3-turbo` | 100 | 63.2 [43.4, 89.2] | 121.3 [99.2, 149.9] | 62.6 [42.8, 88.3] | 120.8 [98.8, 149.5] | 0.029 | 1624 | 2.1 | <\|ha\|> | yes |
 
@@ -55,8 +55,8 @@ run `python eval/bakeoff/run.py --report-only`. The prose in sections 5 and 6 co
 
 | Model | n | CER % [95% CI] | WER % [95% CI] | CER %, no tone marks | WER %, no tone marks | RTF | Peak VRAM, MB | Load, s | Decoded as | Eligible |
 | --- | ---: | --- | --- | --- | --- | ---: | ---: | ---: | --- | --- |
-| `omniasr-ctc-1b` | 100 | 17.9 [16.1, 19.9] | 54.2 [50.3, 58.8] | 9.3 [8.3, 10.4] | 34.1 [31.4, 37.2] | 0.006 | 2274 | 8.0 | model decides | yes |
-| `omniasr-ctc-300m` | 100 | 20.5 [18.8, 22.6] | 60.9 [57.0, 65.0] | 11.4 [10.4, 12.7] | 41.1 [38.3, 44.4] | 0.003 | 1033 | 2.2 | model decides | yes |
+| `omniasr-ctc-1b` | 100 | 17.8 [16.0, 19.9] | 54.3 [50.3, 58.8] | 9.3 [8.4, 10.4] | 33.9 [31.2, 36.9] | 0.006 | 2085 | 5.9 | model decides | yes |
+| `omniasr-ctc-300m` | 100 | 20.7 [18.9, 22.7] | 61.0 [57.4, 65.2] | 11.5 [10.5, 12.7] | 41.0 [38.3, 44.2] | 0.003 | 844 | 4.0 | model decides | yes |
 | `whisper-large-v3-turbo` | 100 | 47.6 [42.3, 55.6] | 105.2 [101.1, 109.9] | 33.3 [28.2, 42.1] | 91.1 [86.8, 96.0] | 0.033 | 1624 | 2.1 | <\|yo\|> | yes |
 | `whisper-large-v3` | 100 | 49.3 [46.3, 52.6] | 99.9 [97.2, 102.8] | 34.0 [31.1, 37.7] | 89.0 [86.5, 91.6] | 0.074 | 3300 | 5.9 | <\|yo\|> | yes |
 
@@ -64,8 +64,8 @@ run `python eval/bakeoff/run.py --report-only`. The prose in sections 5 and 6 co
 
 | Model | n | CER % [95% CI] | WER % [95% CI] | CER %, no tone marks | WER %, no tone marks | RTF | Peak VRAM, MB | Load, s | Decoded as | Eligible |
 | --- | ---: | --- | --- | --- | --- | ---: | ---: | ---: | --- | --- |
-| `omniasr-ctc-1b` | 100 | 18.0 [16.2, 20.1] | 54.8 [51.0, 59.3] | 9.4 [8.4, 10.5] | 34.5 [31.9, 37.7] | 0.006 | 2274 | 8.0 | model decides | yes |
-| `omniasr-ctc-300m` | 100 | 20.7 [18.9, 22.6] | 60.7 [57.1, 64.9] | 11.5 [10.4, 12.6] | 40.6 [37.7, 43.7] | 0.003 | 1033 | 2.2 | model decides | yes |
+| `omniasr-ctc-1b` | 100 | 18.3 [16.4, 20.6] | 55.3 [51.1, 60.0] | 9.6 [8.6, 10.9] | 34.8 [32.1, 38.0] | 0.006 | 2085 | 5.9 | model decides | yes |
+| `omniasr-ctc-300m` | 100 | 20.9 [19.1, 22.9] | 60.8 [57.3, 64.8] | 11.7 [10.6, 12.9] | 40.9 [37.9, 44.0] | 0.003 | 844 | 4.0 | model decides | yes |
 | `whisper-large-v3` | 100 | 49.6 [46.6, 52.8] | 99.5 [97.1, 102.1] | 34.3 [31.3, 38.0] | 88.8 [86.4, 91.7] | 0.074 | 3300 | 5.9 | <\|yo\|> | yes |
 | `whisper-large-v3-turbo` | 100 | 62.5 [49.2, 78.5] | 110.5 [103.8, 120.3] | 47.6 [34.1, 64.1] | 96.6 [89.6, 106.2] | 0.036 | 1624 | 2.1 | <\|yo\|> | yes |
 
@@ -84,8 +84,8 @@ run `python eval/bakeoff/run.py --report-only`. The prose in sections 5 and 6 co
 
 | Model | n | CER % [95% CI] | WER % [95% CI] | RTF | Peak VRAM, MB | Load, s | Decoded as | Eligible |
 | --- | ---: | --- | --- | ---: | ---: | ---: | --- | --- |
-| `omniasr-ctc-1b` | 100 | 14.1 [12.2, 15.9] | 45.0 [41.6, 48.3] | 0.006 | 2274 | 8.0 | model decides | yes |
-| `omniasr-ctc-300m` | 100 | 15.8 [14.1, 17.7] | 51.3 [47.8, 55.0] | 0.003 | 1033 | 2.2 | model decides | yes |
+| `omniasr-ctc-1b` | 100 | 15.0 [13.1, 17.1] | 47.5 [43.7, 51.4] | 0.006 | 2085 | 5.9 | model decides | yes |
+| `omniasr-ctc-300m` | 100 | 18.0 [15.6, 20.4] | 54.3 [50.5, 58.3] | 0.003 | 844 | 4.0 | model decides | yes |
 | `whisper-large-v3` | 100 | 41.6 [38.3, 45.7] | 92.6 [90.3, 95.0] | 0.086 | 3300 | 5.9 | model decides | yes |
 | `whisper-large-v3-turbo` | 100 | 77.3 [51.2, 114.3] | 127.7 [97.4, 173.1] | 0.036 | 1624 | 2.1 | model decides | yes |
 
@@ -93,8 +93,8 @@ run `python eval/bakeoff/run.py --report-only`. The prose in sections 5 and 6 co
 
 | Model | n | CER % [95% CI] | WER % [95% CI] | RTF | Peak VRAM, MB | Load, s | Decoded as | Eligible |
 | --- | ---: | --- | --- | ---: | ---: | ---: | --- | --- |
-| `omniasr-ctc-1b` | 100 | 14.7 [12.9, 16.7] | 46.2 [42.6, 49.6] | 0.006 | 2274 | 8.0 | model decides | yes |
-| `omniasr-ctc-300m` | 100 | 16.8 [15.0, 18.8] | 52.8 [49.4, 56.6] | 0.003 | 1033 | 2.2 | model decides | yes |
+| `omniasr-ctc-1b` | 100 | 15.4 [13.4, 17.8] | 47.8 [44.1, 51.9] | 0.006 | 2085 | 5.9 | model decides | yes |
+| `omniasr-ctc-300m` | 100 | 18.6 [16.3, 21.1] | 55.6 [51.7, 59.8] | 0.003 | 844 | 4.0 | model decides | yes |
 | `whisper-large-v3` | 100 | 50.0 [40.6, 66.9] | 98.4 [91.3, 112.1] | 0.095 | 3300 | 5.9 | model decides | yes |
 | `whisper-large-v3-turbo` | 100 | 98.8 [60.6, 145.5] | 168.4 [113.0, 232.9] | 0.035 | 1624 | 2.1 | model decides | yes |
 
@@ -158,9 +158,9 @@ the same model scores on the codec the observer app sends.
 
 | Language | Source | Proposed model | CER % [95% CI] | WER % [95% CI] | CER % on Opus copy | RTF | Peak VRAM, MB |
 | --- | --- | --- | --- | --- | --- | ---: | ---: |
-| Hausa | `fleurs` | `omniasr-ctc-1b` | 7.1 [6.0, 8.4] | 25.4 [23.0, 28.2] | 7.1 [6.1, 8.4] | 0.006 | 2274 |
-| Yorùbá | `fleurs` | `omniasr-ctc-1b` | 17.9 [16.1, 19.9] | 54.2 [50.3, 58.8] | 18.0 [16.2, 20.1] | 0.006 | 2274 |
-| Igbo | `fleurs` | `omniasr-ctc-1b` | 14.1 [12.2, 15.9] | 45.0 [41.6, 48.3] | 14.7 [12.9, 16.7] | 0.006 | 2274 |
+| Hausa | `fleurs` | `omniasr-ctc-1b` | 10.7 [8.1, 14.0] | 30.6 [27.1, 34.7] | 11.0 [8.3, 14.5] | 0.006 | 2085 |
+| Yorùbá | `fleurs` | `omniasr-ctc-1b` | 17.8 [16.0, 19.9] | 54.3 [50.3, 58.8] | 18.3 [16.4, 20.6] | 0.006 | 2085 |
+| Igbo | `fleurs` | `omniasr-ctc-1b` | 15.0 [13.1, 17.1] | 47.5 [43.7, 51.4] | 15.4 [13.4, 17.8] | 0.006 | 2085 |
 | Nigerian Pidgin | `pidgin1` | `whisper-pidgin-v1` | 9.6 [8.2, 11.2] | 21.7 [19.0, 24.5] | 9.7 [8.3, 11.3] | 0.037 | 1621 |
 | English | `fleurs` | `whisper-large-v3` | 1.9 [1.3, 2.4] | 4.8 [3.6, 6.0] | 1.9 [1.4, 2.5] | 0.083 | 3231 |
 
@@ -210,9 +210,9 @@ A language that fails keeps typed reports and leaves the voice claims, as the ri
 
 | Language | Model | 1. CER at or below 15% | 2. Upper bound at or below 20% | 3. Opus cost at or below 3 points | Tests 1 to 3 |
 | --- | --- | --- | --- | --- | --- |
-| Hausa | `omniasr-ctc-1b` | 7.1: pass | 8.4: pass | +0.1: pass | provisional pass |
-| Yorùbá, no tone marks | `omniasr-ctc-1b` | 9.3: pass | 10.4: pass | +0.1: pass | provisional pass |
-| Igbo | `omniasr-ctc-1b` | 14.1: pass | 15.9: pass | +0.6: pass | provisional pass |
+| Hausa | `omniasr-ctc-1b` | 10.7: pass | 14.0: pass | +0.3: pass | provisional pass |
+| Yorùbá, no tone marks | `omniasr-ctc-1b` | 9.3: pass | 10.4: pass | +0.3: pass | provisional pass |
+| Igbo | `omniasr-ctc-1b` | 15.0: pass | 17.1: pass | +0.5: pass | provisional pass |
 | Nigerian Pidgin | `whisper-pidgin-v1` | 9.6: pass | 11.2: pass | +0.1: pass | provisional pass |
 | English | `whisper-large-v3` | 1.9: pass | 2.4: pass | +0.0: pass | provisional pass |
 
@@ -234,28 +234,26 @@ Every model on Hausa, Yorùbá and Igbo, lowest CER on the clean public clips fi
 marks folded for Hausa, no tone marks for Yorùbá. Time per clip is model time on FLEURS and on
 the team's clips, which run longer. The team's clips are two or three per language: a smoke test.
 
-A row marked "service cut" is the same model on the same public clips, with the audio cut at
-pauses into pieces of 15 s or less, as the service does today. Compare a new model with that
-row. The other Omnilingual CTC rows come from the run of 30 Nov 2026, with 30 s windows on the
-public clips. The CTC rows cut the team's clips as the service does.
+The Omnilingual CTC rows cut the audio at pauses into pieces of 15 s or less, as the service does.
+A row marked "30 s windows (30 Nov)" is the same model on the same public clips before that change.
 
 | Language | Model | FLEURS clean, CER / WER % | Second form, CER / WER % | FLEURS Opus, CER / WER % | Team clips, CER / WER % (n) | s per clip, FLEURS / team | Peak VRAM, MB | Licence |
 | --- | --- | --- | --- | --- | --- | --- | ---: | --- |
-| Hausa | `omniasr-ctc-1b` | 7.1 / 25.4 | 6.4 / 22.6 | 7.1 / 26.2 | 17.9 / 52.7 (2) | 0.11 / 0.17 | 2274 | Apache-2.0 |
-| Hausa | `omniasr-ctc-300m` | 9.4 / 34.0 | 8.7 / 31.5 | 9.7 / 34.7 | 24.9 / 74.0 (2) | 0.05 / 0.07 | 1033 | Apache-2.0 |
-| Hausa | `omniasr-ctc-1b`, service cut | 10.7 / 30.6 | 9.9 / 27.3 | 11.0 / 30.8 | 17.9 / 52.7 (2) | 0.11 / 0.17 | 2085 | Apache-2.0 |
-| Hausa | `omniasr-ctc-300m`, service cut | 11.8 / 37.4 | 11.0 / 34.9 | 12.2 / 38.8 | 24.9 / 74.0 (2) | 0.06 / 0.07 | 844 | Apache-2.0 |
+| Hausa | `omniasr-ctc-1b`, 30 s windows (30 Nov) | 7.1 / 25.4 | 6.4 / 22.6 | 7.1 / 26.2 | 17.9 / 52.7 (2) | 0.11 / 0.17 | 2274 | Apache-2.0 |
+| Hausa | `omniasr-ctc-300m`, 30 s windows (30 Nov) | 9.4 / 34.0 | 8.7 / 31.5 | 9.7 / 34.7 | 24.9 / 74.0 (2) | 0.05 / 0.07 | 1033 | Apache-2.0 |
+| Hausa | `omniasr-ctc-1b` | 10.7 / 30.6 | 9.9 / 27.3 | 11.0 / 30.8 | 17.9 / 52.7 (2) | 0.11 / 0.17 | 2085 | Apache-2.0 |
+| Hausa | `omniasr-ctc-300m` | 11.8 / 37.4 | 11.0 / 34.9 | 12.2 / 38.8 | 24.9 / 74.0 (2) | 0.06 / 0.07 | 844 | Apache-2.0 |
 | Hausa | `whisper-large-v3` | 29.3 / 86.1 | 28.7 / 85.2 | 29.7 / 86.5 | 33.9 / 78.1 (2) | 1.22 / 2.62 | 3237 | Apache-2.0 |
 | Hausa | `whisper-large-v3-turbo` | 107.6 / 152.5 | 105.6 / 152.1 | 63.2 / 121.3 | 154.7 / 194.7 (2) | 0.68 / 0.88 | 1624 | MIT |
-| Yorùbá | `omniasr-ctc-1b`, service cut | 17.8 / 54.3 | 9.3 / 33.9 | 18.3 / 55.3 | 43.8 / 84.5 (3) | 0.09 / 0.22 | 2085 | Apache-2.0 |
-| Yorùbá | `omniasr-ctc-1b` | 17.9 / 54.2 | 9.3 / 34.1 | 18.0 / 54.8 | 43.8 / 84.5 (3) | 0.09 / 0.22 | 2274 | Apache-2.0 |
-| Yorùbá | `omniasr-ctc-300m` | 20.5 / 60.9 | 11.4 / 41.1 | 20.7 / 60.7 | 45.2 / 90.2 (3) | 0.04 / 0.10 | 1033 | Apache-2.0 |
-| Yorùbá | `omniasr-ctc-300m`, service cut | 20.7 / 61.0 | 11.5 / 41.0 | 20.9 / 60.8 | 45.2 / 90.2 (3) | 0.05 / 0.10 | 844 | Apache-2.0 |
+| Yorùbá | `omniasr-ctc-1b` | 17.8 / 54.3 | 9.3 / 33.9 | 18.3 / 55.3 | 43.8 / 84.5 (3) | 0.09 / 0.22 | 2085 | Apache-2.0 |
+| Yorùbá | `omniasr-ctc-1b`, 30 s windows (30 Nov) | 17.9 / 54.2 | 9.3 / 34.1 | 18.0 / 54.8 | 43.8 / 84.5 (3) | 0.09 / 0.22 | 2274 | Apache-2.0 |
+| Yorùbá | `omniasr-ctc-300m`, 30 s windows (30 Nov) | 20.5 / 60.9 | 11.4 / 41.1 | 20.7 / 60.7 | 45.2 / 90.2 (3) | 0.04 / 0.10 | 1033 | Apache-2.0 |
+| Yorùbá | `omniasr-ctc-300m` | 20.7 / 61.0 | 11.5 / 41.0 | 20.9 / 60.8 | 45.2 / 90.2 (3) | 0.05 / 0.10 | 844 | Apache-2.0 |
 | Yorùbá | `whisper-large-v3-turbo` | 47.6 / 105.2 | 33.3 / 91.1 | 62.5 / 110.5 | 150.8 / 227.2 (3) | 0.52 / 1.84 | 1624 | MIT |
 | Yorùbá | `whisper-large-v3` | 49.3 / 99.9 | 34.0 / 89.0 | 49.6 / 99.5 | 73.3 / 111.9 (3) | 1.15 / 4.86 | 3300 | Apache-2.0 |
-| Igbo | `omniasr-ctc-1b` | 14.1 / 45.0 | none | 14.7 / 46.2 | 30.0 / 74.2 (2) | 0.11 / 0.14 | 2274 | Apache-2.0 |
-| Igbo | `omniasr-ctc-1b`, service cut | 15.0 / 47.5 | none | 15.4 / 47.8 | 30.0 / 74.2 (2) | 0.10 / 0.14 | 2085 | Apache-2.0 |
-| Igbo | `omniasr-ctc-300m` | 15.8 / 51.3 | none | 16.8 / 52.8 | 33.7 / 80.0 (2) | 0.05 / 0.05 | 1033 | Apache-2.0 |
-| Igbo | `omniasr-ctc-300m`, service cut | 18.0 / 54.3 | none | 18.6 / 55.6 | 33.7 / 80.0 (2) | 0.06 / 0.05 | 844 | Apache-2.0 |
+| Igbo | `omniasr-ctc-1b`, 30 s windows (30 Nov) | 14.1 / 45.0 | none | 14.7 / 46.2 | 30.0 / 74.2 (2) | 0.11 / 0.14 | 2274 | Apache-2.0 |
+| Igbo | `omniasr-ctc-1b` | 15.0 / 47.5 | none | 15.4 / 47.8 | 30.0 / 74.2 (2) | 0.10 / 0.14 | 2085 | Apache-2.0 |
+| Igbo | `omniasr-ctc-300m`, 30 s windows (30 Nov) | 15.8 / 51.3 | none | 16.8 / 52.8 | 33.7 / 80.0 (2) | 0.05 / 0.05 | 1033 | Apache-2.0 |
+| Igbo | `omniasr-ctc-300m` | 18.0 / 54.3 | none | 18.6 / 55.6 | 33.7 / 80.0 (2) | 0.06 / 0.05 | 844 | Apache-2.0 |
 | Igbo | `whisper-large-v3` | 41.6 / 92.6 | none | 50.0 / 98.4 | 40.1 / 85.8 (2) | 1.53 / 2.13 | 3300 | Apache-2.0 |
 | Igbo | `whisper-large-v3-turbo` | 77.3 / 127.7 | none | 98.8 / 168.4 | 85.5 / 97.4 (2) | 0.65 / 0.43 | 1624 | MIT |

@@ -25,10 +25,10 @@ SECOND_FORMS = {
     "ha": ("folded_", "marks folded", normalise_folded),
 }
 TEAM_SOURCE = "testset"
-# results/<this folder>: a rerun of the CTC models with the cutting the service
-# uses since Dec 2026 (pieces of 15 s or less, cut at pauses). The main results
-# are the run of 30 Nov, with 30 s windows.
-SERVICE_CUT = "service-cut"
+# results/<this folder>: the CTC models on the public clips on 30 Nov 2026, with
+# 30 s windows. The main results use the cutting of the service (pieces of 15 s
+# or less, cut at pauses), which came on 2 Dec.
+OLD_WINDOWS = "windows-30s"
 WORST = 20
 
 
@@ -374,12 +374,12 @@ def build(results_dir: Path) -> str:
                 f"| `{result['model_key']}` | `{weight['repo_id']}` | `{weight['revision'][:12]}` |"
                 f" {result['model_licence']} | `{weight['file']}` | `{weight['sha256']}` |"
             )
-    out += ["", *choice_table(groups, load_results(results_dir / SERVICE_CUT))]
+    out += ["", *choice_table(groups, load_results(results_dir / OLD_WINDOWS))]
     return "\n".join(out)
 
 
 def choice_table(
-    groups: dict[tuple[str, str, str], list[dict]], service_cut: list[dict]
+    groups: dict[tuple[str, str, str], list[dict]], old_windows: list[dict]
 ) -> list[str]:
     """One row per language and model: what Tofa picks a provider from (prompt 12, step 5)."""
     lines = [
@@ -389,10 +389,8 @@ def choice_table(
         "marks folded for Hausa, no tone marks for Yorùbá. Time per clip is model time on FLEURS and on",
         "the team's clips, which run longer. The team's clips are two or three per language: a smoke test.",
         "",
-        "A row marked \"service cut\" is the same model on the same public clips, with the audio cut at",
-        "pauses into pieces of 15 s or less, as the service does today. Compare a new model with that",
-        "row. The other Omnilingual CTC rows come from the run of 30 Nov 2026, with 30 s windows on the",
-        "public clips. The CTC rows cut the team's clips as the service does.",
+        "The Omnilingual CTC rows cut the audio at pauses into pieces of 15 s or less, as the service does.",
+        "A row marked \"30 s windows (30 Nov)\" is the same model on the same public clips before that change.",
         "",
         "| Language | Model | FLEURS clean, CER / WER % | Second form, CER / WER % | FLEURS Opus, CER / WER % | Team clips, CER / WER % (n) | s per clip, FLEURS / team | Peak VRAM, MB | Licence |",
         "| --- | --- | --- | --- | --- | --- | --- | ---: | --- |",
@@ -417,7 +415,7 @@ def choice_table(
 
         recut = {
             (r["model_key"], r["variant"]): r
-            for r in service_cut
+            for r in old_windows
             if r["language"] == language and r["source"] == "fleurs"
         }
         rows = [(r, False) for r in groups.get((language, "fleurs", "clean"), [])]
@@ -425,7 +423,7 @@ def choice_table(
         for result, is_recut in sorted(rows, key=lambda item: score(item[0])["cer"].value):
             key = result["model_key"]
             opus = recut.get((key, "opus24")) if is_recut else find("fleurs", "opus24", key)
-            label = f"`{key}`" + (", service cut" if is_recut else "")
+            label = f"`{key}`" + (", 30 s windows (30 Nov)" if is_recut else "")
             team = find(TEAM_SOURCE, "clean", key)
             second = both(result, second=True) if language in SECOND_FORMS else "none"
             count = f" ({len(team['clips'])})" if team else ""

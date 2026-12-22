@@ -59,11 +59,10 @@ def parse_args(argv: list[str] | None = None) -> argparse.Namespace:
     )
     parser.add_argument("--limit", type=int, help="score the first N clips only (smoke test)")
     parser.add_argument(
-        "--set",
-        dest="result_set",
-        choices=(report.SERVICE_CUT,),
-        help="write to results/<set>/ and leave the main results alone. service-cut: the CTC models "
-        "with the cutting the service uses today; section 8 of RESULTS.md shows both",
+        "--window-seconds",
+        type=int,
+        help="cut the audio into pieces of this length at most, in place of the model's own setting, "
+        "and write to results/window-<N>s/. The main results and RESULTS.md stay as they are",
     )
     parser.add_argument("--sources", help="comma-separated: fleurs, pidgin1, testset (default: all)")
     parser.add_argument(
@@ -153,7 +152,7 @@ def result_path(model: str, source: str, language: str, variant: str) -> Path:
 def raw_dir() -> Path:
     """Transcripts with their reference sentences: in the cache, never in git."""
     folder = corpora.cache_dir() / ("raw-smoke" if RESULTS_DIR.name == "smoke" else "raw")
-    if RESULTS_DIR.name == report.SERVICE_CUT:
+    if RESULTS_DIR.name.startswith("window-"):
         folder = folder / RESULTS_DIR.name
     folder.mkdir(parents=True, exist_ok=True)
     return folder
@@ -216,6 +215,8 @@ def score_model(key: str, jobs: list[tuple[str, str, str]], sources, args) -> No
         torch.cuda.empty_cache()
         torch.cuda.reset_peak_memory_stats()
     adapter = create(key, device=args.device, half=not args.full_precision)
+    if args.window_seconds:
+        adapter.window_seconds = args.window_seconds
     spec = adapter.spec
     print(f"[{key}] loading {spec.repo_id}@{spec.revision[:8]}", flush=True)
     adapter.load()
@@ -290,8 +291,8 @@ def score_model(key: str, jobs: list[tuple[str, str, str]], sources, args) -> No
 def main(argv: list[str] | None = None) -> int:
     args = parse_args(argv)
     global RESULTS_DIR
-    if args.result_set:
-        RESULTS_DIR = HERE / "results" / args.result_set
+    if args.window_seconds:
+        RESULTS_DIR = HERE / "results" / f"window-{args.window_seconds}s"
     if args.limit:
         # A smoke run writes beside the evidence, never into it.
         RESULTS_DIR = HERE / "smoke"
@@ -362,8 +363,9 @@ def main(argv: list[str] | None = None) -> int:
     if args.limit:
         print(f"smoke run: results in {RESULTS_DIR}, RESULTS.md untouched")
         return 0
-    # The report always starts from the main results, whichever set this run wrote.
-    RESULTS_DIR = HERE / "results"
+    if args.window_seconds:
+        print(f"results in {RESULTS_DIR}, RESULTS.md untouched")
+        return 0
     text = report.build(RESULTS_DIR)
     with (HERE / "RESULTS.md").open("w", encoding="utf-8", newline="\n") as handle:
         handle.write(text)
