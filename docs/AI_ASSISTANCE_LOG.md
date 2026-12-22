@@ -568,3 +568,18 @@ The hackathon code of conduct asks each team to disclose AI-tool assistance: whi
 - Not done or not verified: no LLM variant has been loaded or scored (the download waits for Tofa's yes), so its adapter has never run. The claims in the three rows of excluded models were read on their cards, not measured. Step 2 (Azure) and step 5 have not started. No native speaker has checked the references.
 - Checks for Tofa by hand: read the diff; decide on the download; read section 8 of `RESULTS.md`.
 - Sign-off: PENDING
+
+### 2026-12-22: prompt 12, step 1 (LLM 1B), the pause-cut sweep, and the document corrections
+- Asked for by Tofa. Tool: Claude Code (Opus 5.6). Branch: `chore/12-speech-lift`. Nothing pushed.
+- AI wrote: the corrections to `docs/MODEL_CARD.md`, this log and `eval/bakeoff/RESULTS.md` (commit a07ff5b); `--window-seconds` in `eval/bakeoff/run.py`; the updates to `eval/bakeoff/CANDIDATES.md` and its README; result files for the LLM 1B model and for the sweep. The service's settings and `registry.py` are unchanged.
+- Human wrote or decided: Tofa approved the 9.1 GB download, read and approved the three corrections as a diff, and asked for the sweep. Tofa picks the model and the cut.
+- Checks run by the tool:
+  - Weight file SHA-256 `9dd460ff...` equals the hub's. A smoke run on nine clips came first.
+  - LLM 1B against the CTC 1B model in the service, WER, 100 public clips per language, clean: Hausa 34.0% against 30.6%, Yorùbá 51.9% against 54.3%, Igbo 35.1% against 47.5%. A paired bootstrap separates the two on WER for Igbo only; on CER the CTC model is better for Hausa and Yorùbá. On the team's seven clips the LLM has fewer errors on every clip: Hausa 29.0% against 52.7%, Yorùbá 63.4% against 84.5%, Igbo 45.8% against 74.2%.
+  - LLM 1B on the laptop GPU: 4.6 GB of VRAM, about 2 s per public clip and 5 to 9 s per team clip; the CTC model needs 2.1 GB and about 0.1 to 0.2 s.
+  - Pause cut at 15, 20 and 25 s, CTC 1B, WER on clean public clips: Hausa 30.6, 28.9, 27.8; Yorùbá 54.3, 54.5, 54.0; Igbo 47.5, 45.9, 45.0. On the team's clips: Hausa 52.7, 59.2, 56.8; Yorùbá 84.5, 87.5, 91.2; Igbo 74.2, 77.4, 74.2. At 25 s one Yorùbá clip of 24 s came out with every word wrong. The 15 s rerun gives the stored edit counts exactly.
+  - `ruff check services/ai eval` passed; `pytest eval/bakeoff/tests eval/tests`: 52 passed.
+- Step 2 (Azure LLM Speech): Tofa approved one Speech resource in West Europe. Azure refused it: the region takes no new customers. Nothing was created and no clip was sent.
+- Not done or not verified: the LLM model has not run on a CPU or beside the other models of the service. The team's clips are seven, with references no native speaker has checked. English and Pidgin rows of the CTC models still come from the run of 30 Nov.
+- Checks for Tofa by hand: pick a model per language from section 8 of `RESULTS.md`, and a cut.
+- Sign-off: PENDING

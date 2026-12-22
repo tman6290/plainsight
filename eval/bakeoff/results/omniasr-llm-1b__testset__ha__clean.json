@@ -1,0 +1,65 @@
+{
+ "schema_version": 1,
+ "model_key": "omniasr-llm-1b",
+ "model_id": "hf-audio/omniasr-llm-1b-v2",
+ "model_version": "c1cfc34cf1a37a0e984299d5f079cced85daea57",
+ "model_family": "speech-llm",
+ "model_licence": "Apache-2.0",
+ "licence_status": "clear",
+ "model_note": "Meta Omnilingual ASR, LLM decoder, 2.3B parameters. Language named in the prompt.",
+ "weights": [
+  {
+   "repo_id": "hf-audio/omniasr-llm-1b-v2",
+   "revision": "c1cfc34cf1a37a0e984299d5f079cced85daea57",
+   "file": "model.safetensors",
+   "bytes": 9146359576,
+   "sha256": "9dd460ffda471d7bd2752feab20931e7c0d92887a3db372005bb28fbbd14e02d"
+  }
+ ],
+ "source": "testset",
+ "language": "ha",
+ "variant": "clean",
+ "decode_language": "hau_Latn",
+ "decoding": "greedy, 15 s windows cut at pauses",
+ "device": "cuda",
+ "gpu": "NVIDIA GeForce RTX 5070 Laptop GPU",
+ "precision": "float16",
+ "load_seconds": 13.36,
+ "peak_vram_mb": 4594,
+ "peak_vram_reserved_mb": 5112,
+ "limit": null,
+ "seed": 20261130,
+ "versions": {
+  "python": "3.15.0",
+  "torch": "2.14.1+cu130",
+  "transformers": "5.24.1"
+ },
+ "clips": [
+  {
+   "clip_id": "ha-001",
+   "audio_seconds": 30.699,
+   "seconds": 4.9174,
+   "char_edits": 23,
+   "char_ref": 327,
+   "word_edits": 13,
+   "word_ref": 81,
+   "folded_char_edits": 21,
+   "folded_char_ref": 325,
+   "folded_word_edits": 11,
+   "folded_word_ref": 81
+  },
+  {
+   "clip_id": "ha-002",
+   "audio_seconds": 33.195,
+   "seconds": 5.102,
+   "char_edits": 54,
+   "char_ref": 331,
+   "word_edits": 36,
+   "word_ref": 88,
+   "folded_char_edits": 48,
+   "folded_char_ref": 331,
+   "folded_word_edits": 31,
+   "folded_word_ref": 88
+  }
+ ]
+}

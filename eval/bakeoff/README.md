@@ -37,6 +37,7 @@ On Linux or macOS the interpreter sits at `eval/.venv/bin/python`.
 - `--rescore` rebuilds `results/*.json` from the cached transcripts after a change to `normalise.py`.
 - A second run skips finished work. `--force` redoes it. `--report-only` rebuilds `RESULTS.md` from the stored results.
 - `--testset <folder>` names the folder that holds the team's full `manifest.csv` and `audio/`. The public manifest withholds the reference transcripts; a row without one is skipped, never scored. The transcripts stay in the cache folder and `results/*.json` holds counts only.
+- `--window-seconds 20` cuts the audio into pieces of 20 s at most, in place of the model's own setting, and writes to `results/window-20s/`. The main results and `RESULTS.md` stay as they are. `results/windows-30s/` holds the run of 30 Nov, before the service cut at pauses.
 - `--limit 3 --models whisper-large-v3-turbo` is a smoke test. It writes to `smoke/` and leaves the evidence alone.
 
 ## Tests
