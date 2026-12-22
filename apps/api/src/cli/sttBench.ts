@@ -1,5 +1,5 @@
-import { existsSync, readdirSync, readFileSync } from "node:fs";
-import { extname, join, resolve } from "node:path";
+import { existsSync, readdirSync, readFileSync, writeFileSync } from "node:fs";
+import { basename, extname, join, resolve } from "node:path";
 import { LANGUAGE_CODES, type LanguageCode } from "@plainsight/shared";
 import { loadEnvFile, REPO_ROOT } from "../config.js";
 import { silentLogger } from "../log.js";
@@ -27,6 +27,7 @@ import type { TranscriptionProvider } from "../services/stt/types.js";
 //
 //   npm run stt:bench
 //   npm run stt:bench -- --clips path/to/clips
+//   npm run stt:bench -- --counts counts.json   edit counts per clip, no text
 //
 // Layout (eval/stt-bench/README.md): one folder per language code, and beside
 // each recording a .txt file of the same name with the reference transcript.
@@ -177,6 +178,8 @@ const tallyFor = (provider: string, row: string): Tally => {
   }
   return tally;
 };
+// Only for --counts: one row per provider, clip and score, for error margins.
+const perClip: Array<Record<string, string | number>> = [];
 const failures = new Map<string, number>();
 const skipped = new Map<string, number>();
 const count = (map: Map<string, number>, key: string): void => {
@@ -228,6 +231,14 @@ for (const provider of providers) {
       tally.charEdits += counts.charEdits;
       tally.charRef += counts.charRef;
       tally.ms += ms;
+      if (row !== "all")
+        perClip.push({
+          provider: provider.name,
+          clip: basename(clip.audioPath, extname(clip.audioPath)),
+          row,
+          ...counts,
+          ms,
+        });
     }
   }
 }
@@ -287,6 +298,13 @@ if ([...failures.keys()].some((key) => key.includes("ai_unreachable")))
   console.log(
     `The model service did not answer at ${aiServiceUrl}. Start it with: npm run dev:ai`,
   );
+
+const countsFile = flag("--counts");
+if (countsFile) {
+  const target = resolve(process.env["INIT_CWD"] ?? process.cwd(), countsFile);
+  writeFileSync(target, `${JSON.stringify(perClip, null, 1)}\n`);
+  console.log("Edit counts per clip written, with clip names and no text.");
+}
 
 const scored = [...tallies.values()].some((tally) => tally.clips > 0);
 process.exit(scored ? 0 : 1);

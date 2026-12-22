@@ -583,3 +583,20 @@ The hackathon code of conduct asks each team to disclose AI-tool assistance: whi
 - Not done or not verified: the LLM model has not run on a CPU or beside the other models of the service. The team's clips are seven, with references no native speaker has checked. English and Pidgin rows of the CTC models still come from the run of 30 Nov.
 - Checks for Tofa by hand: pick a model per language from section 8 of `RESULTS.md`, and a cut.
 - Sign-off: PENDING
+
+### 2026-12-22: prompt 12, step 2 (Azure LLM Speech), and how LLM 1B fits the machines
+- Asked for by Tofa. Tool: Claude Code (Opus 5.6). Branch: `chore/12-speech-lift`. Nothing pushed.
+- AI wrote: `--counts` in `apps/api/src/cli/sttBench.ts` (edit counts per clip, no text), `eval/stt-bench/results/`, and the notes on the first live Azure run. The measuring scripts for the fit were throwaway and are not in the repository. `registry.py` and the service are unchanged.
+- Human wrote or decided: Tofa picked LLM 1B for Hausa, Yorùbá and Igbo and a cut of 15 s, with no switch yet, and approved the Speech resource in North Europe after West Europe refused it.
+- Azure LLM Speech, 300 public FLEURS clips as WebM/Opus, one run after a probe of three clips: WER Hausa 31.9%, Yorùbá 83.4% (40.5% without tone marks), Igbo 54.7% on 99 clips (one call failed, HTTP 500). A paired bootstrap puts it behind both local 1B models on Yorùbá and Igbo and level with them on Hausa WER. About US$0.52 at list price. The resource was deleted and is gone from the resource group. A purge of Azure's hidden 48-hour copy was refused: the account lacks that right.
+- LLM 1B on the CPU, GPU hidden, 4 threads, three clips per language: 25 to 55 s per clip, 34.8 s on average, 2.2 times the length of the audio; peak memory 10.4 GB. The same clips: CTC 1B 13.7 s and 5.4 GB, CTC 300M 4.3 s and 3.0 GB. In bfloat16 LLM 1B took 137 and 319 s on two clips and was stopped: this processor has no instructions for that format.
+- LLM 1B in the service on the 8 GB card, measured through the service's own pipeline parts with five short clips and two recordings of 119 s. Peak is the whole card's memory in use:
+  - Today, CTC 1B: 7.4 GB. A 119 s recording takes 5 s to transcribe.
+  - Load on demand (LLM 1B and the translator wait in RAM and take turns on the card): 6.8 GB, 18 s, 0.16 s per swap. 18 of 18 transcripts equal the stored full-precision ones. The process holds 10.7 GB of RAM.
+  - LLM 1B in 4-bit: 7.3 GB, 24 to 27 s. WER on 25 clips per language is within noise of full precision. In 8-bit: 7.2 GB at rest, 8 to 9 s for a clip of 15 s; stopped at 180 s before the long recordings ended.
+  - M2M100 418M in place of MADLAD-400: 7.7 GB, 18 s, but both long recordings came back as looped translations, and its chrF++ on Hausa is 28 against 52 (`eval/translation/RESULTS.md`).
+  - Everything loaded at full size: 8.8 GB, more than the card. Windows moved the excess to RAM and each step slowed 3 to 4 times; stopped at 180 s.
+- Checks run by the tool: `tsc`, ESLint and Prettier on the changed files; the benchmark itself, live.
+- Not done or not verified: load on demand is a measurement, not service code yet. Nothing ran on the Azure machine. The CPU figures come from a laptop processor, which is likely faster per thread than the machine's.
+- Checks for Tofa by hand: decide how LLM 1B enters the service.
+- Sign-off: PENDING

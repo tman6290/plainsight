@@ -4,8 +4,9 @@ import type { TranscriptionProvider } from "./types.js";
 
 // Azure LLM Speech: the fast transcription API with `enhancedMode` on.
 // Written from Microsoft's documentation as read on 4 Dec 2026
-// (learn.microsoft.com/azure/ai-services/speech-service/llm-speech). No live
-// call has been made: the team has no key yet, and the tests mock the HTTP call.
+// (learn.microsoft.com/azure/ai-services/speech-service/llm-speech). First
+// live run: 22 Dec 2026, 300 public clips (eval/stt-bench/README.md). The tests
+// mock the HTTP call.
 //
 // Off by default. It runs only when AZURE_SPEECH_KEY and AZURE_SPEECH_ENDPOINT
 // are both set and STT_PROVIDER (or a language override) names it. When it

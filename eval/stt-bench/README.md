@@ -33,6 +33,7 @@ From the repo root, in PowerShell or bash:
 npm run dev:ai       # in a second terminal: the model service, for the local provider
 npm run stt:bench
 npm run stt:bench -- --clips path/to/another/folder
+npm run stt:bench -- --counts counts.json   # also save edit counts per clip: clip names, no text
 ```
 
 Needs no database and no running API.
@@ -67,4 +68,4 @@ This is the run of 6 Dec 2026: the team's first eight clips, local models, GPU m
 - Digits count as written: "5" and "five" are different words.
 - In the main Hausa row, hooked letters count as written. A reference typed without them is scored against a model that writes them, and the other way round. The marks-folded row shows how much of the error that is.
 - A reference that no native speaker has checked puts its own errors into the score.
-- The benchmark has run against the local provider only. No live Azure call has been made.
+- Azure LLM Speech ran once, on 22 Dec 2026: the 300 public FLEURS clips of the bake-off as WebM/Opus, from a test resource in North Europe that was deleted the same day. WER: Hausa 31.9%, Yorùbá 83.4% (40.5% with tone marks removed), Igbo 54.7% (99 clips; one call failed with a server error). Mean call: 0.8 to 1.6 s. `results/azure-fleurs-opus-2026-12-22.json` holds the edit counts per clip. None of the team's clips went to Azure.
