@@ -11,7 +11,7 @@ Prepared on Mon 14 Dec 2026 by Claude Code for Tofa; deployment rows updated 18 
 | Track | Track 5: Election Observation and Citizen Accountability (problem statements 5A, 5B, 5C and 5E) |
 | Project name | Plain Sight |
 | Repository URL | https://github.com/tman6290/plainsight (private until Tofa sets it to public; check the link in a signed-out browser before submitting) |
-| Deployment URL | https://plainsight-observer.southafricanorth.cloudapp.azure.com (observer app) and https://plainsight-dashboard.southafricanorth.cloudapp.azure.com (dashboard), once `npm run azure -- status` passes (`deploy/azure/README.md`). If the form takes one URL, give the dashboard's and put the observer app's in the description. If the deployment is not live when the form opens, use the fallback sentence below. |
+| Deployment URL | https://plainsight-observer.southafricanorth.cloudapp.azure.com (observer app) and https://plainsight-dashboard.southafricanorth.cloudapp.azure.com (dashboard). Live since 22 Dec 2026; run `npm run azure -- status` before submitting. If the form takes one URL, give the dashboard's and put the observer app's in the description. If the deployment is not live when the form opens, use the fallback sentence below. |
 | Demo sign-in for judges | Dashboard user name `demo-admin`; password from `npm run azure -- password`. Only in the form, never in the repository. A judge creates an invite on "Invites and devices" and opens its link on a phone. |
 | Demo video (3 minutes) | https://github.com/tman6290/plainsight/blob/main/docs/demo/plainsight-demo.mp4 (2 min 24 s). Replace with a YouTube link if the form rejects GitHub files. |
 | Licence | Apache-2.0 for the code (`LICENSE`, `NOTICE`). The organisers' starter data is CC BY 4.0. |
