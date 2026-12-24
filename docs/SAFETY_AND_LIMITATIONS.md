@@ -32,7 +32,7 @@ Likelihood and impact assume a pilot run by one observer group, with the safegua
 | An unverified accusation against a named person leaves the system | The named person | Low | High | The tool publishes nothing. Exports hold reviewed reports only and mask names by default; an unmasked export is admin-only and logged. | Masking misses a name with no title before it (`eval/results/masking.json`). What happens to an export after download is the observer group's decision. |
 | Misuse by bad actors: false reports, a stolen phone, a stolen coordinator password | Observers, officials, the observer group's credibility | Medium | High | Invite-only enrolment, device signatures, revocation, sign-in locks, role checks, an audit log of each action. | A signature proves origin, not truth. No second factor for coordinators. An admin could enrol a phone of their own. |
 | Adversarial manipulation: instructions hidden in a report, a crafted audio file | The coordinator, the queue's order | Medium | Medium | The triage model counts words and writes no text; outputs come from a fixed list; injection strings changed nothing in tests (`eval/results/robustness_text.json`); media limits and a locked-down decoder. | Word choice can tilt a word-counting model. No outside security test. |
-| Over-reliance by users | Everyone the reports concern | Medium | High | Labels ("Machine translation", "Needs manual review"), confidence shown, the reason line, corroboration shown as a hint only. | No coordinator has used the desk under time pressure yet. |
+| Over-reliance by users | Everyone the reports concern | Medium | High | Labels ("Machine translation", "Needs manual review"), confidence shown, the reason line, corroboration shown as a hint only. | No coordinator has used the desk under time pressure, and none will before the submission (section 5). |
 | Tampering by an insider with database access | Observers, and anyone relying on the evidence | Low | High | Signed payloads, a hash-chained log, receipts on phones, signed checkpoints, a tamper check on a schedule. The API's own database login cannot change the audit log, delete a report or edit a report's signed fields. | Detection, not prevention. A rewrite before the first checkpoint leaves the server goes unseen. |
 
 ## 3. Privacy and data protection
@@ -62,27 +62,27 @@ Likelihood and impact assume a pilot run by one observer group, with the safegua
 
 ### Language and AI
 
-- Accuracy differs by language. On the team's own test set the reading is a first one only: seven recorded clips, two or three per language, in Hausa, Yorùbá and Igbo, with references that no native speaker has checked (measured 14 Dec 2026). Yorùbá is the weakest language for speech. Every other speech number comes from public read speech (`docs/EVALUATION_REPORT.md`).
+- Accuracy differs by language. On the team's own test set the reading is a first one only: seven recorded clips, two or three per language, in Hausa, Yorùbá and Igbo, with references that no native speaker has checked (measured 14 Dec 2026). More clips, a native speaker's check and a second labeller: Not run. The team had no participants and recruits none before submission. A wrong reference or label moves a score either way, the intervals stay wide, and Pidgin and English have no score on the team's own recordings. Yorùbá is the weakest language for speech. Every other speech number comes from public read speech (`docs/EVALUATION_REPORT.md`).
 - Natural speech is far harder than public read speech. On the team's first eight clips (6 Dec 2026), word error rate per clip ran from 47% to 95%; Hausa was the best, Yorùbá and Igbo the worst (`docs/MODEL_CARD.md`, "First run on the team's clips").
 - The transcript of a voice report has no punctuation, joins words and spells by ear. A coordinator who reads the language can often follow it. The translator cannot.
 - Machine translation is uneven. On public test sentences (chrF++ out of 100, typed text then speech): Hausa 51 and 39, Igbo 47 and 29, Yorùbá 31 and 24 (rerun on 6 Dec 2026 after the change to the translator; before it, 54 and 41, 50 and 28, 31 and 23). The dashboard labels each translation and keeps the original text and audio beside it. A coordinator who does not read the language must not act on a Yorùbá translation, or on an Igbo translation of a voice report, alone. On a machine with no GPU, such as the hosted demo, the fallback translator is far weaker in all three.
 - A passing translation can still hold an invented sentence: one of the two Hausa clips of 6 Dec ends in one. A translation of a voice report is a hint, never a record.
 - The translator withholds an output that is 40% or more source words, or that loops. A report that mixes much English into Hausa, Yorùbá or Igbo is therefore more likely to have its translation withheld. The loop check can also reject a sound translation in which the speaker repeats one phrase.
 - Nigerian Pidgin is not translated. The triage model reads it as it stands.
-- The triage model counts words. It suggests a category from a fixed list and a typical severity for that category, and stays silent when unsure: at the starting threshold it gave no suggestion for four in five synthetic test reports. It was trained and checked on synthetic text only, and it abstains on natural speech far more often.
+- The triage model counts words. It suggests a category from a fixed list and a typical severity for that category, and stays silent when unsure: at the starting threshold it gave no suggestion for four in five synthetic test reports. It was trained and checked on synthetic text only, and it abstains on natural speech far more often. A native speaker's review of its synthetic Pidgin lines: Not run. The team had no participants and recruits none before submission.
 - The AI's reason line is a fixed sentence per category. It does not explain which words led to the suggestion.
 - With no language chosen, the service can tell Hausa, Yorùbá and English apart, and cannot recognise Igbo or Pidgin.
 - A clip of silence gets no transcript. A clip of noise can get a few invented words from the speech model; the triage model then gives no suggestion. Noise and a low bitrate both raised the speech error rate in every language on public clips (`eval/results/robustness_audio.json`).
 - The demo data is filed by a throwaway device that the demo admin enrolled for itself. Its sentences come from the organisers' synthetic set, which the triage model trained on, so its suggestions on them show the flow and say nothing about accuracy.
 - A report filed while the model service cannot be reached waits and is processed once the service answers. Nothing on the dashboard says the service is down; the report reads "With the AI" until then. A report the service fails on three times ends as "The AI check failed", and the coordinator categorises it by hand.
-- Each model runs on the operator's own machine. One optional exception exists and is off by default: an operator who sets `AZURE_SPEECH_KEY`, `AZURE_SPEECH_ENDPOINT` and `STT_PROVIDER=azure` (or a language override) sends each Hausa, Yorùbá, Igbo or English recording to Microsoft's Azure LLM Speech service. The recording then leaves Nigeria for a European region, because the service has no African region. Only the audio and a language code go; no report id, device id or polling unit. Pidgin never goes. Microsoft's documentation, read on 4 Dec 2026, says the call stores no audio or transcript after it answers. The team has no key, so this path has never run against Azure: its tests mock the HTTP call.
+- Each model runs on the operator's own machine. One optional exception exists and is off by default: an operator who sets `AZURE_SPEECH_KEY`, `AZURE_SPEECH_ENDPOINT` and `STT_PROVIDER=azure` (or a language override) sends each Hausa, Yorùbá, Igbo or English recording to Microsoft's Azure LLM Speech service. The recording then leaves Nigeria for a European region, because the service has no African region. Only the audio and a language code go; no report id, device id or polling unit. Pidgin never goes. Microsoft's documentation, read on 4 Dec 2026, says the call stores no audio or transcript after it answers. This path ran against Azure once, on 22 Dec 2026, with public clips only, from a test resource in North Europe that was deleted the same day. No deployment uses it.
 
 ### Review and exports
 
 - The software decides nothing. The queue ranks, the rule links and the AI suggests; a coordinator confirms, corrects, merges or rejects each report. The one action no person triggers is audio deletion, and it runs only on a report a person has already reviewed.
 - A link between two reports is a hint to look. Two reports that agree prove nothing by themselves; several observers can be wrong together, and one observer could file twice.
 - The rule links reports only once both have a category. A report the AI gave no suggestion for links to nothing until a coordinator categorises it.
-- Name masking catches a name that follows a title (Alhaji, Chief, Mr, Hon, Mallam, Oga and others, 79 in all) or a phrase such as "named" or "called". It misses a bare name ("Musa told voters to leave"), a name written in lower case, and a name the speech model misspelt. It masks only the English text. Read an export before sharing it.
+- Name masking catches a name that follows a title (Alhaji, Chief, Mr, Hon, Mallam, Oga and others, 79 in all) or a phrase such as "named" or "called". It misses a bare name ("Musa told voters to leave"), a name written in lower case, and a name the speech model misspelt. It masks only the English text. Read an export before sharing it. The masking scores come from invented names. A native speaker's check of those names: Not run. The team had no participants and recruits none before submission. So nobody has confirmed that they are typical, or that no pair matches a known person.
 - The tool publishes nothing. An export is a file a coordinator downloads; what happens to it next is the observer group's decision.
 - An unmasked export can name people. Only an admin can make one, and the log records that it was made.
 - A coordinator sees report text unmasked on the review desk, because the review needs it.
@@ -100,7 +100,8 @@ Likelihood and impact assume a pilot run by one observer group, with the safegua
 - Background sending needs a browser with Background Sync (Chrome on Android). On an iPhone the queue sends only while the app is open, and an outcome arrives only when the app is open and online.
 - A report waiting to send sits on the phone in full, text and audio, until the server confirms it. A seized phone shows those reports. After confirmation the phone keeps the status and the server's answer only.
 - A report the server refused stays on the phone, marked "Not sent", until the observer acts.
-- The observer app's interface is in English only.
+- The observer app's interface is in English only. A native speaker's review of the language labels it shows: Not run. The team had no participants and recruits none before submission. A label may read wrongly to the people it is for.
+- Usability sessions with observers and timed sessions with coordinators: Not run. The team had no participants and recruits none before submission. Nobody knows how long a report takes to file, how complete it comes in, or whether the AI's suggestion helps or misleads a coordinator in a hurry.
 - The team tested on one iPhone, and ran the offline queue, receipts and review desk in desktop browsers and phone-sized browser windows. No accredited observer has used the prototype in the field.
 
 ### Accounts and access
@@ -119,7 +120,7 @@ Likelihood and impact assume a pilot run by one observer group, with the safegua
 
 - No independent security review and no load test.
 - `pip-audit` on 2 Dec 2026 reported the build tool `setuptools` in the development Python environment and could not audit the GPU build of PyTorch (`docs/SECURITY.md`, section 14). `npm audit` on 18 Dec 2026: no advisory in a production dependency, one low advisory in a development dependency (`minimatch`).
-- A CI workflow that runs the tests, the audits and a secrets scan on each push is written and has not yet run. Until it has, they run by hand.
+- A CI workflow that runs the tests, the audits and a secrets scan on each push is written, and nobody has recorded a result from it. Until someone does, count only the runs made by hand.
 - The GPU container setup builds and has not been run end to end. The hosted demo runs the CPU models.
 - The dashboard's session cookie is marked `Secure`. Chrome, Edge and Firefox accept it on `http://localhost`; Safari does not, so the dashboard on a laptop needs one of the first three.
 - AI tools wrote most of the code. `docs/AI_ASSISTANCE_LOG.md` records each piece of work with the checks run, and marks which entries a person has signed off.
@@ -131,10 +132,23 @@ Before any pilot:
 - Written authorisation from the observer group running it, and no contact with any electoral system.
 - An independent security review.
 - A data-protection review under the NDPA 2023: lawful basis, consent wording and the data controller.
-- Native-speaker review of each language's labels and of sample transcripts and translations.
-- A test set large enough per language to narrow the intervals, with field recordings from accredited observers on their own phones and networks.
-- Coordinators timing real queues, to measure over-reliance and time per report.
 - A partner observer group's sign-off on the category list.
+
+The team also planned the checks below, and each needs people. Status of every one on 24 Dec 2026, final for the submission: Not run. The team had no participants and recruits none before submission. The harness for them is in the repository (`eval/README.md`).
+
+| What a pilot would need | Why the numbers need it |
+| --- | --- |
+| Usability sessions with observers, some with low literacy or a disability | Time to file, completeness and ease of use are unknown. |
+| Coordinators timing real queues, with and without the AI suggestion | Time saved, agreement with the AI and over-reliance are unknown. |
+| A native speaker's review of each reference transcript and translation in the test set | Speech and translation scores rest on unchecked references. |
+| Native speakers' ratings of the machine translations (adequacy, 1 to 5) | chrF++ compares strings. It does not say whether the meaning survived. |
+| A native speaker's review of the synthetic Pidgin lines | The triage model trained on them, and the party-swap, robustness and masking tests use them. |
+| A native speaker's review of the language labels, and of any translated interface text | The app shows the labels as the team wrote them. |
+| A second labeller for category and severity, working apart from the first | Each row has one labeller, an AI tool, so label error and disagreement are unknown. |
+| More clips: 25 or more per language, Pidgin and English included, recorded in the field by accredited observers on their own phones and networks | Two or three clips per language give a smoke test. Pidgin and English have none. |
+| Test-set reports that name a fictional party or person, with the names marked by hand | The party-swap and masking scores come from synthetic text only. |
+| A native speaker's check of the invented names in the masking data | Nobody has confirmed that they are typical, or that no pair matches a known person. |
+| A person outside the team setting up the stack from the README alone | Only the team's tools have done it (`docs/fresh-clone-test.md`). |
 
 ## 6. Statement
 "This prototype is not approved for operational electoral deployment." Signed: Tofarati Farinu, 14 Dec 2026

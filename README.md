@@ -32,7 +32,7 @@ Track 5 brief, problem statements 5A, 5B, 5C and 5E. Full statement: `docs/PROBL
 - Video (2 minutes 24 seconds): [docs/demo/plainsight-demo.mp4](docs/demo/plainsight-demo.mp4), 11.7 MB. Synthetic data only. The narration and the Hausa report voice are AI-generated (see `docs/AI_ASSISTANCE_LOG.md`, 14 Dec).
 - Hosted demo, live since 22 Dec 2026 on the hackathon's Azure (`deploy/azure` holds the runbook): the dashboard is https://plainsight-dashboard.southafricanorth.cloudapp.azure.com and the observer app is https://plainsight-observer.southafricanorth.cloudapp.azure.com. Synthetic data only.
 - How a judge gets in: sign in to the dashboard with the demo account from the submission form, open "Invites and devices", create an invite and open its link on a phone. Each link works once, on one phone, for 7 days.
-- History: the public repository holds the prototype as submitted, in one commit. `docs/AI_ASSISTANCE_LOG.md` carries the record of the work, task by task.
+- History: the repository's history starts with the prototype as it stood on 14 Dec 2026, in one commit. Later work follows commit by commit. `docs/AI_ASSISTANCE_LOG.md` carries the record of the work, task by task, from 28 Nov.
 - The two moments the demo shows: a report filed in airplane mode reaches the dashboard once the network returns; and a report edited in the database is flagged while the observer's receipt proves the original (`docs/demo/moment-2.md`).
 
 Screens from the Docker setup below, with synthetic data:
@@ -129,7 +129,7 @@ Then sign in at `http://localhost:5174`, open "Invites and devices", create an i
 
 The model service needs a Python environment with PyTorch (`eval/bakeoff/README.md` has the setup; about 7.4 GB of GPU memory in GPU mode). Start it with `npm run dev:ai`. Without it, reports are stored, signed and reviewable, and carry no AI suggestion.
 
-Transcription sits behind a provider setting. With nothing set, each recording goes to the model service on this machine (`STT_PROVIDER=local`). `STT_PROVIDER`, or `STT_PROVIDER_HA`, `_YO`, `_IG`, `_PCM` or `_EN` for one language, names another provider. One other provider exists: `azure` (Azure LLM Speech). It is off by default, needs `AZURE_SPEECH_KEY` and `AZURE_SPEECH_ENDPOINT`, never gets Pidgin, and sends the recording to a Microsoft region in Europe. A clip Azure fails on goes to the local provider. No live Azure call has been made: the team has no key, and the tests mock the HTTP call. `npm run stt:bench` compares the configured providers on your own clips (`eval/stt-bench/README.md`).
+Transcription sits behind a provider setting. With nothing set, each recording goes to the model service on this machine (`STT_PROVIDER=local`). `STT_PROVIDER`, or `STT_PROVIDER_HA`, `_YO`, `_IG`, `_PCM` or `_EN` for one language, names another provider. One other provider exists: `azure` (Azure LLM Speech). It is off by default, needs `AZURE_SPEECH_KEY` and `AZURE_SPEECH_ENDPOINT`, never gets Pidgin, and sends the recording to a Microsoft region in Europe. A clip Azure fails on goes to the local provider. It ran live once, as a test on 22 Dec 2026 with public clips only, from a resource that was deleted the same day; no deployment uses it, and the tests mock the HTTP call. `npm run stt:bench` compares the configured providers on your own clips (`eval/stt-bench/README.md`).
 
 The offline shell needs the production build: `npm run build -w @plainsight/observer`, then `npm run preview -w @plainsight/observer` in place of the observer dev server.
 
@@ -148,7 +148,7 @@ npm run tamper:check        # recompute the audit chain and check each stored re
 - **Organisers' synthetic starter pack** (`data/starter/`, CC BY 4.0, all fictional): the 900 polling units, the triage model's training reports and the demo reports.
 - **Synthetic sets written for this project**: paraphrases that train the triage model, a dev set, and the evaluation harness's party-swap, name-masking and paraphrase sets. Fictional parties and names only.
 - **Public speech corpora**, used only to score speech models: FLEURS and the Nigerian Pidgin ASR corpus 1.0 (both CC BY 4.0). No clip and no sentence from them is in the repo.
-- **The team's multilingual test set** (`data/testset/`), recorded by consenting volunteers: on 14 Dec 2026 it holds seven clips (two Hausa, three Yorùbá, two Igbo). The recordings and their reference text stay out of the repository, because the speakers agreed to evaluation and not to publication; the manifest keeps the labels.
+- **The team's multilingual test set** (`data/testset/`), recorded by consenting volunteers: it holds seven clips (two Hausa, three Yorùbá, two Igbo) and gets no more before the submission. The recordings and their reference text stay out of the repository, because the speakers agreed to evaluation and not to publication; the manifest keeps the labels.
 
 **No personal voter data and no live-system data.** See `docs/DATASHEET.md` and `docs/THIRD_PARTY_LICENCES.md`.
 
@@ -174,7 +174,11 @@ Stack: React and Vite (two static front ends), Node and Express with TypeScript,
 
 ## Results
 
-Honest status on 14 Dec 2026: the team's own test set is scored, and **it is a smoke test, not a benchmark**: seven recorded clips, two or three per language, in Hausa, Yorùbá and Igbo. No native speaker has checked the references. The per-language numbers and their wide intervals are in `docs/EVALUATION_REPORT.md`, section 4; Yorùbá is the weakest language for speech. Coordinator time and usability still say "waiting for data". The public-clip speech rows below come from read speech and overstate what an observer on a phone will get.
+Status on 24 Dec 2026, final for the submission: the team's own test set is scored, and **it is a smoke test, not a benchmark**: seven recorded clips, two or three per language, in Hausa, Yorùbá and Igbo, none in Pidgin or English. The per-language numbers and their wide intervals are in `docs/EVALUATION_REPORT.md`, section 4; Yorùbá is the weakest language for speech. The public-clip speech rows below come from read speech and overstate what an observer on a phone will get.
+
+More clips, a native speaker's check of the references, translations and Pidgin lines, a second labeller, timed coordinator sessions and usability sessions: Not run. The team had no participants and recruits none before submission. So the numbers rest on unchecked references and one labeller, an AI tool, and nothing here measures time saved or ease of use. `docs/SAFETY_AND_LIMITATIONS.md`, section 5, lists what a pilot would need.
+
+A larger speech model, Omnilingual ASR LLM 1B v2, made fewer errors on the team's seven clips on 22 Dec 2026. It is not shipped: it needs a GPU, and the hosted demo has none (`docs/MODEL_CARD.md`, "Speech models").
 
 The harness generates this table from `eval/results/*.json` (`eval/run_all.py`). No number in it is typed by hand. Method, intervals and every other table: `docs/EVALUATION_REPORT.md`.
 
@@ -185,8 +189,8 @@ The harness generates this table from `eval/results/*.json` (`eval/run_all.py`).
 | Translation quality, each language | measured: see the report | The team's test set | `eval/results/translation.json` |
 | Triage accuracy, each language | measured: see the report | The team's test set | `eval/results/triage.json` |
 | End to end, voice to suggestion | measured: see the report | The team's test set | `eval/results/end_to_end.json` |
-| Coordinator time and agreement | waiting for data | The team's test set | `eval/results/human_in_the_loop.json` |
-| Time to file, completeness | waiting for data | The team's test set | `eval/results/usability.json` |
+| Coordinator time and agreement | not run | The team's test set | `eval/results/human_in_the_loop.json`. Not run. The team had no participants and recruits none before submission. |
+| Time to file, completeness | not run | The team's test set | `eval/results/usability.json`. Not run. The team had no participants and recruits none before submission. |
 | Speech word error rate, Hausa, clean | 35% (26 to 46) | 20 public read-speech clips | `eval/results/robustness_audio.json`. Read speech: expect worse from a phone. |
 | Speech word error rate, Hausa, noise 5db | 48% (41 to 55) | 20 public read-speech clips | `eval/results/robustness_audio.json`. Read speech: expect worse from a phone. |
 | Speech word error rate, Yorùbá, clean | 53% (46 to 62) | 20 public read-speech clips | `eval/results/robustness_audio.json`. Read speech: expect worse from a phone. |
@@ -206,7 +210,7 @@ The harness generates this table from `eval/results/*.json` (`eval/run_all.py`).
 | Accessibility: Lighthouse score; design-audit bugs open | observer 100, dashboard 100; 0 bugs | 50 page states, axe WCAG A and AA rules | `eval/results/design_audit.json`. An automated check, not a full audit. |
 <!-- END GENERATED: readme_results -->
 
-Weakest language so far: Yorùbá, in speech and in translation. A coordinator who does not read Yorùbá should not act on a Yorùbá translation alone.
+Weakest language: Yorùbá, in speech and in translation. A coordinator who does not read Yorùbá should not act on a Yorùbá translation alone.
 
 First run on the team's own clips, 6 Dec 2026, by hand and outside the harness: eight natural-speech recordings (three Yorùbá, two Hausa, three Igbo), local models, GPU mode. Word error rate per clip ran from 47% to 95% and character error rate from 13% to 55%. One clip got a translation, and that one was mostly untranslated Igbo. No clip got a category. The references are drafts that no native speaker has checked, so these numbers are a first reading, not a result. `docs/MODEL_CARD.md` ("First run on the team's clips") has the detail.
 
@@ -227,9 +231,9 @@ Limits to know before relying on anything here:
 - Translation is uneven: usable for Hausa, weak for Yorùbá and for Igbo from speech. Pidgin is not translated.
 - The triage model was trained and checked on synthetic text only, and often gives no suggestion.
 - iPhones have no background upload: the app sends its queue when it is open.
-- The observer app's interface is in English only so far. The language labels await a native speaker's review.
+- The observer app's interface is in English only. A native speaker's review of the language labels: Not run. The team had no participants and recruits none before submission.
 - No accredited observer has used it in the field. No outside party has reviewed its security. Coordinator accounts have no second factor.
-- The phone checks (offline filing on Android, receipts on a phone) are still to do; so far the flows ran in desktop browsers.
+- The phone checks (offline filing on Android, receipts on a phone) are still to do. One iPhone has set up the app, sent voice reports and kept its device key through a restart (`docs/IOS_NOTES.md`); every other flow ran in desktop browsers.
 
 ## Accessibility and languages
 
@@ -237,7 +241,7 @@ Limits to know before relying on anything here:
 - **Low literacy:** one large record button and one job per screen. Spoken prompts were a stretch item and are not built.
 - **Low connectivity:** the observer app works with no network after its first load and queues reports. Its first load is under the 200 KB budget (table above).
 - **Target:** WCAG 2.2 AA, tap targets of 44 px or more, visible focus, a layout that works at 320 px wide.
-- **Measured:** an automated audit of both apps at five widths, keyboard checks and Lighthouse (`docs/EVALUATION_REPORT.md`, section 7). **Not done:** a screen-reader pass, and a test with observers who have low literacy or a disability.
+- **Measured:** an automated audit of both apps at five widths, keyboard checks and Lighthouse (`docs/EVALUATION_REPORT.md`, section 7). **Not done:** a screen-reader pass. **Usability sessions**, including observers with low literacy or a disability: Not run. The team had no participants and recruits none before submission.
 
 ## Team and contributions
 
@@ -256,7 +260,7 @@ Built for the #AI4Elections Hackathon 2026, organised by Rise Networks. The star
 
 The hackathon's code of conduct asks teams to say which parts AI tools wrote and how the team verified them. `docs/AI_ASSISTANCE_LOG.md` holds one entry per task, written at the time. In short:
 
-**Tools.** Claude (Fable 5.2) in the Claude app for planning, first drafts of the documents and the screen designs (Claude Design). Claude Code (Fable 5.2) for the code, with Claude Sonnet subagents for a few well-specified pieces. No other AI tool. The models the product itself runs (speech, translation) are listed in `docs/MODEL_CARD.md` and are a separate matter.
+**Tools.** Claude (Fable 5.2) in the Claude app for planning, first drafts of the documents and the screen designs (Claude Design). Claude Code (Fable 5.2 to 14 Dec, Opus 5.5 and 5.6 since 18 Dec) for the code, with Claude Sonnet subagents for a few well-specified pieces. ElevenLabs for the two synthetic voices of the demo video. No other AI tool. The models the product itself runs (speech, translation) are listed in `docs/MODEL_CARD.md` and are a separate matter.
 
 **What the tools wrote.** Nearly all of the code and most of the first drafts of the documents:
 
@@ -266,12 +270,12 @@ The hackathon's code of conduct asks teams to say which parts AI tools wrote and
 | Design (13 screens, tokens) | Drew them on the Claude Design canvas from Tofa's brief | Brief and choices |
 | Observer app, dashboard, API, database migrations, trust layer | Wrote the code and the tests | Tofa gave the go-ahead for each trust-layer plan and format change, and ran the iPhone checks recorded in `docs/IOS_NOTES.md` |
 | Speech bake-off, model service, evaluation harness | Wrote the runners, ran them, wrote up the results | Tofa approved the larger model download and set the rule "nothing that could disqualify the team" for licence calls |
-| Synthetic data (paraphrases, dev set, harness sets) | Wrote all of it | None yet: no native speaker has reviewed the Pidgin lines |
-| Test set | Drafted or reconciled the reference transcripts and translations and wrote the labels; no native speaker has checked them | The team collected the volunteers' recordings and their consent |
-| Usability sessions | Templates and the harness | Not run: no participants were available in the sprint |
+| Synthetic data (paraphrases, dev set, harness sets) | Wrote all of it | None. Native-speaker review of the Pidgin lines: Not run. The team had no participants and recruits none before submission. |
+| Test set | Drafted or reconciled the reference transcripts and translations and wrote the labels. Native-speaker check and second labeller: Not run. The team had no participants and recruits none before submission. | The team collected the volunteers' recordings and their consent |
+| Usability sessions | Templates and the harness | Not run. The team had no participants and recruits none before submission. |
 | Problem statement, methodology, datasheet, safety statement, demo script | Drafted each from the team's notes and decisions, with sources | Tofa and Bunmi set what each records; Tofa approved the final text |
 | Docker setup, licence audit, security pass, this README | Wrote and ran them | Tofa's review is open |
 
 **How it was verified.** Each task ended with the tool running the tests, lint and type checks and recording the commands and results in the log, beside a list of checks for Tofa to do by hand. Security requirements carry a named test or a recorded manual check each (`docs/SECURITY.md`, section 14). Evaluation numbers are generated from result files, and the run fails on a hand-typed number.
 
-**What is not verified yet.** On 2 Dec 2026 every entry in the log, and every row of the security proof table, reads "Tofa: PENDING": Tofa has not yet reviewed the diffs, merged the branches or completed the hand checks, apart from the iPhone experiments noted above. Until those sign-offs are filled in, treat the code as AI-written and machine-tested, and not yet reviewed by a person. The team will update this section when the review is done.
+**What is not verified yet.** On 24 Dec 2026 every row of the security proof table and every entry in the log except the demo video's still reads "PENDING": Tofa has not signed off the diffs or the hand checks. What a person has done: the iPhone experiments noted above, the review of the demo video (14 Dec), and the sign-in to the hosted dashboard (22 Dec). Until those sign-offs are filled in, treat the code as AI-written and machine-tested, and not reviewed by a person.

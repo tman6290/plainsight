@@ -221,8 +221,8 @@ The interface shows its checks and hides its secrets (`docs/SECURITY.md` has the
 
 | Item | Owner | By |
 | --- | --- | --- |
-| Native-speaker review of each translated string and the language labels | Bunmi | Fri 4 Dec |
+| Native-speaker review of each translated string and the language labels | Bunmi | Not run. The team had no participants and recruits none before submission. |
 | A real Hausa sample report for the review desk | Bunmi | Fri 4 Dec |
 | Final name and mark (the eye mark is a placeholder) | Tofa and Bunmi | Thu 10 Dec |
 | Dashboard layout review | Bunmi | Fri 4 Dec |
-| Usability test of the observer flow with 3 to 5 people | Bunmi | Wed 9 Dec |
+| Usability test of the observer flow with 3 to 5 people | Bunmi | Not run. The team had no participants and recruits none before submission. |

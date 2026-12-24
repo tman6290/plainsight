@@ -18,13 +18,13 @@ The team built in thin vertical slices, one task prompt per milestone (`prompts/
 | Synthetic paraphrases and dev set | Written for this project | With the repo | Triage training and tuning |
 | Synthetic harness sets (party swap, name masking, paraphrases) | Written for this project | With the repo | Neutrality, masking and robustness tests |
 | FLEURS; Nigerian Pidgin ASR corpus 1.0 | Public corpora | CC BY 4.0 | Scoring speech models only; nothing copied into the repo |
-| Our multilingual test set | Team Farinu, consenting volunteers | Unpublished: consent covers evaluation only | Held-out evaluation only. Seven recorded clips on 14 Dec 2026; recordings and reference text stay off the repo. |
+| Our multilingual test set | Team Farinu, consenting volunteers | Unpublished: consent covers evaluation only | Held-out evaluation only. Seven recorded clips, final for the submission; recordings and reference text stay off the repo. |
 
 No voter data, no real election data, no data from any live system. `DATASHEET.md` answers the datasheet questions for each dataset.
 
 ## 3. Model selection
 
-- **Speech.** A bake-off on public test clips compared open models that fit an 8 GB GPU and whose weights and training data carry a licence that allows commercial use. The winner per language was the lowest character error rate. Several stronger-looking models were left out because their licence chain could not be verified. Source: `eval/bakeoff/RESULTS.md`, `eval/bakeoff/CANDIDATES.md`.
+- **Speech.** A bake-off on public test clips compared open models that fit an 8 GB GPU and whose weights and training data carry a licence that allows commercial use. The winner per language was the lowest character error rate. A larger model scored on 22 Dec 2026, Omnilingual ASR LLM 1B v2, did better on the team's clips and on public Igbo; it is not shipped, because it needs a GPU and the hosted demo has none. Several stronger-looking models were left out because their licence chain could not be verified. Source: `eval/bakeoff/RESULTS.md`, `eval/bakeoff/CANDIDATES.md`.
 - **Translation.** Open models compared on public sentences, as clean text and as speech transcripts. Source: `eval/translation/RESULTS.md`.
 - **Triage.** The organisers' baseline design against two small open language models on a synthetic dev set. The baseline was right more often, could not follow injected instructions and needs no GPU memory, so it shipped. Source: `eval/triage/RESULTS.md`.
 - **Name masking, ranking, corroboration.** Rules in code, with no model, so a reader can check them.
@@ -38,14 +38,14 @@ No voter data, no real election data, no data from any live system. `DATASHEET.m
 - Neutrality: the party-swap test. Robustness: typos, code-switching, paraphrase, background noise and prompt-injection strings. Name masking: invented name pairs.
 - Latency, observer-app bundle size, and a design and accessibility audit of both front ends (WCAG 2.2 AA rules through axe-core).
 - Measured on the team's test set on 14 Dec 2026, as a smoke test only (seven recorded clips, two or three per language, in Hausa, Yorùbá and Igbo, with references that no native speaker has checked): speech, translation, triage and end-to-end accuracy. Yorùbá is the weakest language for speech. Results: `EVALUATION_REPORT.md`.
-- Planned and not run, for want of participants: native-speaker ratings of translations, coordinator time per report and agreement between AI suggestions and coordinator decisions, and time-to-file with 3 to 5 consented participants.
+- Native-speaker ratings of translations, coordinator time per report, agreement between AI suggestions and coordinator decisions, and time-to-file with 3 to 5 consented participants: Not run. The team had no participants and recruits none before submission.
 
 ## 5. What we did not test
 
 - No real election and no accredited observer in the field.
 - No measurement on clips recorded through the app, and only seven of the team's own recordings (voice notes).
-- No Nigerian-accented English, spontaneous speech, accent, gender or age comparison.
-- No native-speaker review of transcripts, translations or the Pidgin synthetic lines.
+- No Nigerian-accented English, and no comparison by accent, gender or age. Spontaneous speech on seven clips only.
+- Native-speaker review of transcripts, translations, language labels, the Pidgin synthetic lines and the invented names in the masking set, a second labeller, and more clips: Not run. The team had no participants and recruits none before submission. `SAFETY_AND_LIMITATIONS.md`, section 5, lists each as what a pilot would need.
 - No coordinator working a real queue under time pressure.
 - No independent security review, and no load test.
 - The offline flow, receipts and review desk were checked in desktop browsers and in a phone-sized browser window; no run on a real handset is recorded in the repo.
