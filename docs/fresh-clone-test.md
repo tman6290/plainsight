@@ -2,7 +2,7 @@
 
 Prompt 08, step 6: clone the repo into a new folder, follow the README quick start and nothing else, and record each command, each wait and each stumble.
 
-**Who ran it.** Claude Code, on 2 Dec 2026, on the development laptop (Windows 11, 32 GB of memory, Docker Desktop 29.9.1 with 15.5 GB given to Docker). **This is not the test the prompt ends with.** A person outside the team, with the README alone and nobody helping, has not tried it yet. That run is Tofa's to arrange, and so is a run on a second machine and on a machine with no GPU at all.
+**Who ran it.** Claude Code, on 2 Dec 2026, on the development laptop (Windows 11, 32 GB of memory, Docker Desktop 29.9.1 with 15.5 GB given to Docker). **This is not the test the prompt ends with.** A person outside the team, with the README alone and nobody helping: Not run. The team had no participants and recruits none before submission. So the README is proven for the tool that wrote it, on one laptop, and not for a newcomer. The same containers have run on a second machine with no GPU since 22 Dec 2026, the hosted demo, installed by script and not by the README's steps.
 
 ## 1. What was run
 

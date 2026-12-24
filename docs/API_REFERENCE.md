@@ -1,6 +1,6 @@
 # API Reference: Plain Sight API v1
 
-Follows the organisers' template (`docs/05_templates/API_REFERENCE_TEMPLATE.md`, CC BY 4.0, Rise Networks), copied at commit `47ea94a`. Owner: Tofa. Status on 2 Dec 2026: each endpoint the API serves after prompts 01 to 08. Claude Code updates this file in the same commit as any endpoint change.
+Follows the organisers' template (`docs/05_templates/API_REFERENCE_TEMPLATE.md`, CC BY 4.0, Rise Networks), copied at commit `47ea94a`. Owner: Tofa. Status on 24 Dec 2026: each endpoint the API serves. The last change to an endpoint is of 18 Dec 2026 (changelog at the end). Claude Code updates this file in the same commit as any endpoint change.
 
 Base URL: `http://localhost:4000` in development. The two front ends reach it through their own origin: each dev server proxies `/v1` to the API. In Docker Compose the API publishes no port; nginx in the web container passes `/v1` to it from `http://localhost:5173` (observer app) and `http://localhost:5174` (dashboard). Format: JSON, UTF-8.
 

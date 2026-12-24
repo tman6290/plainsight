@@ -61,7 +61,7 @@ iPhones raise no install prompt. The path is Share, then "Add to Home Screen". S
 
 ## 8. Android stays in scope
 
-Background Sync, the install prompt and `adb reverse` all behave differently on Android, and the plan names Android for demo moment 1. Use Bunmi's Android phone for the prompt 04 test session, demo moment 1 and the usability tests. Until then, Chrome's device toolbar on the laptop covers layout only.
+Background Sync, the install prompt and `adb reverse` all behave differently on Android, and the plan names Android for demo moment 1. Use Bunmi's Android phone for the prompt 04 test session and demo moment 1. The usability tests planned on it: Not run. The team had no participants and recruits none before submission. Until then, Chrome's device toolbar on the laptop covers layout only.
 
 ## 9. Test log
 

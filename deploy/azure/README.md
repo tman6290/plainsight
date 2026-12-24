@@ -9,13 +9,13 @@ Those names work once `create` and `ship` below have run. Until then nothing ans
 
 ## What it needs from the organisers, and what it does not
 
-| Needs | Status (18 Dec 2026) |
+| Needs | Status (24 Dec 2026) |
 | --- | --- |
 | Contributor on `rg-ai4elections-team-Farinu` | Granted 15 Dec |
-| `Microsoft.Compute` and `Microsoft.Network` registered on the subscription | Other teams run virtual machines, so likely. `check` shows it if the role can read it |
-| Quota for 4 vCPUs of the Dsv5 family in South Africa North | `check` shows it if the role can read quota; otherwise `create` says so if it is short |
+| `Microsoft.Compute` and `Microsoft.Network` registered on the subscription | Registered: our machine runs since 22 Dec |
+| Quota for 4 vCPUs in South Africa North | None for the Dsv5 family. The Dasv7 family had it on 22 Dec ("Size in use" below) |
 
-It does **not** need a PostgreSQL Flexible Server (the database runs in a container on the machine's disk), Azure Speech or Azure OpenAI (the models run on the machine), a storage account, a container registry or Key Vault. The `Microsoft.CognitiveServices` registration that other teams wait for does not block it.
+It does **not** need a PostgreSQL Flexible Server (the database runs in a container on the machine's disk), Azure Speech or Azure OpenAI (the models run on the machine), a storage account, a container registry or Key Vault. It uses nothing from `Microsoft.CognitiveServices`.
 
 ## The shape
 
@@ -31,7 +31,7 @@ On the machine: Docker, the Compose plugin and Caddy, all from Ubuntu's own arch
 
 **Size in use.** The subscription has no quota for `Standard_D4s_v5` (22 Dec 2026), so the live machine is a `Standard_D4as_v7`. Add `--size Standard_D4as_v7` to `create` if you run it again.
 
-**Cost to the organisers' subscription.** Azure's retail price list gives US$0.254 an hour for a Linux `Standard_D4s_v5` in South Africa North (read 18 Dec 2026). With the disk and the two addresses, about US$6.50 a day, about US$45 for a week. A burstable `Standard_B4ms` costs US$0.217 an hour, but the CPU speech models would use up its credits and slow voice reports during judging (`--size Standard_B4ms` if Labs prefers it). Stopping the machine (deallocate) stops the compute charge; the disk and addresses stay.
+**Cost to the organisers' subscription.** Azure's retail price list gives US$0.254 an hour for a Linux `Standard_D4s_v5` in South Africa North (read 18 Dec 2026). With the disk and the two addresses, about US$6.50 a day, about US$45 for a week. From 22 Dec 2026 to the Grand Finale on 27 Jan 2027 that comes to about US$235 (36 days). The machine in use is slightly cheaper, at US$0.243 an hour. A burstable `Standard_B4ms` costs US$0.217 an hour, but the CPU speech models would use up its credits and slow voice reports during judging (`--size Standard_B4ms` if Labs prefers it). Stopping the machine (deallocate) stops the compute charge; the disk and addresses stay.
 
 **Why one machine and not managed services.** It is the same stack the fresh-clone test proved (`docs/fresh-clone-test.md`), so nothing new can break on the day. It keeps the model service and the database off the internet. It waits on no capacity request: PostgreSQL Flexible Server in South Africa North was refused for lack of capacity to another team on 15 Dec. And it costs less than the managed parts would.
 
@@ -71,7 +71,7 @@ The dashboard: user name `demo-admin`, and the password from `npm run azure -- p
 
 Sign a checkpoint and keep a copy off the machine (`docs/ARCHITECTURE.md`, section 7.1): the demo seed signs one, and the Integrity page offers "Download checkpoint".
 
-## Teardown, after the Grand Finale (Sat 19 Dec 2026)
+## Teardown, after the Grand Finale (Wed 27 Jan 2027)
 
 Deleting is Tofa's call. Delete in this order, because each depends on the one before:
 
@@ -90,11 +90,11 @@ Then confirm in the portal that the resource group holds nothing of ours.
 
 ## Request to Labs, if they ask for one
 
-Labs asked teams to state five points before asking for an extra resource (Slack, 15 and 16 Dec). Contributor rights already cover these resources, but Labs also asked for no high-cost resource without approval. A text Tofa can post in `#help-and-support` before `create`:
+Labs asked teams to state five points before asking for an extra resource (Slack, 15 and 16 Dec). Contributor rights already cover these resources, but Labs also asked for no high-cost resource without approval. The machine exists since 22 Dec. If Labs ask about it, this is the text prepared on 18 Dec, with the size, the quota line and the end date brought up to date:
 
 > Team Farinu (Track 5) plans to deploy in rg-ai4elections-team-Farinu, South Africa North:
-> 1. Resource: one Linux VM, Standard_D4s_v5 (4 vCPU, 16 GB), Ubuntu 24.04, 64 GB Standard SSD, with two Standard static public IPs, a NIC, an NSG and a VNet. No other service.
+> 1. Resource: one Linux VM, Standard_D4as_v7 (4 vCPU, 16 GB), Ubuntu 24.04, 64 GB Standard SSD, with two Standard static public IPs, a NIC, an NSG and a VNet. No other service.
 > 2. Purpose: host our prototype (observer PWA, coordinator dashboard, API, PostgreSQL, open-source speech and translation models) for judging.
 > 3. Technical justification: the speech models need about 5 GB of memory on CPU; one VM runs our tested Docker Compose stack and keeps the database and model service off the internet. It replaces our earlier request for a PostgreSQL Flexible Server, which you can drop.
-> 4. Expected usage: about US$6.50 a day at list price, running until the Grand Finale; we delete everything after it.
-> 5. Deployment requirements: Microsoft.Compute and Microsoft.Network registered; Dsv5-family vCPU quota of 4 in South Africa North. Synthetic data only.
+> 4. Expected usage: about US$6.50 a day at list price, running until the Grand Finale on 27 January 2027; we delete everything after it.
+> 5. Deployment requirements: Microsoft.Compute and Microsoft.Network registered; Dasv7-family vCPU quota of 4 in South Africa North. Synthetic data only.

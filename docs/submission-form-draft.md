@@ -1,6 +1,6 @@
 # Submission form draft
 
-Prepared on Mon 14 Dec 2026 by Claude Code for Tofa; deployment rows updated 18 Dec. The organisers had published no submission form or channel by 00:10 WAT that day (`docs/ORGANISER_UPDATES.md`), so the fields below follow the written rules and the Slack posts of 10 and 11 Dec. Tofa checks each answer, fills the marked gaps and submits. Nothing here has been sent.
+Prepared on Mon 14 Dec 2026 by Claude Code for Tofa; last updated on 24 Dec. The deadline is Fri 8 Jan 2027. On 24 Dec the submission link, the time of day and the video requirement were unpublished (`docs/ORGANISER_UPDATES.md`), so the fields below follow the written rules and the Slack posts of 10 and 11 Dec. Tofa checks each answer, fills the marked gaps and submits. Nothing here has been sent.
 
 ## Answers
 
@@ -13,14 +13,14 @@ Prepared on Mon 14 Dec 2026 by Claude Code for Tofa; deployment rows updated 18 
 | Repository URL | https://github.com/tman6290/plainsight (private until Tofa sets it to public; check the link in a signed-out browser before submitting) |
 | Deployment URL | https://plainsight-observer.southafricanorth.cloudapp.azure.com (observer app) and https://plainsight-dashboard.southafricanorth.cloudapp.azure.com (dashboard). Live since 22 Dec 2026; run `npm run azure -- status` before submitting. If the form takes one URL, give the dashboard's and put the observer app's in the description. If the deployment is not live when the form opens, use the fallback sentence below. |
 | Demo sign-in for judges | Dashboard user name `demo-admin`; password from `npm run azure -- password`. Only in the form, never in the repository. A judge creates an invite on "Invites and devices" and opens its link on a phone. |
-| Demo video (3 minutes) | https://github.com/tman6290/plainsight/blob/main/docs/demo/plainsight-demo.mp4 (2 min 24 s). Replace with a YouTube link if the form rejects GitHub files. |
+| Demo video (3 minutes at most, if asked for) | https://github.com/tman6290/plainsight/blob/main/docs/demo/plainsight-demo.mp4 (2 min 24 s). Replace with a YouTube link if the form rejects GitHub files. |
 | Licence | Apache-2.0 for the code (`LICENSE`, `NOTICE`). The organisers' starter data is CC BY 4.0. |
 
 ## Fallback sentence for the deployment URL
 
-Use this if the deployment is not live when the form opens:
+The deployment is live since 22 Dec 2026. Use this only if it is down when the form opens and cannot be brought back in time:
 
-> The deployment to the hackathon's Azure is prepared (`deploy/azure` in the repository) and goes live as soon as it can run. Meanwhile the repository's Docker setup runs the whole prototype with one command (README, quick start A).
+> The deployment on the hackathon's Azure has run since 22 December 2026 and is down for repair (`deploy/azure` in the repository holds the setup). Meanwhile the repository's Docker setup runs the whole prototype with one command (README, quick start A).
 
 ## Summary (100 words)
 
@@ -49,12 +49,12 @@ Use this if the deployment is not live when the form opens:
 
 ## AI-assistance disclosure (three sentences)
 
-> AI tools wrote nearly all of the code and the first drafts of most documents: Claude (Fable 5.2) in the Claude app for planning, document drafts and screen designs, and Claude Code (Fable 5.2) for the code. Tofa and Bunmi made each decision on scope, users, stack and red lines, and the team checks the work through automated tests, a fresh-clone test and an evaluation harness that reproduces each published number. `docs/AI_ASSISTANCE_LOG.md` records each piece of AI-assisted work with the checks that were run, and marks which entries a person has signed off.
+> AI tools wrote nearly all of the code and the first drafts of most documents: Claude (Fable 5.2) in the Claude app for planning, document drafts and screen designs, Claude Code (Fable 5.2, then Opus 5.5 and 5.6) for the code, and ElevenLabs for the two synthetic voices of the demo video. Tofa and Bunmi made each decision on scope, users, stack and red lines, and the team checks the work through automated tests, a fresh-clone test and an evaluation harness that reproduces each published number. `docs/AI_ASSISTANCE_LOG.md` records each piece of AI-assisted work with the checks that were run, and marks which entries a person has signed off.
 
 ## Before submitting
 
 - The repository is public and the link opens in a signed-out browser.
-- The tag `v1.0.0-submission` sits on the submitted commit.
+- A tag sits on the submitted commit. `v1.0.0-submission` marks the state of 14 Dec 2026 (9ca78fa), so the final commit needs a new one.
 - The video link plays in a signed-out browser.
 - The form's identity fields are Tofa's to fill.
 - After submitting: confirm receipt with the organisers and note the time in `docs/ORGANISER_UPDATES.md`.

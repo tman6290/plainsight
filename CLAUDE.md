@@ -8,24 +8,26 @@ Hackathon prototype for #AI4Elections 2026 (Rise Networks), Track 5: Election Ob
 
 ## Dates
 
-- Sprint: Sat 28 Nov to Sun 13 Dec 2026.
+- Sprint: Sat 28 Nov to Sun 13 Dec 2026. The last build session was Thu 24 Dec 2026.
 - Feature freeze: Sun 6 Dec. After it: fix bugs, measure, document.
-- Submit: Sun 13 Dec (team target). Official deadline: Mon 14 Dec 2026, 12:00 noon, confirmed by the organisers on Slack on 1 Dec and again on 9 Dec. They gave no time zone; assume WAT. Monday morning is buffer only.
-- Grand Finale: Sat 19 Dec 2026 (Slack, 9 Dec). The organisers' older documents put Demo Day on 15 to 16 Dec and have not restated it since, so treat those two days as unconfirmed.
+- Submit: by Fri 8 Jan 2027 (organisers' email, 18 Dec; it replaces Mon 14 Dec 2026). No time of day published by 24 Dec: submit well before the day ends.
+- Judging: preliminary 11 to 15 Jan 2027, live 18 to 19 Jan. Grand Finale: Wed 27 Jan 2027.
 - `docs/ORGANISER_UPDATES.md` holds what the organisers said on Slack, which you cannot read. Read it at the start of a session. Where it and the organisers' repo disagree, it wins.
-- `docs/SPRINT_PLAN.md` holds the milestones. At the start of a session, compare today's date with that table and tell Tofa if the work runs behind.
+- `docs/SPRINT_PLAN.md` holds the milestones, now history, and a short table of what is left. At the start of a session, compare today's date with the dates above and tell Tofa if the work runs behind.
 
-## Where things stand (Fri 18 Dec 2026, 09:00 WAT)
+## Where things stand (Thu 24 Dec 2026)
 
 Compare the date above with today before you rely on it.
 
-- **Deadline: unknown.** On 14 Dec the organisers said the sprint may be extended. No new date and no submission link by 18 Dec, 09:00. Grand Finale: Sat 19 Dec, unless they move it. `docs/ORGANISER_UPDATES.md` has the detail.
-- **Submitted code:** GitHub `main` holds `release/submission` (9ca78fa, tag `v1.0.0-submission`, pushed 14 Dec), a clean single-commit history. The repo is still private. Work after it goes on branches off `release/submission`.
+- **Build closed.** Prompt 13 (branch `chore/13-close-out`) was the last build session before the submission. Add no feature. Fix a fault only when Tofa asks.
+- **No more volunteers** (Tofa, 24 Dec). Usability sessions, native-speaker review, a second labeller and more clips are final: "Not run. The team had no participants and recruits none before submission." Do not list them as open or propose them. `docs/SAFETY_AND_LIMITATIONS.md`, section 5, holds them as what a pilot would need.
+- **Unpublished on 24 Dec:** the submission link, the time of day and whether a video is needed. No mentor assigned. `docs/ORGANISER_UPDATES.md` has the detail.
+- **Code:** GitHub `main` equals `release/submission` at a9e56d3 (pushed 22 Dec). `chore/13-close-out` sits on top of it with `chore/11-azure-deploy-live` and `chore/12-speech-lift` merged in, and waits for Tofa's review, merge and push. The tag `v1.0.0-submission` marks the state of 14 Dec (9ca78fa). The repo was still private at the last check.
 - **The submission needs two URLs:** a deployment URL on the hackathon's Azure and the repository URL (Slack, 10 Dec).
-- **Azure:** Tofa has Contributor on `rg-ai4elections-team-Farinu` (South Africa North). Nothing is deployed yet. `deploy/azure/README.md` deploys one virtual machine with HTTPS and needs nothing from Labs beyond what exists. Tofa runs it from his laptop; propose and wait for his go-ahead before you create a cloud resource.
-- **Branch `chore/11-azure-deploy` (18 Dec):** the Azure kit, web-container changes for a TLS proxy, migration 009, UI fixes from an audit, and the problem statement, methodology, datasheet, demo script and safety statement in their final form (Tofa's decision, 18 Dec). Waiting for Tofa's review and merge.
-- **Test set:** seven rows in `data/testset/manifest.csv`. Each has `consent_public = no`, so no recording goes into the repo, a video or a third-party service.
-- **Still open:** sign-offs in `docs/AI_ASSISTANCE_LOG.md` and the "Checked by" cells of `docs/SECURITY.md`, section 14, wait for Tofa; the four compliance boxes in `docs/SAFETY_AND_LIMITATIONS.md` wait for a person; the flip to public and the submission itself.
+- **Hosted demo: live since 22 Dec** on one `Standard_D4as_v7` in `rg-ai4elections-team-Farinu` (South Africa North), CPU models only: https://plainsight-dashboard.southafricanorth.cloudapp.azure.com and https://plainsight-observer.southafricanorth.cloudapp.azure.com. Leave it untouched until the Grand Finale ends, then follow "Teardown" in `deploy/azure/README.md`. Propose and wait for Tofa's go-ahead before you create, change or delete a cloud resource.
+- **Speech:** the CTC models stay. Omnilingual ASR LLM 1B v2 was measured on 22 Dec and is not shipped: it needs a GPU, and the hosted demo has none (`docs/MODEL_CARD.md`).
+- **Test set:** seven rows in `data/testset/manifest.csv`, and no more come. Each has `consent_public = no`, so no recording goes into the repo, a video or a third-party service.
+- **Still open, all Tofa's:** the sign-offs in `docs/AI_ASSISTANCE_LOG.md`, the "Checked by" cells of `docs/SECURITY.md`, section 14, the four compliance boxes in `docs/SAFETY_AND_LIMITATIONS.md`, the flip to public, and the submission itself.
 
 ## Hard rules
 

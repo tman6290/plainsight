@@ -6,6 +6,15 @@ Update, 1 Dec 2026: the organisers confirmed the deadline on Slack (#announcemen
 
 Update, 10 Dec 2026: Slack, 9 and 10 Dec. The deadline stands at Mon 14 Dec, 12:00 noon. The submission now needs a deployment URL on the hackathon's own Microsoft Azure, alongside the repository URL, so the hosted demo moves from stretch to must ship. Azure access comes by invitation link, due 10 Dec. The Grand Finale is Sat 19 Dec; the organisers have not restated Demo Day on 15 to 16 Dec. Winners record a separate 2-minute video for the finale. `docs/ORGANISER_UPDATES.md` has the detail.
 
+Update, 24 Dec 2026: the plan below is history. The deadline moved to Fri 8 Jan 2027 (email, 18 Dec), with no time of day published. Preliminary judging: 11 to 15 Jan. Live judging: 18 to 19 Jan. Grand Finale: 27 Jan 2027. The hosted demo is live since 22 Dec. Tofa's rulings of 24 Dec: the build ends, and the team recruits no more volunteers. For the usability test, the native-speaker reviews, the second labeller, the rest of the 25 reports per language and the outside person's setup run in the tables below, the status is final: Not run. The team had no participants and recruits none before submission. `docs/SAFETY_AND_LIMITATIONS.md`, section 5, carries them as what a pilot would need.
+
+| What is left | Who | By |
+| --- | --- | --- |
+| Review, sign-offs and the four compliance boxes | Tofa | Before the submission |
+| Merge, push, tag, set the repository to public | Tofa | Before the submission |
+| Submit once the link is published | Tofa | Fri 8 Jan 2027 |
+| Keep the hosted demo up, then tear it down | Tofa | After Wed 27 Jan 2027 |
+
 ## What ships by 13 December
 
 The app takes a spoken report in Hausa, Yorùbá, Igbo, Pidgin or English and puts a translated, categorised, signed record in front of a human coordinator.

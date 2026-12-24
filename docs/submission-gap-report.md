@@ -1,6 +1,6 @@
 # Submission gap report
 
-Superseded: a record of 2 Dec 2026. Every item below was closed or restated by 18 Dec; `docs/submission-form-draft.md` holds the current state.
+Superseded: a record of 2 Dec 2026. Every item below was closed or restated by 18 Dec; `docs/submission-form-draft.md` holds the current state. Two items below asked for people: a native speaker's check of the invented names in the masking test data, and a person outside the team running the setup. Both, final on 24 Dec 2026: Not run. The team had no participants and recruits none before submission. The deadline is now Fri 8 Jan 2027.
 
 Prompt 09, steps 1 to 3, run early on 2 Dec 2026 by Claude Code. The prompt is planned for Sat 12 Dec. Run it again on that day: this file says what was true eleven days before the deadline.
 

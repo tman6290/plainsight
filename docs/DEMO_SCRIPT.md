@@ -1,6 +1,6 @@
 # Demo script
 
-Owner: Bunmi, with Tofa. Limit: 3 minutes. The video, `docs/demo/plainsight-demo.mp4`, runs 2 minutes 24 seconds. Grand Finale: Sat 19 Dec 2026. Winning teams record a second, 2-minute video for the finale; the organisers send its specifications to winners.
+Owner: Bunmi, with Tofa. Limit: 3 minutes. The video, `docs/demo/plainsight-demo.mp4`, runs 2 minutes 24 seconds; on 24 Dec 2026 the organisers had not said whether the submission needs one. Live judging: Mon 18 to Tue 19 Jan 2027. Grand Finale: Wed 27 Jan 2027. Winning teams record a second, 2-minute video for the finale; the organisers send its specifications to winners.
 
 ## How the video was made
 
@@ -25,9 +25,9 @@ An automated browser session (Playwright) drove the running prototype with synth
 | 1:57 | Speech accuracy per language on the team's recorded clips, with the sample size stated. |
 | 2:15 | Close: "The tool flags. People decide." |
 
-## Live demo at the finale
+## Live demo at the judging days and the finale
 
-- Hosted: the observer app and the dashboard on the hackathon's Azure (`deploy/azure/README.md`). A judge signs in to the dashboard as `demo-admin`, creates an invite, and opens its link on a phone.
+- Hosted, live since 22 Dec 2026: the observer app (https://plainsight-observer.southafricanorth.cloudapp.azure.com) and the dashboard (https://plainsight-dashboard.southafricanorth.cloudapp.azure.com) on the hackathon's Azure (`deploy/azure/README.md`). It runs the CPU models: the AI step took about 12 seconds for a voice report of 9.5 seconds in English. No Hausa, Yorùbá, Igbo or Pidgin voice report has been timed there. A judge signs in to the dashboard as `demo-admin`, creates an invite, and opens its link on a phone.
 - Laptop fallback: `docker compose up --build` (README, quick start A). Do the first run the day before: it downloads about 5 GB of model weights.
 - A phone needs HTTPS for the microphone, Web Crypto and the service worker. The hosted demo has it; on a laptop, use a tunnel (`docs/IOS_NOTES.md`, section 2). `adb reverse` keeps working in airplane mode and would fake moment 1.
 - `AUDIO_RETENTION_HOURS=0` shows audio deletion within the demo. The hosted demo sets it.
@@ -38,5 +38,6 @@ An automated browser session (Playwright) drove the running prototype with synth
 - **What stops a coordinator from burying a report?** There is no delete. A rejection needs a reason, is logged with the coordinator's id, and the observer's phone shows "not accepted" with the kind of reason. The observer holds a signed receipt that proves the report arrived.
 - **What does a signature prove, and what does it leave open?** Which enrolled device sent the report, and that nobody changed it since. Not that the report is true, and not who held the phone.
 - **How did the team verify the AI-written code?** Tests beside each feature, a security requirement list with a named proof per row, and a log of each AI-assisted change with the checks run (`docs/AI_ASSISTANCE_LOG.md`). Each entry there says whether a person has signed it off.
-- **How accurate is it?** Point to the per-language table in `docs/EVALUATION_REPORT.md` and name the weakest language. On the team's seven recorded clips Hausa is the strongest and Yorùbá the weakest; say that the sample is two or three clips per language.
+- **How accurate is it?** Point to the per-language table in `docs/EVALUATION_REPORT.md` and name the weakest language. On the team's seven recorded clips Hausa is the strongest and Yorùbá the weakest; say that the sample is two or three clips per language and that no native speaker checked the references.
+- **Did observers try it?** No. Usability sessions, coordinator timing and native-speaker review: Not run. The team had no participants and recruits none before submission. `docs/SAFETY_AND_LIMITATIONS.md`, section 5, lists what a pilot would need.
 - **Could a party use it?** It takes no reports from the public, holds no voter data, and the party-swap test shows the triage output ignores which fictional party a report names.

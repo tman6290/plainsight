@@ -1,6 +1,6 @@
 # Organiser updates
 
-What the organisers have said on Slack, relayed by Tofa through the Claude app. Claude Code cannot read Slack, so this file is its copy. Newest first. Last updated: Fri 18 Dec 2026, 09:00 WAT. Since 14 Dec the Claude app reads the organisers' Slack directly.
+What the organisers have said on Slack and by email, relayed by Tofa through the Claude app. Claude Code cannot read Slack, so this file is its copy. Newest first. Last updated: Thu 24 Dec 2026. Since 14 Dec the Claude app reads the organisers' Slack directly.
 
 Where this file and the organisers' repository disagree, this file wins: Slack is newer. Their repository (`Rise-Networks-AI-Labs/-AI4Elections-Hackathon`) still sits at commit `47ea94a` of 21 Nov 2026, checked again on 14 Dec at 00:10 WAT. It still says 13 Dec and never mentions Azure.
 
@@ -8,16 +8,28 @@ Where this file and the organisers' repository disagree, this file wins: Slack i
 
 | Item | Position | Source |
 | --- | --- | --- |
-| Deadline | Unknown. On Mon 14 Dec, 10:27 WAT, the organisers said the sprint "may be extended" and that they would confirm a new date. None announced by Fri 18 Dec, 09:00 WAT. The original was Mon 14 Dec, 12:00 noon. | Slack, 14 Dec |
+| Deadline | **Fri 8 Jan 2027.** Moved from Mon 14 Dec 2026, 12:00 noon. No time of day published by 24 Dec. | Email, 18 Dec |
+| Judging | Preliminary judging Mon 11 to Fri 15 Jan 2027. Live judging Mon 18 to Tue 19 Jan 2027. | Tofa, 24 Dec |
 | What to submit | A deployment URL on the hackathon's Microsoft Azure, alongside the project repository URL. | Slack, 10 Dec |
-| Hosting | Teams host and deploy on the organisers' Azure. Tofa accepted the invitation on 15 Dec: Contributor on `rg-ai4elections-team-Farinu`, Azure subscription 1, South Africa North. Access goes to team leads only. Any extra resource needs a request with five points (resource, purpose, justification, expected usage, deployment needs). `Microsoft.CognitiveServices` is not registered on the subscription (17 Dec), so no Azure AI resource can be created yet. | Slack, 10, 11, 14 to 17 Dec; email of 14 Dec |
+| Hosting | Teams host and deploy on the organisers' Azure. Tofa accepted the invitation on 15 Dec: Contributor on `rg-ai4elections-team-Farinu`, Azure subscription 1, South Africa North. Access goes to team leads only. Any extra resource needs a request with five points (resource, purpose, justification, expected usage, deployment needs). Our stack runs there since 22 Dec (`docs/ARCHITECTURE.md`, section 7.1). `Microsoft.CognitiveServices` was not registered on 17 Dec and worked on 22 Dec, when a test Speech resource ran in North Europe and was deleted; we need none. | Slack, 10, 11, 14 to 17 Dec; email of 14 Dec |
 | Repository | The team's own repository. No fork of the organisers' template. | Slack, 27 Nov |
-| Grand Finale | Sat 19 Dec 2026. | Slack, 9 Dec |
+| Grand Finale | Wed 27 Jan 2027. Replaces Sat 19 Dec 2026. | Tofa, 24 Dec |
+| Mentor | None assigned to the team by 24 Dec. | Tofa, 24 Dec |
 | Winners' video | 2 minutes, played at the finale. Separate from the 3-minute demo video. | Slack, 9 Dec |
-| Submission form or channel | Unpublished at 18 Dec, 09:00 WAT. Comms told one team to "just share the link of your project" when submission opens. | Slack, 14 Dec |
-| Demo video | Still not said whether the submission needs one (asked again on 17 Dec, no answer). Ours exists: `docs/demo/plainsight-demo.mp4`. | |
+| Submission form or channel | Link unpublished on 24 Dec. Comms told one team to "just share the link of your project" when submission opens. | Slack, 14 Dec; Tofa, 24 Dec |
+| Demo video | Whether the submission needs one is unpublished on 24 Dec (last asked on 17 Dec, no answer). Ours exists: `docs/demo/plainsight-demo.mp4`. | Tofa, 24 Dec |
 
 ## Log
+
+### Fri 18 to Thu 24 Dec 2026
+
+Relayed by Tofa on 24 Dec.
+
+- 18 Dec, by email: the deadline moves to Fri 8 Jan 2027.
+- The new calendar: preliminary judging 11 to 15 Jan, live judging 18 to 19 Jan, Grand Finale 27 Jan 2027.
+- By 24 Dec no mentor is assigned to the team.
+- Unpublished on 24 Dec: the submission link, the time of day of the deadline, and whether the submission needs a video.
+- Our response: the hosted demo is live since 22 Dec and stays up until the Grand Finale ends. The team builds nothing more and recruits no more volunteers (Tofa, 24 Dec).
 
 ### Mon 14 to Thu 17 Dec 2026
 
@@ -92,8 +104,11 @@ What this changes in this repo:
 
 ## Open questions for the organisers
 
-1. When do the Azure invitations arrive, and which services and quotas do they cover?
-2. Does the deployment URL need to stay live until the Grand Finale on 19 Dec?
-3. Where and how does a team submit the two URLs and the documents?
-4. Does Demo Day on 15 to 16 Dec still take place, and in what format?
-5. Which time zone does 12:00 noon refer to?
+As of 24 Dec 2026. The questions on the Azure invitation and on Demo Day are closed: access came on 14 Dec, and the new calendar replaces Demo Day.
+
+1. Where and how does a team submit the two URLs and the documents?
+2. At what time on Fri 8 Jan 2027 does submission close, and in which time zone?
+3. Does the submission need a video, and of what length?
+4. Does the deployment URL need to stay live until the Grand Finale on 27 Jan 2027?
+5. What format do the live judging days of 18 to 19 Jan take?
+6. When does the team get a mentor?
