@@ -1,8 +1,8 @@
 # Model / System Card: Plain Sight
 
-Organisers' template (`docs/05_templates/MODEL_CARD.md`, CC BY 4.0, Rise Networks), copied at commit `47ea94a`. Owner: Tofa. Written on 2 Dec 2026 from the repo as it stands. The evaluation table is generated; every other number in this card names the file it comes from.
+Organisers' template (`docs/05_templates/MODEL_CARD.md`, CC BY 4.0, Rise Networks), copied at commit `47ea94a`. Owner: Tofa. Written on 2 Dec 2026, last updated on 24 Dec 2026. The evaluation table is generated; every other number in this card names the file it comes from.
 
-Two things are still open and the card says so where they matter: the team's own test set is a smoke test of seven recorded clips (two or three per language, in Hausa, Yorùbá and Igbo, with references that no native speaker has checked), so its per-language numbers are a first reading and Yorùbá is the weakest language for speech; and Tofa has not yet reviewed or confirmed the model choices.
+Two limits apply throughout. First, the team's own test set is a smoke test of seven recorded clips (two or three per language, in Hausa, Yorùbá and Igbo), so its per-language numbers are a first reading; Yorùbá is the weakest language for speech. More clips, a native speaker's check of the references and a second labeller: Not run. The team had no participants and recruits none before submission. Second, Tofa ruled on 24 Dec 2026 that the speech models stay as they are for the submission; he has not signed off the other model choices (`docs/AI_ASSISTANCE_LOG.md`).
 
 ## Summary
 
@@ -16,9 +16,9 @@ Plain Sight is a pipeline, not one model. It takes an election observer's spoken
 | | |
 | --- | --- |
 | Version | Service 0.1.0. Each stored output carries the id and version of each model that produced it. |
-| Date | 2 Dec 2026 |
+| Date | 2 Dec 2026; updated 24 Dec 2026 |
 | Authors | Team Farinu: Tofarati Farinu, Bunmi Farinu. Built with Claude Code (`docs/AI_ASSISTANCE_LOG.md`). |
-| Where it runs | On the team's own machine or container. No report, audio or text goes to a hosted model or API. |
+| Where it runs | On the machine that runs the stack: the team's laptop, or the hosted demo's machine on the hackathon's Azure, which has no GPU and runs the CPU models. No report, audio or text goes to a hosted model or API. |
 | Models in use | The tables under "Speech models" and "Translation and triage models" below, each with a pinned revision and a licence. |
 
 ## Intended use
@@ -46,7 +46,7 @@ Full detail per dataset: `docs/DATASHEET.md`. Licences: `docs/THIRD_PARTY_LICENC
 - **What the team trained.** One model only: the triage classifier. It trains at start-up, in seconds, on the organisers' 400 synthetic incident reports (CC BY 4.0, English, all fictional) and 140 synthetic paraphrases in English and Pidgin written for this project (`services/ai/plainsight_ai/triage/data/paraphrases.csv`). All of it is synthetic. None of it is real observer speech or text.
 - **What the team did not train.** The speech and translation models are other people's open models, used as published at pinned revisions. Their training data is described, as far as it could be checked, in the tables below. For Whisper and MADLAD-400 the sources are not itemised by their authors.
 - **Tuning data.** A synthetic dev set of 68 reports (`eval/triage/devset.csv`) chose the triage model and the starting threshold.
-- **Test data.** The team's multilingual test set (`data/testset`) is held out from all of the above. On 14 Dec 2026 it holds seven recorded clips: two Hausa, three Yorùbá and two Igbo. Their reference text is withheld from the public repository because the speakers did not consent to publication. Public clips from FLEURS and the Nigerian Pidgin ASR corpus scored the speech models; nothing was trained or tuned on them, and none of their audio or sentences is in the repo.
+- **Test data.** The team's multilingual test set (`data/testset`) is held out from all of the above. It holds seven recorded clips and gets no more before the submission: two Hausa, three Yorùbá and two Igbo. Their reference text is withheld from the public repository because the speakers did not consent to publication. Public clips from FLEURS and the Nigerian Pidgin ASR corpus scored the speech models; nothing was trained or tuned on them, and none of their audio or sentences is in the repo.
 - **Known gaps.** No real observer reports. No Nigerian-accented English test data that passed the licence rule. No spontaneous speech. No Hausa, Yorùbá or Igbo text in the triage training data: those reports are classified from their machine translation.
 
 ## Evaluation
@@ -72,7 +72,8 @@ Generated from `eval/results/*.json` by `python eval/run_all.py`. Do not edit th
 
 **How to read the table.** The triage and speech rows come from the team's test set: two or three clips per language, which makes them a smoke test, with references that no native speaker has checked. The triage model suggested a category on none of the seven clips, so the precision column is empty. The other rows are measured on synthetic text written for the harness, so they show that a rule or a property holds on those cases, not how the system does on real reports.
 
-- **Test set construction.** Planned: reports per language, voice and typed, plain, paraphrased and code-switched, labelled by two people apart (`data/testset/README.md`).
+- **Test set construction.** Planned: 25 reports per language, voice and typed, plain, paraphrased and code-switched, labelled by two people apart (`data/testset/README.md`). Done: seven voice clips, labelled once by an AI tool. The rest: Not run. The team had no participants and recruits none before submission.
+- **What the missing checks mean for the numbers.** A wrong reference or label moves a score up or down, and with two or three clips per language one clip moves triage accuracy by 33 to 50 points. No translation has a human rating. No number here covers Pidgin or English on the team's own recordings.
 - **Leakage.** Before any suite runs, the harness compares each test text and clip with the training data, the tuning data and the prompt examples, and stops on a copy or a near copy (`eval/harness/leakage.py`).
 - **Intervals.** Each rate carries a 95% interval in `docs/EVALUATION_REPORT.md`.
 - **Baseline.** The shipped triage model is the organisers' baseline design with extra synthetic training text. The triage suite scores both on the same test-set inputs (`docs/EVALUATION_REPORT.md`, triage section).
@@ -96,7 +97,7 @@ No error analysis on real observer reports exists yet.
 ## Fairness and bias
 
 - **Languages are not served equally.** On public clips the speech error rate differs widely between languages, and translation quality drops from Hausa to Igbo to Yorùbá (`eval/bakeoff/RESULTS.md`, `eval/translation/RESULTS.md`). An observer who reports in Yorùbá gets a worse transcript and a worse translation than one who reports in English, and so a less reliable first sort.
-- **Pidgin** is not translated. The triage model reads it directly; it saw synthetic Pidgin paraphrases in training, written by one author and reviewed by no native speaker.
+- **Pidgin** is not translated. The triage model reads it directly; it saw synthetic Pidgin paraphrases in training, written by one author. A native speaker's review of those lines: Not run. The team had no participants and recruits none before submission.
 - **Accent, gender, age.** Not measured. The public English clips are American-accented. Nothing is known yet about how the models do on Nigerian-accented English, on older speakers or by gender.
 - **Party neutrality.** Swapping one fictional party name for another changed no category, severity or abstention on the synthetic reports (the table above). Real party names were never used, in training or in tests.
 - **Dialects** within each language: not tested.
@@ -122,7 +123,7 @@ No error analysis on real observer reports exists yet.
 ## Ethical and legal considerations
 
 - **Nonpartisan.** Categories describe process events. Test data uses fictional parties. The party-swap test guards the triage model.
-- **Data protection (NDPA 2023).** A voice recording is personal data. The system stores no observer name, phone number, email, position or network address; audio is deleted after review and the deletion is logged; exports mask names by default. Lawful basis and consent wording are open questions for the legal mentor (the team's list of questions for the mentors, which is not published).
+- **Data protection (NDPA 2023).** A voice recording is personal data. The system stores no observer name, phone number, email, position or network address; audio is deleted after review and the deletion is logged; exports mask names by default. Lawful basis and consent wording are not settled. The team meant to ask a legal mentor, and none had been assigned by 24 Dec 2026, so a pilot needs its own legal review.
 - **Electoral law.** The system declares nothing, rules on nothing and publishes nothing. It touches no INEC system and no real electoral data. Any pilot needs separate written authorisation.
 - **Misuse.** A false report signed by an enrolled device is still false: a signature proves origin and integrity, not truth. Corroboration links are hints, since several reports can be wrong together. An unmasked export can name people, so only an admin can make one, and the log records it.
 - **Model licences.** Each shipped model and its checked training data carry a licence that allows this use; several stronger candidates were left out because their licence chain could not be verified (`eval/bakeoff/CANDIDATES.md`).
@@ -147,7 +148,22 @@ Numbers: `eval/bakeoff/RESULTS.md`, which the bake-off script generates. Licence
 
 - **Excluded on licence:** SBPN base and large (CC-BY-NC-SA-4.0); CLEAR Global w2v-BERT models for Yorùbá and Igbo (trained on non-commercial NaijaVoices) and for Hausa (training-data terms gated and unreadable); NaijaVox 2.0 and KhayaAI w2v-bert-pcm (training-data sources not verified).
 - **Excluded on size:** Omnilingual ASR at 3B and 7B.
-- **Not run:** Omnilingual ASR LLM variants at 300M and 1B. They may beat the CTC models and may fit 8 GB. Their adapter is written and pinned (`eval/bakeoff/candidates.py`, 22 Dec 2026); the weights wait for a 15.7 GB download.
+- **Measured and not shipped: Omnilingual ASR LLM 1B v2** (`hf-audio/omniasr-llm-1b-v2` at `c1cfc34cf1a3`, Apache-2.0), scored on 22 Dec 2026. **Reason: it needs a GPU, and the hosted demo has none.** Tofa decided on 24 Dec 2026 that the service does not switch. Its adapter (`services/ai/plainsight_ai/asr/llm.py`) serves the bake-off only.
+
+  | Word error rate (character error rate) | CTC 1B, in use | LLM 1B v2 |
+  | --- | --- | --- |
+  | Hausa, 100 public clips | 30.6% (10.7%) | 34.0% (17.3%) |
+  | Yorùbá, 100 public clips | 54.3% (17.8%) | 51.9% (20.5%) |
+  | Igbo, 100 public clips | 47.5% (15.0%) | 35.1% (14.1%) |
+  | Hausa, 2 clips of the team | 52.7% (17.9%) | 29.0% (11.7%) |
+  | Yorùbá, 3 clips of the team | 84.5% (43.8%) | 63.4% (30.8%) |
+  | Igbo, 2 clips of the team | 74.2% (30.0%) | 45.8% (20.3%) |
+
+  - Source: `eval/bakeoff/RESULTS.md`, sections 2 and 8, with the intervals. On public clips the two models separate on word error rate for Igbo only. On the team's clips the LLM makes fewer errors on every clip, and those are seven clips with unchecked references.
+  - **Memory on a GPU:** 4.6 GB for the model alone, against 2.1 GB for CTC 1B. With every model of the service loaded at full size the card needed 8.8 GB, more than the laptop's 8 GB. Taking turns with the translator brought the peak to 6.8 GB, with 10.7 GB of RAM. That is a measurement, not service code.
+  - **On a processor alone:** 10.4 GB at the peak and 34.8 s per clip on average, 2.2 times the length of the audio (nine public clips, four threads of the development laptop). The hosted demo has four vCPUs and 16 GB for the whole stack. It was not tried there.
+  - The memory and timing figures in the last two points come from `docs/AI_ASSISTANCE_LOG.md`, 22 Dec 2026.
+- **Not run:** Omnilingual ASR LLM 300M. Its 6.55 GB download was left out on a metered connection.
 - **The headline scores predate a change in the service.** The run of 30 Nov gave the CTC models windows of 30 s. Since early December the service cuts recordings at pauses into pieces of 15 s or less, because the 1B model fails on natural speech past about 20 s. On 100 public clips per language, the word error rate with that cutting is 30.6% (27.1 to 34.7) for Hausa, 54.3% (50.3 to 58.8) for Yorùbá and 47.5% (43.7 to 51.4) for Igbo; with 30 s windows it was 25.4%, 54.2% and 45.0%. Clips of 15 s or less score the same either way. On the team's seven natural-speech clips the cutting helps: Hausa falls from 79.3% to 52.7%, Yorùbá from 97.1% to 84.5% and Igbo from 83.9% to 74.2%. `RESULTS.md` holds the run with the cutting (22 Dec 2026); the 30 s figures for the team's clips come from a side check that day and are not stored there.
 - **Limits to carry into the final card:** scores come from public read speech, not observer reports; English was American-accented; the Pidgin model trained on the same corpus its test clips come from; the team's own clips are few (two or three per language) and are voice notes, not recordings made through the app; Yorùbá output often lacks correct tone marks.
 - **Weight files:** each loads from `safetensors` at a pinned commit with `trust_remote_code` off. `RESULTS.md`, section 7, lists a SHA-256 per file.
@@ -161,7 +177,7 @@ The API reaches speech-to-text through one interface (`apps/api/src/services/stt
 | `local` (default) | The models in the table above, in the project's model service | Always, unless a setting names another provider. It also takes over when another provider fails on a clip. | None |
 | `azure` | Azure LLM Speech, fast transcription API version `2025-10-15`, a hosted proprietary model | Only with `AZURE_SPEECH_KEY` and `AZURE_SPEECH_ENDPOINT` set and `STT_PROVIDER` or a language override naming it. Hausa, Yorùbá, Igbo and English. Never Pidgin. | None: the API returns 0 |
 
-- No live Azure call has been made. The provider was written from Microsoft's documentation as read on 4 Dec 2026, and its tests mock the HTTP call. Its accuracy on the team's languages is unknown.
+- Azure ran live once, on 22 Dec 2026, as a test: 300 public FLEURS clips, from a resource in North Europe that was deleted the same day. Word error rate: Hausa 31.9%, Yorùbá 83.4%, Igbo 54.7% (`eval/stt-bench/README.md`). None of the team's clips went to it. It is behind the local model on Yorùbá and Igbo, and no deployment uses it. The provider's own tests mock the HTTP call.
 - With Azure on, the recording leaves Nigeria for a European region (`docs/SAFETY_AND_LIMITATIONS.md`).
 - `npm run stt:bench` scores each configured provider on local clips with the bake-off's normalisation and error rates (`eval/stt-bench/README.md`).
 
@@ -210,12 +226,12 @@ Numbers: `eval/translation/RESULTS.md` and `eval/triage/RESULTS.md`. The pins li
 - **MADLAD-400 training data:** web-crawled text described in the MADLAD-400 paper; Google publishes the model under Apache-2.0. We did not itemise the sources.
 - **4-bit loading:** bitsandbytes (MIT). The scores above come from the 4-bit model as the service loads it.
 - **Triage training data:** the organisers' 400 synthetic incident reports (CC BY 4.0) and 140 synthetic paraphrases in English and Pidgin written for this project (`services/ai/plainsight_ai/triage/data/paraphrases.csv`). Nothing from `data/testset`.
-- **Triage on the dev set:** first choice right on 79% of 56 synthetic reports (95% interval 68% to 89%). At the starting threshold of 0.6 it suggested on 20% of them and each suggestion was right. The dev set is synthetic and written by the same author as the paraphrases, so these numbers flatter the model. Source: `eval/triage/RESULTS.md`. The team's test set will give the first fair measure.
+- **Triage on the dev set:** first choice right on 79% of 56 synthetic reports (95% interval 68% to 89%). At the starting threshold of 0.6 it suggested on 20% of them and each suggestion was right. The dev set is synthetic and written by the same author as the paraphrases, so these numbers flatter the model. Source: `eval/triage/RESULTS.md`. The team's test set gives a first reading on seven clips (the evaluation table above): no suggestion on any of them at this threshold.
 - **Severity** from the baseline is the category's typical severity. The starter data gives no signal to learn severity from.
 - **Reason line:** built by the service from the category's description. No model writes free text.
 - **Abstention:** confidence under the threshold, an empty transcript, or a category outside the list gives no suggestion, and the dashboard shows "Needs manual review".
 - **Prompt injection:** the baseline counts words and cannot follow an instruction; all six injected dev reports kept their label. Both LLMs followed injected text in some cases, one reason they are off.
-- **CPU mode** (a machine with no GPU): Omnilingual ASR CTC 300M for Hausa, Yorùbá and Igbo, Whisper large-v3-turbo for English and Pidgin, M2M100 418M for translation, the same triage model. Slower and less accurate. Timed on the development laptop with the GPU switched off (`eval/results/performance_cpu.json`), not yet on a machine that has no GPU.
+- **CPU mode** (a machine with no GPU): Omnilingual ASR CTC 300M for Hausa, Yorùbá and Igbo, Whisper large-v3-turbo for English and Pidgin, M2M100 418M for translation, the same triage model. Slower and less accurate. Timed on the development laptop with the GPU switched off (`eval/results/performance_cpu.json`), and not on a machine without one, apart from two synthetic English clips of 9.5 s on the hosted demo, which took 11.8 and 12.0 s in the AI step (22 Dec 2026).
 - **Safetensors:** MADLAD-400 ships its own. M2M100's main branch holds none; its pinned commit is the model hub's own conversion pull request.
 
 ## Queue ranking, corroboration and name masking (prompt 06, 2 Dec 2026)
@@ -230,7 +246,7 @@ None of the three is a trained model. Each is a fixed rule in code, so a judge c
 4. Then the number of linked reports, most first.
 5. Then the longest wait first.
 
-Each row shows its reason in words ("Severity 4, 2 linked reports"). The 0.75 threshold is a starting value. It has not been checked against confidence scores on the team's test set, which is too small for that (seven clips).
+Each row shows its reason in words ("Severity 4, 2 linked reports"). The 0.75 threshold is a starting value. It has not been checked against confidence scores on the team's test set, which is too small for that (seven clips) and stays at that size.
 
 **Corroboration** (`linkedReports`, same file). Two reports link when they share a polling unit and a category, and their capture times lie within 60 minutes of each other, edges included (`CORROBORATION_WINDOW_MINUTES`). The category is the coordinator's once reviewed, the AI's before. A rejected report links to nothing. The link raises a report in the queue and shows on the review desk. The software merges nothing; agreement between reports proves nothing by itself.
 
@@ -239,4 +255,4 @@ Each row shows its reason in words ("Severity 4, 2 linked reports"). The 0.75 th
 - Known misses: a bare name with no title, a name in lower case, a name split by the speech model. The tests record both misses as limits.
 - No named-entity model was added. Both its own licence and its training data's licence would need verifying, and no search for one was made in this prompt. The pattern list carries no licence risk.
 - Office words after a title ("Chief Electoral Officer", "Chief Justice") are skipped since prompt 07; a name after the office is still masked. The evaluation's synthetic cases found the false alarm that led to this, so those cases no longer count as unseen for it.
-- Recall and precision on synthetic cases with fictional names: the evaluation table above. On the team's test set: waits for hand-marked names.
+- Recall and precision on synthetic cases with fictional names: the evaluation table above. On the team's test set: no clip names a person, so there is nothing to score. A native speaker's check of the invented names: Not run. The team had no participants and recruits none before submission. So nobody has confirmed that the name list is typical or that no pair matches a known person.

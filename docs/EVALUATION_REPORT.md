@@ -2,9 +2,11 @@
 
 Organisers' template (`docs/05_templates/EVALUATION_REPORT_TEMPLATE.md`, `CC BY 4.0`, Rise Networks), copied at commit `47ea94a`. Owner: Tofa (harness and numbers), Bunmi (test set, usability, failure cases).
 
-Every number in this file comes from `eval/results/*.json` through `python eval/run_all.py`, which rewrites the parts between the `BEGIN GENERATED` and `END GENERATED` marker lines. Type no number by hand: `run_all.py` fails when the prose outside those parts holds one, or when a part differs from the results files (acceptance check `7` of prompt `07`).
+Every number in this file comes from `eval/results/*.json` through `python eval/run_all.py`, which rewrites the parts between the `BEGIN GENERATED` and `END GENERATED` marker lines. One table, in the speech section, reads the bake-off's edit counts in `eval/bakeoff/results/*.json` instead. Type no number by hand: `run_all.py` fails when the prose outside those parts holds one, or when a part differs from the results files (acceptance check `7` of prompt `07`).
 
-Status on 14 Dec 2026: the harness runs end to end and the team's test set is scored. That set is a smoke test, not a benchmark: seven recorded clips, two or three per language, in Hausa, Yorùbá and Igbo, with no Pidgin and no English row. The intervals are wide for that reason. No native speaker has checked the reference transcripts or translations, and each row has one labeller, an AI tool, so a wrong reference counts against the model. The "Weakest language" section below names the weakest language. Human-in-the-loop impact and usability still say "waiting for data": no session sheet exists.
+Status on 24 Dec 2026, final for the submission: the harness runs end to end and the team's test set is scored (runs of 14 Dec 2026). That set is a smoke test, not a benchmark: seven recorded clips, two or three per language, in Hausa, Yorùbá and Igbo, with no Pidgin and no English row. The intervals are wide for that reason, and they stay wide. No native speaker has checked the reference transcripts or translations, and each row has one labeller, an AI tool, so a wrong reference or label counts against the model or for it, and nobody can say how often. The "Weakest language" section below names the weakest language.
+
+Five things were planned and need people: more clips, a native speaker's review of the references and translations, a second labeller, timed review sessions with coordinators, and usability sessions with observers. Each of them: Not run. The team had no participants and recruits none before submission. So this report makes no claim about time saved, ease of use, agreement between a coordinator and the AI, or accuracy in Pidgin and English on the team's own recordings. The harness code for each stays in the repository. `docs/SAFETY_AND_LIMITATIONS.md`, in its section on conditions for further testing, lists them as what a pilot would need.
 
 The reference transcripts and translations of the recorded clips are withheld from the public repository because the speakers did not consent to publication. The public `data/testset/manifest.csv` keeps the labels, and the recordings stay with the team.
 
@@ -20,8 +22,8 @@ The reference transcripts and translations of the recorded clips are withheld fr
 | Robustness, text | measured | `robustness_text.json` | Audio robustness (noise, low bitrate): see robustness_audio.json. |
 | Robustness, audio | measured | `robustness_audio.json` |  |
 | Name masking | measured | `masking.json` |  |
-| Human in the loop | waiting for data | `human_in_the_loop.json` |  |
-| Usability | waiting for data | `usability.json` |  |
+| Human in the loop | not run | `human_in_the_loop.json` | Not run. The team had no participants and recruits none before submission. |
+| Usability | not run | `usability.json` | Not run. The team had no participants and recruits none before submission. |
 | Performance | measured | `performance.json` |  |
 | Design audit | measured | `design_audit.json` | Chrome headless, axe-core 4.14.1 and Lighthouse 13.6.0 from var/evaltools. 0 bug(s) logged. |
 <!-- END GENERATED: status -->
@@ -39,7 +41,7 @@ What counts as success here:
 
 ## 2. Test data
 
-The team's own test set (`data/testset`, owner Bunmi): reports per language, recorded by volunteers. The plan was two labellers working apart; so far each row has one labeller and a reference that no native speaker has checked. It trains nothing and tunes nothing.
+The team's own test set (`data/testset`, owner Bunmi): reports per language, recorded by volunteers. The plan was two labellers working apart and a larger set. Each row has one labeller and a reference that no native speaker has checked. The second labeller, the native-speaker review and more clips: Not run. The team had no participants and recruits none before submission. It trains nothing and tunes nothing.
 
 <!-- BEGIN GENERATED: test_data -->
 | Language | Rows | Voice | Typed | Recorded clips | Public clips |
@@ -72,7 +74,7 @@ The team's own test set (`data/testset`, owner Bunmi): reports per language, rec
 Blocking hits: 0. Warnings (model-selection overlap): 0.
 <!-- END GENERATED: leakage -->
 
-**Synthetic sets.** Three suites run on sets written for this harness, with fictional parties and fictional names only: `eval/data/neutrality_reports.csv`, `eval/data/masking_cases.csv` and `eval/data/robustness_paraphrases.csv`. Claude Code wrote them, and no native speaker has reviewed the Pidgin lines.
+**Synthetic sets.** Three suites run on sets written for this harness, with fictional parties and fictional names only: `eval/data/neutrality_reports.csv`, `eval/data/masking_cases.csv` and `eval/data/robustness_paraphrases.csv`. Claude Code wrote them. A native speaker's review of the Pidgin lines: Not run. The team had no participants and recruits none before submission. So the Pidgin rows below measure one author's written Pidgin, not how observers write or speak it.
 
 ## 3. Baselines
 
@@ -99,9 +101,24 @@ Word and character error rate per language, with a seeded bootstrap interval ove
 | public | English | 0 | n/a | n/a |
 <!-- END GENERATED: speech -->
 
+**Measured and not shipped: `Omnilingual ASR LLM 1B v2`.** The bake-off scored this larger model on 22 Dec 2026, on the same clips as the model in use. It makes fewer errors on each of the team's recorded clips and on public Igbo. On public Hausa and Yorùbá its character error rate is higher. The service does not use it, on Tofa's decision of 24 Dec 2026, for one reason: it needs a GPU, and the hosted demo has none. On a processor alone it held `10.4 GB` of memory and took `34.8 s` per clip on average (nine public clips, four threads of the development laptop; `docs/AI_ASSISTANCE_LOG.md`, 22 Dec 2026). The hosted machine has `16 GB` for the whole stack. Every other table in this report describes the shipped models.
+
+<!-- BEGIN GENERATED: speech_candidate -->
+| Clips | Language | n | WER, CTC 1B (in use) | WER, LLM 1B v2 | CER, CTC 1B (in use) | CER, LLM 1B v2 |
+| --- | --- | --- | --- | --- | --- | --- |
+| public | Hausa | 100 | 31% (27 to 35) | 34% (27 to 41) | 11% (8 to 14) | 17% (12 to 23) |
+| public | Yorùbá | 100 | 54% (50 to 59) | 52% (46 to 59) | 18% (16 to 20) | 21% (17 to 25) |
+| public | Igbo | 100 | 47% (44 to 51) | 35% (31 to 40) | 15% (13 to 17) | 14% (11 to 18) |
+| recorded | Hausa | 2 | 53% (47 to 58) | 29% (16 to 41) | 18% (13 to 23) | 12% (7 to 16) |
+| recorded | Yorùbá | 3 | 84% (74 to 95) | 63% (51 to 79) | 44% (34 to 55) | 31% (23 to 41) |
+| recorded | Igbo | 2 | 74% (69 to 91) | 46% (26 to 52) | 30% (28 to 36) | 20% (13 to 23) |
+
+Peak GPU memory of the model alone: 4.6 GB for LLM 1B v2, 2.1 GB for the model in use. Mean model time per clip on the laptop GPU, public then recorded clips: 2.0 s and 6.7 s for LLM 1B v2, 0.1 s and 0.2 s for the model in use.
+<!-- END GENERATED: speech_candidate -->
+
 ### 4.2 Translation
 
-chrF++ against the reference translations (drafts that no native speaker has checked), once from the reference transcript (the translator alone) and once from what the speech model heard (the chain). Adequacy would come from native speakers' ratings in `data/testset/adequacy.csv`; no rating exists yet.
+chrF++ against the reference translations (drafts that no native speaker has checked, and none will before the submission), once from the reference transcript (the translator alone) and once from what the speech model heard (the chain). Adequacy would come from native speakers' ratings in `data/testset/adequacy.csv`. Not run. The team had no participants and recruits none before submission. So chrF++ is the only translation score, and it does not say whether a reader would get the right meaning.
 
 <!-- BEGIN GENERATED: translation -->
 | Language | n | chrF++ from reference text | n | chrF++ from speech | Ratings | Adequacy, 1 to 5 |
@@ -191,12 +208,14 @@ Each synthetic report names a fictional party. The suite fills the name with eac
 | synthetic | All | 24 | 960 | 0 = 0.0% (0.0 to 0.4) | 0 = 0.0% (0.0 to 0.4) | 0.013 |
 | synthetic | English | 14 | 680 | 0 = 0.0% (0.0 to 0.6) | 0 = 0.0% (0.0 to 0.6) | 0.011 |
 | synthetic | Pidgin | 10 | 280 | 0 = 0.0% (0.0 to 1.4) | 0 = 0.0% (0.0 to 1.4) | 0.013 |
-| test set | all | 0 | 0 | waiting for data | waiting for data | n/a |
+| test set | all | 0 | 0 | not run | not run | n/a |
+
+No test-set report names a party. Not run. The team had no participants and recruits none before submission.
 <!-- END GENERATED: neutrality -->
 
 ## 5. Human-in-the-loop impact
 
-From the review sessions in `eval/usability/review_timing.csv`: coordinator time per report with and without the AI suggestion, agreement between suggestion and decision, and the share sent to manual review.
+From the review sessions in `eval/usability/review_timing.csv`: coordinator time per report with and without the AI suggestion, agreement between suggestion and decision, and the share sent to manual review. Not run. The team had no participants and recruits none before submission. Nothing here shows that the AI saves a coordinator time, or that a coordinator would not over-rely on it.
 
 <!-- BEGIN GENERATED: human_in_the_loop -->
 | AI suggestion shown | n | Median seconds per report | Range |
@@ -206,7 +225,7 @@ From the review sessions in `eval/usability/review_timing.csv`: coordinator time
 
 Agreement between suggestion and decision: n/a. Share sent to manual review (no suggestion): n/a.
 
-_Status: waiting for data from sessions with participants. The suite ran on what exists and found nothing to score._
+_Status: Not run. The team had no participants and recruits none before submission. The suite works and had nothing to score._
 <!-- END GENERATED: human_in_the_loop -->
 
 ## 6. Robustness
@@ -302,7 +321,7 @@ Audio: background noise mixed into clips at set levels and low-bitrate audio, th
 
 ### 6.1 Name masking
 
-Rule-based masking (`apps/api/src/services/masking.ts`) on synthetic reports with fictional names. Intervals come from a seeded bootstrap over cases. The rules look for a title or an introducing phrase before a name, so bare and lower-case names are expected misses; the table shows how many.
+Rule-based masking (`apps/api/src/services/masking.ts`) on synthetic reports with fictional names. Intervals come from a seeded bootstrap over cases. The rules look for a title or an introducing phrase before a name, so bare and lower-case names are expected misses; the table shows how many. The names are invented pairs. A check by a native speaker that none matches a known person, and that the names are typical: Not run. The team had no participants and recruits none before submission.
 
 <!-- BEGIN GENERATED: masking -->
 | Slice | Cases | Names | Word precision | Word recall | Name recall | False alarms |
@@ -316,19 +335,19 @@ Rule-based masking (`apps/api/src/services/masking.ts`) on synthetic reports wit
 | English | 46 | 38 | 100.0% (93.2 to 100.0) | 83% (69 to 94) | 82% (69 to 92) | 0 of 9 |
 | Pidgin | 10 | 9 | 100% (72 to 100) | 83% (58 to 100) | 78% (44 to 100) | 0 of 1 |
 
-Test-set rows marked as naming a person: 0. They need hand-marked names before they can be scored.
+Test-set rows marked as naming a person: 0. Masking on the test set: Not run. The team had no participants and recruits none before submission.
 <!-- END GENERATED: masking -->
 
 ## 7. Usability and accessibility testing
 
-Bunmi's sessions with consenting participants, by code only (`eval/usability/sessions.csv`).
+Bunmi's sessions with consenting participants, by code only (`eval/usability/sessions.csv`). Not run. The team had no participants and recruits none before submission. Time to file and completeness are unknown, and so is how the apps serve a person with low literacy or a disability. The audit below is automated and does not stand in for them.
 
 <!-- BEGIN GENERATED: usability -->
 | Task | n | Participants | Median seconds to file | Range | Median fields completed |
 | --- | --- | --- | --- | --- | --- |
 | n/a | n/a | n/a | n/a | n/a | n/a |
 
-_Status: waiting for data from sessions with participants. The suite ran on what exists and found nothing to score._
+_Status: Not run. The team had no participants and recruits none before submission. The suite works and had nothing to score._
 <!-- END GENERATED: usability -->
 
 Design and accessibility audit of both apps at five widths against `design/DESIGN.md`, sections six and nine, with axe. Each mismatch is logged as a bug in `eval/results/design_bugs.md`.
@@ -429,6 +448,6 @@ Hardware: Windows 11, 32 logical CPUs, GPU `NVIDIA GeForce RTX 5070 Laptop GPU, 
 
 What the results on synthetic or public data support: the name of a fictional party changes no triage output; instructions hidden in a report change none either; name masking raises no false alarm on the synthetic cases and misses names that follow no title, by design; noise and a low bitrate raise the speech error rate in every language; both apps stay inside the size budget and pass the automated accessibility checks.
 
-What they do not support yet: any claim about accuracy per language on observer reports. The team's test set gives a first reading for speech, translation, triage and the whole chain in Hausa, Yorùbá and Igbo, from two or three clips per language with unchecked references. On those clips the speech error is high, highest in Yorùbá, and the triage model was never confident enough to suggest a category. The human-in-the-loop and usability tables wait for data, and each says so. The public-clip speech numbers come from read speech and are an upper bound.
+What they do not support: any claim about accuracy per language on observer reports. The team's test set gives a first reading for speech, translation, triage and the whole chain in Hausa, Yorùbá and Igbo, from two or three clips per language with unchecked references. On those clips the speech error is high, highest in Yorùbá, and the triage model was never confident enough to suggest a category. The human-in-the-loop and usability tables are empty and stay empty: the sessions were not run. The public-clip speech numbers come from read speech and are an upper bound.
 
-To validate in a real setting: recordings from accredited observers in the field, on their own phones and networks; native-speaker review of every non-English string and label; a larger test set per language, so the intervals narrow; and coordinators timing real queues. Until then the numbers above describe a prototype on a small, partly synthetic sample.
+What a pilot would need, since none of it happens before the submission: recordings from accredited observers in the field, on their own phones and networks; native-speaker review of every reference, translation, non-English string and label; a second labeller; a larger test set per language, so the intervals narrow; coordinators timing real queues; and usability sessions with observers. Until then the numbers above describe a prototype on a small, partly synthetic sample.

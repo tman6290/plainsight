@@ -385,6 +385,13 @@ def test_readme_table_names_a_results_file_on_each_row() -> None:
         assert "`eval/results/" in line, line
 
 
+def test_a_suite_with_no_participants_reads_as_final() -> None:
+    assert report._status_line({"status": "waiting_for_data"}).startswith(
+        "_Status: Not run. The team had no participants and recruits none before submission."
+    )
+    assert report.CLOSED in report.block_usability()
+
+
 def test_readme_and_model_card_copies_match_the_results_files() -> None:
     assert report.check_copies() == []
 

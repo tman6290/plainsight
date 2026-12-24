@@ -72,7 +72,7 @@ Run on 1 Dec 2026 on the development laptop (RTX 5070 Laptop GPU, 8 GB). Device 
 - **The test sentences are not election reports.** FLEURS is read encyclopaedia-style text, with names and numbers that observers rarely use.
 - **One reference per sentence.** Scores against a single reference run low for every model.
 - **100 sentences per language.** The intervals are wide.
-- **No native speaker has read an output.**
+- **No native speaker has read an output.** The review: Not run. The team had no participants and recruits none before submission. The scores compare text with one reference and say nothing about how a reader would judge the meaning.
 - **Azure Translator was not tried.** It is a hosted service: report text would leave the machine, and it needs Tofa's say (S6.6).
 - **Safetensors.** M2M100 and OPUS-MT ship none on their main branches; their pinned commits are the model hub's own conversion pull requests. MADLAD-400 ships its own.
 - **No sentence sits in the repo.** Sources, references and outputs stay in the cache folder; the results files hold scores.

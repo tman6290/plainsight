@@ -173,8 +173,8 @@ def build_worst(results_dir: Path, raw_dir: Path) -> str:
         "# Twenty worst transcripts per language",
         "",
         "Not for publication. The reference sentences come from public corpora (CC BY 4.0). Some",
-        "name real people and parties, so this file stays out of git. Share it privately with the",
-        "native-speaker reviewers.",
+        "name real people and parties, so this file stays out of git. It was made for a review by",
+        "native speakers. Not run. The team had no participants and recruits none before submission.",
         "",
         "From the proposed model on the clean clips, worst CER first, both sides normalised.",
         "",
@@ -343,13 +343,21 @@ def build(results_dir: Path) -> str:
                 f" {scored['rtf']:.3f} | {result['peak_vram_mb']} |"
             )
             winners.append((language, key[1], result))
-    out += [""]
+    out += [
+        "",
+        "This table applies the rule to every model measured. It is not the list of shipped models:",
+        "`docs/MODEL_CARD.md` holds that. `omniasr-llm-1b` (Omnilingual ASR LLM 1B v2) was measured on",
+        "22 Dec 2026 and is not shipped: it needs a GPU, and the hosted demo has none. The service keeps",
+        "`omniasr-ctc-1b` for Hausa, Yorùbá and Igbo, and `omniasr-ctc-300m` on a machine with no GPU.",
+        "",
+    ]
 
     out += [
         "## 4. Twenty worst transcripts per language",
         "",
         "Not printed here. The run writes them to `eval/bakeoff/local/WORST_TRANSCRIPTS.md`, which git",
-        "ignores, for Bunmi and the native-speaker reviewers. Reason: the reference sentences of the",
+        "ignores, for Bunmi and native-speaker reviewers. The native-speaker review: Not run. The team had",
+        "no participants and recruits none before submission. Reason for keeping it out: the sentences of the",
         "Pidgin corpus are read news. They name real politicians and parties and repeat allegations",
         "about named people. The project keeps such text out of its repo (`docs/RED_LINES.md`), so",
         "the results files hold edit counts per clip and no sentence. The transcripts sit in the",
@@ -384,6 +392,8 @@ def choice_table(
     """One row per language and model: what Tofa picks a provider from (prompt 12, step 5)."""
     lines = [
         "## 8. Comparison for the choice per language",
+        "",
+        "Tofa's decision of 24 Dec 2026: no switch. The service keeps the CTC models (section 3 says why).",
         "",
         "Every model on Hausa, Yorùbá and Igbo, lowest CER on the clean public clips first. Second form:",
         "marks folded for Hausa, no tone marks for Yorùbá. Time per clip is model time on FLEURS and on",

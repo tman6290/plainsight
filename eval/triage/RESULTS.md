@@ -77,8 +77,8 @@ Why:
 
 ## Limits
 
-- **The dev set is synthetic and small.** 68 reports, written for this project by the same author (Claude Code) as the baseline's training paraphrases. The two files share no sentence, and the style is still close. Expect lower numbers on the team's own test set (`data/testset`, prompt 07).
-- **The baseline suggests rarely at the starting threshold.** At 0.6 it gave a suggestion on 20% of labelled reports and sent the rest to manual review. Every suggestion it did give was right. Prompt 07 tunes the threshold on the team's test set; the table above shows the trade.
+- **The dev set is synthetic and small.** 68 reports, written for this project by the same author (Claude Code) as the baseline's training paraphrases. The two files share no sentence, and the style is still close. The team's own test set holds seven recorded clips, too few to confirm or correct these numbers (`docs/EVALUATION_REPORT.md`, section 4.3). No native speaker has reviewed the Pidgin lines. Not run. The team had no participants and recruits none before submission.
+- **The baseline suggests rarely at the starting threshold.** At 0.6 it gave a suggestion on 20% of labelled reports and sent the rest to manual review. Every suggestion it did give was right. The threshold was never tuned on observer reports: seven clips are too few. The table above shows the trade.
 - **The baseline's confidence is the classifier's probability, uncalibrated.** Treat it as a ranking signal, not a chance of being right.
 - **Severity from the baseline is the category's typical severity** from `categories.json`. The organisers' starter data assigns severities almost at random within a category, so there is nothing to learn from. A coordinator sets the real severity.
 - **A bag of words can be tilted by word choice.** A report stuffed with words from another category would move the scores. It cannot be told what to do.

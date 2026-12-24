@@ -24,8 +24,10 @@ from collections.abc import Callable
 from pathlib import Path
 from typing import Any
 
+from metrics import bootstrap
+
 from . import common
-from .common import ROOT
+from .common import EVAL, ROOT
 
 REPORT = ROOT / "docs" / "EVALUATION_REPORT.md"
 BEGIN = "<!-- BEGIN GENERATED: {} -->"
@@ -42,7 +44,10 @@ LANGUAGE_NAMES = {
     "en": "English",
     "all": "All",
 }
-WAITING = "waiting for data"
+NOT_RUN = "not run"
+# Tofa's ruling of 24 Dec 2026. The results files keep the status
+# `waiting_for_data`, so a pilot can fill the sheets and run the suites as they are.
+CLOSED = "Not run. The team had no participants and recruits none before submission."
 
 
 def _r(name: str) -> dict[str, Any] | None:
@@ -84,7 +89,7 @@ def _missing(name: str) -> str:
 
 def _status_line(doc: dict[str, Any]) -> str:
     if doc["status"] == "waiting_for_data":
-        return "_Status: waiting for data from sessions with participants. The suite ran on what exists and found nothing to score._"
+        return f"_Status: {CLOSED} The suite works and had nothing to score._"
     if doc["status"] == "skipped":
         return f"_Status: not run. {doc['note']}_"
     return ""
@@ -117,10 +122,11 @@ def block_status() -> str:
             continue
         status = {
             "ok": "measured",
-            "waiting_for_data": WAITING,
-            "skipped": "not run",
+            "waiting_for_data": NOT_RUN,
+            "skipped": NOT_RUN,
         }.get(doc["status"], doc["status"])
-        rows.append([label, status, f"`{key}.json`", doc.get("note", "")])
+        note = CLOSED if doc["status"] == "waiting_for_data" else doc.get("note", "")
+        rows.append([label, status, f"`{key}.json`", note])
     return table(["Suite", "Status", "Results file", "Note"], rows)
 
 
@@ -177,6 +183,70 @@ def block_speech() -> str:
         ["Clips", "Language", "n", "WER (95% interval)", "CER (95% interval)"], rows
     )
     return out + ("\n\n" + _status_line(doc) if doc["status"] != "ok" else "")
+
+
+CANDIDATE = "omniasr-llm-1b"
+IN_USE = "omniasr-ctc-1b"
+
+
+def block_speech_candidate() -> str:
+    """Omnilingual ASR LLM 1B v2 beside the model in use, from the bake-off's edit counts."""
+
+    def read(model: str, source: str, language: str) -> dict[str, Any]:
+        name = f"{model}__{source}__{language}__clean.json"
+        path = EVAL / "bakeoff" / "results" / name
+        return json.loads(path.read_text(encoding="utf-8"))
+
+    def error(doc: dict[str, Any], unit: str) -> str:
+        got = bootstrap([(c[f"{unit}_edits"], c[f"{unit}_ref"]) for c in doc["clips"]])
+        return pct({"value": got.value, "low": got.low, "high": got.high})
+
+    rows = []
+    seconds: dict[tuple[str, str], list[float]] = {}
+    memory = {IN_USE: 0, CANDIDATE: 0}
+    for source, label in (("fleurs", "public"), ("testset", "recorded")):
+        for language in ("ha", "yo", "ig"):
+            docs = {m: read(m, source, language) for m in (IN_USE, CANDIDATE)}
+            for model, doc in docs.items():
+                memory[model] = max(memory[model], doc["peak_vram_mb"])
+                spent = seconds.setdefault((model, source), [])
+                spent += [c["seconds"] for c in doc["clips"]]
+            rows.append(
+                [
+                    label,
+                    lang(language),
+                    str(len(docs[CANDIDATE]["clips"])),
+                    *[
+                        error(docs[model], unit)
+                        for unit in ("word", "char")
+                        for model in (IN_USE, CANDIDATE)
+                    ],
+                ]
+            )
+    out = table(
+        [
+            "Clips",
+            "Language",
+            "n",
+            "WER, CTC 1B (in use)",
+            "WER, LLM 1B v2",
+            "CER, CTC 1B (in use)",
+            "CER, LLM 1B v2",
+        ],
+        rows,
+    )
+
+    def mean(model: str, source: str) -> str:
+        spent = seconds[(model, source)]
+        return f"{sum(spent) / len(spent):.1f} s"
+
+    return out + (
+        f"\n\nPeak GPU memory of the model alone: {memory[CANDIDATE] / 1000:.1f} GB for LLM 1B v2, "
+        f"{memory[IN_USE] / 1000:.1f} GB for the model in use. Mean model time per clip on the "
+        f"laptop GPU, public then recorded clips: {mean(CANDIDATE, 'fleurs')} and "
+        f"{mean(CANDIDATE, 'testset')} for LLM 1B v2, {mean(IN_USE, 'fleurs')} and "
+        f"{mean(IN_USE, 'testset')} for the model in use."
+    )
 
 
 def block_translation() -> str:
@@ -306,7 +376,7 @@ def block_weakest() -> str:
     return (
         "\n\n".join(lines)
         if lines
-        else "_Waiting for the test set: no language has been scored yet._"
+        else "_Not scored: the test set holds no row._"
     )
 
 
@@ -338,9 +408,10 @@ def block_neutrality() -> str:
                     f"{r['max_confidence_shift']:.3f}",
                 ]
             )
-    if not data["testset"]["summary"]["rows"]:
-        rows.append(["test set", "all", "0", "0", WAITING, WAITING, "n/a"])
-    return table(head, rows)
+    if data["testset"]["summary"]["rows"]:
+        return table(head, rows)
+    rows.append(["test set", "all", "0", "0", NOT_RUN, NOT_RUN, "n/a"])
+    return table(head, rows) + f"\n\nNo test-set report names a party. {CLOSED}"
 
 
 def block_robustness() -> str:
@@ -455,7 +526,13 @@ def block_masking() -> str:
                 ]
             )
     out = table(head, rows)
-    out += f"\n\nTest-set rows marked as naming a person: {data['testset_rows_mentioning_a_person']}. They need hand-marked names before they can be scored."
+    named = data["testset_rows_mentioning_a_person"]
+    out += f"\n\nTest-set rows marked as naming a person: {named}. "
+    out += (
+        "They need hand-marked names before they can be scored."
+        if named
+        else f"Masking on the test set: {CLOSED}"
+    )
     return out
 
 
@@ -691,6 +768,7 @@ BLOCKS: dict[str, Callable[[], str]] = {
     "test_data": block_test_data,
     "leakage": block_leakage,
     "speech": block_speech,
+    "speech_candidate": block_speech_candidate,
     "translation": block_translation,
     "triage": block_triage,
     "calibration": block_calibration,
@@ -815,7 +893,7 @@ def block_model_card() -> str:
                 "n/a",
                 "n/a",
                 "n/a",
-                "Waiting for the team's test set.",
+                CLOSED,
             ]
         )
     speech = _r("speech")
@@ -840,7 +918,7 @@ def block_model_card() -> str:
                 "n/a",
                 "n/a",
                 "n/a",
-                "Waiting for the team's test set.",
+                CLOSED,
             ]
         )
     masking = _r("masking")
@@ -924,9 +1002,14 @@ def block_readme() -> str:
     """The README's results table: one line per claim, each from a results file."""
     rows: list[list[str]] = []
 
-    def waiting(metric: str, name: str) -> None:
+    def not_run(metric: str, name: str) -> None:
         rows.append(
-            [metric, WAITING, "The team's test set", f"`eval/results/{name}.json`"]
+            [
+                metric,
+                NOT_RUN,
+                "The team's test set",
+                f"`eval/results/{name}.json`. {CLOSED}",
+            ]
         )
 
     for metric, name in (
@@ -939,7 +1022,7 @@ def block_readme() -> str:
     ):
         doc = _r(name)
         if doc is None or doc["status"] != "ok":
-            waiting(metric, name)
+            not_run(metric, name)
         else:
             rows.append(
                 [

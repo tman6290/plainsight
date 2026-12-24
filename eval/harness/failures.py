@@ -186,7 +186,7 @@ def _neutrality(doc: dict[str, Any]) -> list[str]:
 def _testset(doc: dict[str, Any], key: str, label: str) -> list[str]:
     cases = doc["data"].get("cases", [])
     if not cases:
-        return [f"No {label} cases yet: waiting for the test set."]
+        return [f"No {label} cases: the test set holds no scored row."]
     if key == "speech":
         cases = sorted(cases, key=lambda c: -c["wer"])[:LIMIT]
         return _table(

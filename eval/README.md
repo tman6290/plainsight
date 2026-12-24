@@ -8,7 +8,7 @@ The bake-off and the evaluation harness. Each number in the submission traces to
 | `translation/`, `triage/` | Prompt 03 | Small comparisons that pick the translation and triage models |
 | `run_all.py`, `harness/`, `data/`, `results/`, `tests/` | Prompt 07 | The full harness, its synthetic sets, its output and its tests |
 | `pipeline/run.py` | Prompt 03, repaired in 07 | Public clips through the API with a signed, enrolled device |
-| `usability/sessions.csv`, `usability/review_timing.csv` | Bunmi, 7 to 9 Dec | Time-to-file per participant code; coordinator time per report |
+| `usability/sessions.csv`, `usability/review_timing.csv` | Bunmi's sheets, planned for 7 to 9 Dec. Not run. The team had no participants and recruits none before submission. | Time-to-file per participant code; coordinator time per report. The templates and the suites stay for a pilot. |
 
 Rules:
 
@@ -45,7 +45,7 @@ Exit codes: 0 done; 1 the report check failed (a hand-typed or stale number); 2 
 | --- | --- | --- |
 | Leakage check | No (also checks the synthetic sets) | `leakage.json` |
 | Speech, WER and CER | Yes | `speech.json` |
-| Translation, chrF++ and adequacy | Yes (`data/testset/adequacy.csv` for ratings) | `translation.json` |
+| Translation, chrF++ and adequacy | Yes (`data/testset/adequacy.csv` for ratings: none, final) | `translation.json` |
 | Triage, against the organisers' baseline | Yes | `triage.json` |
 | End to end | Yes | `end_to_end.json` |
 | Neutrality, party swap | No (synthetic); test-set rows too when present | `neutrality.json` |

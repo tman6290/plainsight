@@ -53,7 +53,7 @@ local     yo, tone marks removed  3      0       74.8%  33.1%  1.7 s
 local     all                     8      0       76.3%  36.5%  1.6 s
 ```
 
-This is the run of 6 Dec 2026: the team's first eight clips, local models, GPU mode, references not yet checked by a native speaker.
+This is the run of 6 Dec 2026: the team's first eight clips, local models, GPU mode, references not checked by a native speaker.
 
 - WER and CER are corpus-level: total edits over total reference length.
 - The text is normalised first, by the same rules as the speech bake-off. `apps/api/src/services/stt/score.ts` is a port of `eval/bakeoff/normalise.py` and `eval/bakeoff/metrics.py`, and `apps/api/test/stt.score.test.ts` pins it to the Python results.
@@ -67,5 +67,5 @@ This is the run of 6 Dec 2026: the team's first eight clips, local models, GPU m
 - No confidence interval. With a handful of clips a difference of a few points means little.
 - Digits count as written: "5" and "five" are different words.
 - In the main Hausa row, hooked letters count as written. A reference typed without them is scored against a model that writes them, and the other way round. The marks-folded row shows how much of the error that is.
-- A reference that no native speaker has checked puts its own errors into the score.
+- A reference that no native speaker has checked puts its own errors into the score. The check: Not run. The team had no participants and recruits none before submission.
 - Azure LLM Speech ran once, on 22 Dec 2026: the 300 public FLEURS clips of the bake-off as WebM/Opus, from a test resource in North Europe that was deleted the same day. WER: Hausa 31.9%, Yorùbá 83.4% (40.5% with tone marks removed), Igbo 54.7% (99 clips; one call failed with a server error). Mean call: 0.8 to 1.6 s. `results/azure-fleurs-opus-2026-12-22.json` holds the edit counts per clip. None of the team's clips went to Azure.
