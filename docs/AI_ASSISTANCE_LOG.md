@@ -616,3 +616,27 @@ The hackathon code of conduct asks each team to disclose AI-tool assistance: whi
 - Not done or not verified: load on demand is a measurement, not service code yet. Nothing ran on the Azure machine. The CPU figures come from a laptop processor, which is likely faster per thread than the machine's.
 - Checks for Tofa by hand: decide how LLM 1B enters the service.
 - Sign-off: PENDING
+
+### 2026-12-24: prompt 13, close-out before the submission
+- Asked for by Tofa. Tool: Claude Code (Opus 5.6). Branch: `chore/13-close-out`, off `release/submission` (a9e56d3). Nothing pushed.
+- AI wrote: the merges of `chore/11-azure-deploy-live` (ce332dc) and `chore/12-speech-lift` (6d8ed1f), with one conflict, in this log, where both sides stay in date order; the record of Omnilingual ASR LLM 1B v2 as measured and not shipped; the final wording for each item that needed people, in the documents and in the generators (`eval/harness/report.py`, `eval/harness/failures.py`, `eval/bakeoff/report.py`), with one new test; the list of what a pilot would need (`docs/SAFETY_AND_LIMITATIONS.md`, section 5); the new dates in `docs/ORGANISER_UPDATES.md`, `CLAUDE.md` and the documents that quoted the old ones. No app, API or model service code changed on this branch beyond the two merges.
+- Human wrote or decided: Tofa ruled that the team recruits no more volunteers, that the speech models stay as they are and that this is the last build session. The new deadline, the judging dates and the missing mentor come from Tofa; the tool did not see the email or Slack.
+- Checks run by the tool:
+  - `npm run typecheck` and `npm run lint`: passed.
+  - `npx vitest run`, by project: 567 tests in 28 files passed (API 395; shared, observer and dashboard 172).
+  - `pytest eval/bakeoff/tests eval/tests`: 53 passed. `ruff check services/ai eval`: passed.
+  - The generated documents, rebuilt from the stored results with no model run: no difference left, and the number check reports no problem.
+  - `npm run docs:check`: 2 of 16 documents open, `docs/SECURITY.md` (112 rows) and this log. Both need Tofa's sign-off.
+  - `GET /v1/health` on both names of the hosted demo: 200, version 0.1.0.
+- Not done or not verified: no evaluation was rerun, so each number is the stored one. `services/ai/tests` did not run in this session. Nothing on the hosted demo was tested beyond the health route. No result of the CI workflow on GitHub was read. No phone was used.
+- Later, not done here:
+  - The note in `packages/shared/data/languages.json` still asks for a native speaker's sign-off before the submission.
+  - LLM 1B v2 has a licence line in `docs/MODEL_CARD.md` and none in `scripts/licence-manifest.json`, so `docs/THIRD_PARTY_LICENCES.md` leaves it out.
+  - The comment at the top of `.github/workflows/ci.yml` says that the workflow has not run yet.
+  - Loading LLM 1B on demand, for a machine with a GPU.
+- Checks for Tofa by hand:
+  1. Read the diff, then merge and push. Tag the submitted commit: `v1.0.0-submission` marks 14 Dec.
+  2. Check the dates in `docs/ORGANISER_UPDATES.md` against the email of 18 Dec.
+  3. Fill in the sign-offs of this log, the "Checked by" cells of `docs/SECURITY.md` and the four compliance boxes of `docs/SAFETY_AND_LIMITATIONS.md`.
+  4. Agree to the cost of the hosted demo until 27 Jan 2027: about US$235 at list price, on the organisers' subscription (`deploy/azure/README.md`).
+- Sign-off: PENDING
