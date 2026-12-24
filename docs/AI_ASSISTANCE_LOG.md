@@ -547,3 +547,19 @@ The hackathon code of conduct asks each team to disclose AI-tool assistance: whi
 - Independent review: a separate Claude agent, which had not seen the work, reviewed the branch. It found that `check` would stop on a role that cannot read subscription-level quota, Caddy logged client addresses on failed requests, a cut-off `create` could leave the dashboard's address unattached, the install died with a dropped SSH connection, the demo seed could lose its invite links on a failed check, and smaller points (one trusted address instead of a range, a root-only log, retries, an email for the certificate fallback, a burstable machine size). Each is fixed on this branch, and a killed install no longer reports success.
 - Checks for Tofa by hand: read the diff, the documents commit above all. Run `npm run azure -- check`, then decide on `create`. After `ship`, run `status`, sign in, file a typed and a voice report from a phone, and time the voice report. Tick the four compliance boxes in `docs/SAFETY_AND_LIMITATIONS.md` only after checking each.
 - Sign-off: PENDING
+
+### 2026-12-22: prompt 11, the live deployment on Azure
+- Asked for by Tofa. Tool: Claude Code (Opus 5.6). Branch: `chore/11-azure-deploy-live`, off `release/submission`. Not pushed.
+- AI wrote: the updates to `README.md` (Demo), `docs/ARCHITECTURE.md` (section 7.1 and one decision), `docs/submission-form-draft.md`, `docs/SECURITY.md` (one row) and `deploy/azure/README.md` (the size in use). No code changed.
+- AI ran on Azure, with Tofa's go-ahead: `az login` (Tofa signed in, with a second factor), `npm run azure -- check`, `create --size Standard_D4as_v7`, `ship`, `status`, `password`, `ssh-close`. The resource group holds the machine, its disk, a network card, two public addresses, a network and its security group.
+- Human wrote or decided: Tofa approved the machine, and on 22 Dec the size, after the script's default size had no quota.
+- Checks run by the tool:
+  - Before `create`: the kit names no disk device, and the Ubuntu 24.04 image is generation 2 with SCSI and NVMe support.
+  - `GET /v1/health` over HTTPS on both names: 200, `{"status":"ok","version":"0.1.0"}`. The response headers match `headers.ts` value for value on both apps.
+  - `docker ps`: `ai`, `api` and `db` healthy, `web` up. Memory in use: 4.8 of 15 GB.
+  - In a browser at 390 px: opened an invite, set up the device, filed one typed synthetic report, opened its receipt ("Signature valid", log entry 18).
+  - Tofa signed in to the dashboard (the tool may not type a password into a hosted site). The tool then read the queue: 10 reports waiting, the typed one and both voice ones among them, and "Log intact, 25 entries".
+  - Two voice reports with a 9.5 s synthetic English voice, sent by a script with its own device: the AI step took 11.8 and 12.0 s on the CPU. A copy with the polling unit changed was refused (401 `bad_signature`).
+- Not done or not verified: no real phone, no voice report in Hausa, Yorùbá, Igbo or Pidgin on the machine, and no restart of the machine.
+- Checks for Tofa by hand: enrol the iPhone with an invite and file one typed and one voice report. Leave the deployment untouched until the Grand Finale ends, then follow "Teardown".
+- Sign-off: PENDING

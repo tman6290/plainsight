@@ -29,6 +29,8 @@ It does **not** need a PostgreSQL Flexible Server (the database runs in a contai
 
 On the machine: Docker, the Compose plugin and Caddy, all from Ubuntu's own archive. Caddy gets the certificates from Let's Encrypt and forwards each name to the web container on `127.0.0.1`. PostgreSQL, the API and the model service sit on the Compose network and publish nothing. Every resource carries the tags `project=plainsight`, `team=Farinu`, `data=synthetic-only`.
 
+**Size in use.** The subscription has no quota for `Standard_D4s_v5` (22 Dec 2026), so the live machine is a `Standard_D4as_v7`. Add `--size Standard_D4as_v7` to `create` if you run it again.
+
 **Cost to the organisers' subscription.** Azure's retail price list gives US$0.254 an hour for a Linux `Standard_D4s_v5` in South Africa North (read 18 Dec 2026). With the disk and the two addresses, about US$6.50 a day, about US$45 for a week. A burstable `Standard_B4ms` costs US$0.217 an hour, but the CPU speech models would use up its credits and slow voice reports during judging (`--size Standard_B4ms` if Labs prefers it). Stopping the machine (deallocate) stops the compute charge; the disk and addresses stay.
 
 **Why one machine and not managed services.** It is the same stack the fresh-clone test proved (`docs/fresh-clone-test.md`), so nothing new can break on the day. It keeps the model service and the database off the internet. It waits on no capacity request: PostgreSQL Flexible Server in South Africa North was refused for lack of capacity to another team on 15 Dec. And it costs less than the managed parts would.

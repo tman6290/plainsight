@@ -30,7 +30,8 @@ Track 5 brief, problem statements 5A, 5B, 5C and 5E. Full statement: `docs/PROBL
 ## Demo
 
 - Video (2 minutes 24 seconds): [docs/demo/plainsight-demo.mp4](docs/demo/plainsight-demo.mp4), 11.7 MB. Synthetic data only. The narration and the Hausa report voice are AI-generated (see `docs/AI_ASSISTANCE_LOG.md`, 14 Dec).
-- Hosted demo: on the hackathon's Azure, deployed with `deploy/azure` (its README gives the runbook). Until it is live, the Docker setup below is the way to run the prototype. Judges get the demo sign-in through the submission form.
+- Hosted demo, live since 22 Dec 2026 on the hackathon's Azure (`deploy/azure` holds the runbook): the dashboard is https://plainsight-dashboard.southafricanorth.cloudapp.azure.com and the observer app is https://plainsight-observer.southafricanorth.cloudapp.azure.com. Synthetic data only.
+- How a judge gets in: sign in to the dashboard with the demo account from the submission form, open "Invites and devices", create an invite and open its link on a phone. Each link works once, on one phone, for 7 days.
 - History: the public repository holds the prototype as submitted, in one commit. `docs/AI_ASSISTANCE_LOG.md` carries the record of the work, task by task.
 - The two moments the demo shows: a report filed in airplane mode reaches the dashboard once the network returns; and a report edited in the database is flagged while the observer's receipt proves the original (`docs/demo/moment-2.md`).
 
