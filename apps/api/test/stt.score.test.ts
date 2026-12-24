@@ -3,6 +3,7 @@ import {
   clipCounts,
   editDistance,
   normalise,
+  normaliseFolded,
   normaliseToneless,
   rate,
   stripToneMarks,
@@ -406,6 +407,95 @@ describe("score port matches the Python scorer", () => {
     it("counts edits for the normalised pair", () => {
       expect(clipCounts(c.normRef, c.normHyp)).toEqual(c.counts);
     });
+  });
+});
+
+interface FoldedCase {
+  name: string;
+  ref: string;
+  hyp: string;
+  foldedRef: string;
+  foldedHyp: string;
+  /** Word edits of the strict form, which the fold must not replace. */
+  strictWordEdits: number;
+  counts: ClipCounts;
+}
+
+// From normalise_folded in eval/bakeoff/normalise.py, by the rule above.
+const FOLDED: FoldedCase[] = [
+  {
+    name: "hooked letters",
+    ref: "\u018aan \u0199asa ya ga \u0253arawo, \u01b3ar uwa!",
+    hyp: "Dan kasa ya ga barawo yar uwa",
+    foldedRef: "dan kasa ya ga barawo yar uwa",
+    foldedHyp: "dan kasa ya ga barawo yar uwa",
+    strictWordEdits: 4,
+    counts: { wordEdits: 0, wordRef: 7, charEdits: 0, charRef: 29 },
+  },
+  {
+    name: "glottal y digraph",
+    ref: "\u01b4an sanda sun zo",
+    hyp: "\u02bcyan sanda sun zo",
+    foldedRef: "yan sanda sun zo",
+    foldedHyp: "yan sanda sun zo",
+    strictWordEdits: 1,
+    counts: { wordEdits: 0, wordRef: 4, charEdits: 0, charRef: 16 },
+  },
+  {
+    name: "apostrophe in a word",
+    ref: "Ma\u2019aikata sun iso",
+    hyp: "maaikata sun iso",
+    foldedRef: "maaikata sun iso",
+    foldedHyp: "maaikata sun iso",
+    strictWordEdits: 1,
+    counts: { wordEdits: 0, wordRef: 3, charEdits: 0, charRef: 16 },
+  },
+  {
+    name: "tone and length marks",
+    ref: "b\u00e0bb\u00e1 s\u00e2",
+    hyp: "babba sa",
+    foldedRef: "babba sa",
+    foldedHyp: "babba sa",
+    strictWordEdits: 2,
+    counts: { wordEdits: 0, wordRef: 2, charEdits: 0, charRef: 8 },
+  },
+  {
+    name: "decomposed marks",
+    ref: "ba\u0300bba\u0301 k\u0323asa",
+    hyp: "babba kasa",
+    foldedRef: "babba kasa",
+    foldedHyp: "babba kasa",
+    strictWordEdits: 2,
+    counts: { wordEdits: 0, wordRef: 2, charEdits: 0, charRef: 10 },
+  },
+  {
+    name: "capital hooked letters",
+    ref: "\u018aAKI \u0198OFA \u0181ERA",
+    hyp: "daki kofa bera",
+    foldedRef: "daki kofa bera",
+    foldedHyp: "daki kofa bera",
+    strictWordEdits: 3,
+    counts: { wordEdits: 0, wordRef: 3, charEdits: 0, charRef: 14 },
+  },
+  {
+    name: "a real error stays",
+    ref: "\u0199ofar \u0257akin za\u0253e",
+    hyp: "kofa dakin zabe",
+    foldedRef: "kofar dakin zabe",
+    foldedHyp: "kofa dakin zabe",
+    strictWordEdits: 3,
+    counts: { wordEdits: 1, wordRef: 3, charEdits: 1, charRef: 16 },
+  },
+];
+
+describe("the marks-folded form matches the Python scorer", () => {
+  it.each(FOLDED)("$name", (c) => {
+    expect(normaliseFolded(c.ref)).toBe(c.foldedRef);
+    expect(normaliseFolded(c.hyp)).toBe(c.foldedHyp);
+    expect(clipCounts(c.foldedRef, c.foldedHyp)).toEqual(c.counts);
+    expect(clipCounts(normalise(c.ref), normalise(c.hyp)).wordEdits).toBe(
+      c.strictWordEdits,
+    );
   });
 });
 

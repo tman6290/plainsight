@@ -1,0 +1,78 @@
+{
+ "schema_version": 1,
+ "model_key": "whisper-large-v3-turbo",
+ "model_id": "openai/whisper-large-v3-turbo",
+ "model_version": "41f01f3fe87f28c78e2fbf8b568835947dd65ed9",
+ "model_family": "whisper",
+ "model_licence": "MIT",
+ "licence_status": "clear",
+ "model_note": "Smaller decoder. No Igbo or Pidgin token.",
+ "weights": [
+  {
+   "repo_id": "openai/whisper-large-v3-turbo",
+   "revision": "41f01f3fe87f28c78e2fbf8b568835947dd65ed9",
+   "file": "model.safetensors",
+   "bytes": 1617824864,
+   "sha256": "542566a422ae4f3fd23f1ba11add198fca01bbf82e66e6a2857b3f608b1eb9d1"
+  }
+ ],
+ "source": "testset",
+ "language": "yo",
+ "variant": "clean",
+ "decode_language": "<|yo|>",
+ "decoding": "greedy, 30 s windows",
+ "device": "cuda",
+ "gpu": "NVIDIA GeForce RTX 5070 Laptop GPU",
+ "precision": "float16",
+ "load_seconds": 1.61,
+ "peak_vram_mb": 1624,
+ "peak_vram_reserved_mb": 1794,
+ "limit": null,
+ "seed": 20261130,
+ "versions": {
+  "python": "3.15.0",
+  "torch": "2.14.1+cu130",
+  "transformers": "5.24.1"
+ },
+ "clips": [
+  {
+   "clip_id": "yo-001",
+   "audio_seconds": 24.363,
+   "seconds": 1.6535,
+   "char_edits": 542,
+   "char_ref": 392,
+   "word_edits": 218,
+   "word_ref": 95,
+   "toneless_char_edits": 537,
+   "toneless_char_ref": 380,
+   "toneless_word_edits": 217,
+   "toneless_word_ref": 95
+  },
+  {
+   "clip_id": "yo-002",
+   "audio_seconds": 40.808,
+   "seconds": 2.072,
+   "char_edits": 1430,
+   "char_ref": 754,
+   "word_edits": 467,
+   "word_ref": 193,
+   "toneless_char_edits": 1365,
+   "toneless_char_ref": 739,
+   "toneless_word_edits": 461,
+   "toneless_word_ref": 193
+  },
+  {
+   "clip_id": "yo-003",
+   "audio_seconds": 52.608,
+   "seconds": 1.8071,
+   "char_edits": 1068,
+   "char_ref": 870,
+   "word_edits": 426,
+   "word_ref": 201,
+   "toneless_char_edits": 1043,
+   "toneless_char_ref": 851,
+   "toneless_word_edits": 426,
+   "toneless_word_ref": 201
+  }
+ ]
+}

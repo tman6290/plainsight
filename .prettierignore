@@ -15,4 +15,5 @@ eval/bakeoff/smoke
 eval/bakeoff/local
 eval/translation/results
 eval/triage/results
+eval/stt-bench/results
 eval/results

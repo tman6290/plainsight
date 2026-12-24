@@ -548,6 +548,27 @@ The hackathon code of conduct asks each team to disclose AI-tool assistance: whi
 - Checks for Tofa by hand: read the diff, the documents commit above all. Run `npm run azure -- check`, then decide on `create`. After `ship`, run `status`, sign in, file a typed and a voice report from a phone, and time the voice report. Tick the four compliance boxes in `docs/SAFETY_AND_LIMITATIONS.md` only after checking each.
 - Sign-off: PENDING
 
+### 2026-12-22: repository check and push (Tofa's brief of 22 Dec, part 0)
+- Asked for by Tofa. Tool: Claude Code (Opus 5.6). Branch: `release/submission`. No file changed.
+- Checks run by the tool on `a9e56d3`: `npm ci`; `npm run typecheck` -> exit 0; `npm run lint` -> exit 0; `npm test`, its four projects at the same time -> 28 files, 560 tests passed.
+- Pushed on Tofa's instruction: `git push origin release/submission:main`, a fast-forward from `9ca78fa` to `a9e56d3`. No force, no tag, no other branch.
+- Checks for Tofa by hand: none.
+- Sign-off: PENDING
+
+### 2026-12-22: prompt 12, steps 3 and 4, and the groundwork for step 1
+- Asked for by Tofa. Tool: Claude Code (Opus 5.6). Branch: `chore/12-speech-lift`. Nothing pushed.
+- AI wrote: the marks-folded Hausa score in `eval/bakeoff/normalise.py`, `report.py` and `apps/api/src/services/stt/score.ts`, its row in `npm run stt:bench`, and tests for each; the adapter for the Omnilingual ASR LLM variants (`services/ai/plainsight_ai/asr/llm.py`) and their pins (`eval/bakeoff/candidates.py`); the `--testset`, `--sources` and `--set` options of `eval/bakeoff/run.py`; section 8 of `RESULTS.md`; the rows of 22 Dec in `CANDIDATES.md`; two notes in `docs/MODEL_CARD.md`; this entry. `registry.py` is unchanged.
+- Human wrote or decided: nothing yet. Tofa picks the provider per language.
+- Checks run by the tool:
+  - Rescoring from the cached transcripts changed no strict score: all 44 stored result files are identical apart from the new Hausa fields.
+  - Four local models scored on the team's seven clips, offline. The row for the model in use (WER 52.7% Hausa, 84.5% Yorùbá, 74.2% Igbo) equals the harness's own result of 14 Dec.
+  - Omnilingual CTC 1B and 300M rerun on the FLEURS clips with the service's present cutting. For the 1B model, WER moves from 25.4% to 30.6% in Hausa, from 45.0% to 47.5% in Igbo and from 54.2% to 54.3% in Yorùbá. Cause: the cutting added on 2 Dec. The same code with 30 s windows repeats the 30 Nov edit counts on all 100 Hausa and all 100 Igbo clips. `README.md` and `docs/EVALUATION_REPORT.md` never quoted the older figures: their Hausa 35% (20 clips) was measured on 14 Dec, after the change.
+  - The model hub's file lists, read without downloading a weight file: both LLM variants exist as safetensors (6.55 and 9.15 GB), Apache-2.0.
+- A fault found and fixed on the way: the public manifest withholds the reference transcripts, and the runner scored the empty references as 0% error. Those files were deleted before any use. The runner now skips such a row and the scorer stops on an empty reference; a test covers each.
+- Not done or not verified: no LLM variant has been loaded or scored (the download waits for Tofa's yes), so its adapter has never run. The claims in the three rows of excluded models were read on their cards, not measured. Step 2 (Azure) and step 5 have not started. No native speaker has checked the references.
+- Checks for Tofa by hand: read the diff; decide on the download; read section 8 of `RESULTS.md`.
+- Sign-off: PENDING
+
 ### 2026-12-22: prompt 11, the live deployment on Azure
 - Asked for by Tofa. Tool: Claude Code (Opus 5.6). Branch: `chore/11-azure-deploy-live`, off `release/submission`. Not pushed.
 - AI wrote: the updates to `README.md` (Demo), `docs/ARCHITECTURE.md` (section 7.1 and one decision), `docs/submission-form-draft.md`, `docs/SECURITY.md` (one row) and `deploy/azure/README.md` (the size in use). No code changed.
@@ -562,4 +583,36 @@ The hackathon code of conduct asks each team to disclose AI-tool assistance: whi
   - Two voice reports with a 9.5 s synthetic English voice, sent by a script with its own device: the AI step took 11.8 and 12.0 s on the CPU. A copy with the polling unit changed was refused (401 `bad_signature`).
 - Not done or not verified: no real phone, no voice report in Hausa, Yorùbá, Igbo or Pidgin on the machine, and no restart of the machine.
 - Checks for Tofa by hand: enrol the iPhone with an invite and file one typed and one voice report. Leave the deployment untouched until the Grand Finale ends, then follow "Teardown".
+- Sign-off: PENDING
+
+### 2026-12-22: prompt 12, step 1 (LLM 1B), the pause-cut sweep, and the document corrections
+- Asked for by Tofa. Tool: Claude Code (Opus 5.6). Branch: `chore/12-speech-lift`. Nothing pushed.
+- AI wrote: the corrections to `docs/MODEL_CARD.md`, this log and `eval/bakeoff/RESULTS.md` (commit a07ff5b); `--window-seconds` in `eval/bakeoff/run.py`; the updates to `eval/bakeoff/CANDIDATES.md` and its README; result files for the LLM 1B model and for the sweep. The service's settings and `registry.py` are unchanged.
+- Human wrote or decided: Tofa approved the 9.1 GB download, read and approved the three corrections as a diff, and asked for the sweep. Tofa picks the model and the cut.
+- Checks run by the tool:
+  - Weight file SHA-256 `9dd460ff...` equals the hub's. A smoke run on nine clips came first.
+  - LLM 1B against the CTC 1B model in the service, WER, 100 public clips per language, clean: Hausa 34.0% against 30.6%, Yorùbá 51.9% against 54.3%, Igbo 35.1% against 47.5%. A paired bootstrap separates the two on WER for Igbo only; on CER the CTC model is better for Hausa and Yorùbá. On the team's seven clips the LLM has fewer errors on every clip: Hausa 29.0% against 52.7%, Yorùbá 63.4% against 84.5%, Igbo 45.8% against 74.2%.
+  - LLM 1B on the laptop GPU: 4.6 GB of VRAM, about 2 s per public clip and 5 to 9 s per team clip; the CTC model needs 2.1 GB and about 0.1 to 0.2 s.
+  - Pause cut at 15, 20 and 25 s, CTC 1B, WER on clean public clips: Hausa 30.6, 28.9, 27.8; Yorùbá 54.3, 54.5, 54.0; Igbo 47.5, 45.9, 45.0. On the team's clips: Hausa 52.7, 59.2, 56.8; Yorùbá 84.5, 87.5, 91.2; Igbo 74.2, 77.4, 74.2. At 25 s one Yorùbá clip of 24 s came out with every word wrong. The 15 s rerun gives the stored edit counts exactly.
+  - `ruff check services/ai eval` passed; `pytest eval/bakeoff/tests eval/tests`: 52 passed.
+- Step 2 (Azure LLM Speech): Tofa approved one Speech resource in West Europe. Azure refused it: the region takes no new customers. Nothing was created and no clip was sent.
+- Not done or not verified: the LLM model has not run on a CPU or beside the other models of the service. The team's clips are seven, with references no native speaker has checked. English and Pidgin rows of the CTC models still come from the run of 30 Nov.
+- Checks for Tofa by hand: pick a model per language from section 8 of `RESULTS.md`, and a cut.
+- Sign-off: PENDING
+
+### 2026-12-22: prompt 12, step 2 (Azure LLM Speech), and how LLM 1B fits the machines
+- Asked for by Tofa. Tool: Claude Code (Opus 5.6). Branch: `chore/12-speech-lift`. Nothing pushed.
+- AI wrote: `--counts` in `apps/api/src/cli/sttBench.ts` (edit counts per clip, no text), `eval/stt-bench/results/`, and the notes on the first live Azure run. The measuring scripts for the fit were throwaway and are not in the repository. `registry.py` and the service are unchanged.
+- Human wrote or decided: Tofa picked LLM 1B for Hausa, Yorùbá and Igbo and a cut of 15 s, with no switch yet, and approved the Speech resource in North Europe after West Europe refused it.
+- Azure LLM Speech, 300 public FLEURS clips as WebM/Opus, one run after a probe of three clips: WER Hausa 31.9%, Yorùbá 83.4% (40.5% without tone marks), Igbo 54.7% on 99 clips (one call failed, HTTP 500). A paired bootstrap puts it behind both local 1B models on Yorùbá and Igbo and level with them on Hausa WER. About US$0.52 at list price. The resource was deleted and is gone from the resource group. A purge of Azure's hidden 48-hour copy was refused: the account lacks that right.
+- LLM 1B on the CPU, GPU hidden, 4 threads, three clips per language: 25 to 55 s per clip, 34.8 s on average, 2.2 times the length of the audio; peak memory 10.4 GB. The same clips: CTC 1B 13.7 s and 5.4 GB, CTC 300M 4.3 s and 3.0 GB. In bfloat16 LLM 1B took 137 and 319 s on two clips and was stopped: this processor has no instructions for that format.
+- LLM 1B in the service on the 8 GB card, measured through the service's own pipeline parts with five short clips and two recordings of 119 s. Peak is the whole card's memory in use:
+  - Today, CTC 1B: 7.4 GB. A 119 s recording takes 5 s to transcribe.
+  - Load on demand (LLM 1B and the translator wait in RAM and take turns on the card): 6.8 GB, 18 s, 0.16 s per swap. 18 of 18 transcripts equal the stored full-precision ones. The process holds 10.7 GB of RAM.
+  - LLM 1B in 4-bit: 7.3 GB, 24 to 27 s. WER on 25 clips per language is within noise of full precision. In 8-bit: 7.2 GB at rest, 8 to 9 s for a clip of 15 s; stopped at 180 s before the long recordings ended.
+  - M2M100 418M in place of MADLAD-400: 7.7 GB, 18 s, but both long recordings came back as looped translations, and its chrF++ on Hausa is 28 against 52 (`eval/translation/RESULTS.md`).
+  - Everything loaded at full size: 8.8 GB, more than the card. Windows moved the excess to RAM and each step slowed 3 to 4 times; stopped at 180 s.
+- Checks run by the tool: `tsc`, ESLint and Prettier on the changed files; the benchmark itself, live.
+- Not done or not verified: load on demand is a measurement, not service code yet. Nothing ran on the Azure machine. The CPU figures come from a laptop processor, which is likely faster per thread than the machine's.
+- Checks for Tofa by hand: decide how LLM 1B enters the service.
 - Sign-off: PENDING

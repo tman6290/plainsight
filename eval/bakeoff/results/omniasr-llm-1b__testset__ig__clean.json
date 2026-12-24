@@ -1,0 +1,57 @@
+{
+ "schema_version": 1,
+ "model_key": "omniasr-llm-1b",
+ "model_id": "hf-audio/omniasr-llm-1b-v2",
+ "model_version": "c1cfc34cf1a37a0e984299d5f079cced85daea57",
+ "model_family": "speech-llm",
+ "model_licence": "Apache-2.0",
+ "licence_status": "clear",
+ "model_note": "Meta Omnilingual ASR, LLM decoder, 2.3B parameters. Language named in the prompt.",
+ "weights": [
+  {
+   "repo_id": "hf-audio/omniasr-llm-1b-v2",
+   "revision": "c1cfc34cf1a37a0e984299d5f079cced85daea57",
+   "file": "model.safetensors",
+   "bytes": 9146359576,
+   "sha256": "9dd460ffda471d7bd2752feab20931e7c0d92887a3db372005bb28fbbd14e02d"
+  }
+ ],
+ "source": "testset",
+ "language": "ig",
+ "variant": "clean",
+ "decode_language": "ibo_Latn",
+ "decoding": "greedy, 15 s windows cut at pauses",
+ "device": "cuda",
+ "gpu": "NVIDIA GeForce RTX 5070 Laptop GPU",
+ "precision": "float16",
+ "load_seconds": 13.36,
+ "peak_vram_mb": 4594,
+ "peak_vram_reserved_mb": 5112,
+ "limit": null,
+ "seed": 20261130,
+ "versions": {
+  "python": "3.15.0",
+  "torch": "2.14.1+cu130",
+  "transformers": "5.24.1"
+ },
+ "clips": [
+  {
+   "clip_id": "ig-001",
+   "audio_seconds": 14.187,
+   "seconds": 2.4549,
+   "char_edits": 21,
+   "char_ref": 164,
+   "word_edits": 9,
+   "word_ref": 35
+  },
+  {
+   "clip_id": "ig-003",
+   "audio_seconds": 35.06,
+   "seconds": 6.9679,
+   "char_edits": 113,
+   "char_ref": 497,
+   "word_edits": 62,
+   "word_ref": 120
+  }
+ ]
+}

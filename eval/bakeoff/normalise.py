@@ -8,6 +8,10 @@ Rules (prompts/02-speech-bakeoff.md, step 3):
   (sana'a, 'yan), and English and Pidgin write contractions with it.
 - Yorùbá gets a second form with tone marks removed. The underdot of ẹ, ọ and ṣ
   is part of the letter and stays.
+- Hausa gets a second form with all marks folded: hooked letters become plain
+  letters, every diacritic goes and apostrophes go. Writers and models mix ƙ
+  with k, and ƴ with 'y, so this form shows how much of the error is spelling.
+  The strict form stays the main score.
 
 The same function scores each model, so a rule that helps one model helps all.
 Digits stay as written: "5" and "five" count as different words. RESULTS.md
@@ -31,6 +35,11 @@ _APOSTROPHES = {
 # Combining marks that write Yorùbá tone: grave (low), acute (high), macron and
 # vertical line above (mid, rarely written), circumflex and caron (contours).
 _TONE_MARKS = {"̀", "́", "̄", "̍", "̂", "̌"}
+
+
+# Hausa hooked letters and the plain letter each one folds to. Unicode does not
+# decompose them, so NFD alone leaves them in place.
+_HOOKED = str.maketrans({"ɓ": "b", "ɗ": "d", "ƙ": "k", "ƴ": "y"})
 
 
 def normalise(text: str) -> str:
@@ -95,3 +104,18 @@ def strip_tone_marks(text: str) -> str:
 def normalise_toneless(text: str) -> str:
     """`normalise`, then tone marks removed."""
     return strip_tone_marks(normalise(text))
+
+
+def fold_marks(text: str) -> str:
+    """Fold hooked letters, then remove every diacritic and apostrophe.
+
+    Expects text that went through `normalise`: lower case, one apostrophe form.
+    """
+    decomposed = unicodedata.normalize("NFD", text.translate(_HOOKED))
+    kept = "".join(ch for ch in decomposed if ch != "'" and unicodedata.category(ch) != "Mn")
+    return unicodedata.normalize("NFC", kept)
+
+
+def normalise_folded(text: str) -> str:
+    """`normalise`, then all marks folded. Used for the second Hausa score."""
+    return fold_marks(normalise(text))

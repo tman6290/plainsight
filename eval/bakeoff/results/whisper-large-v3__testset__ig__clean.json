@@ -1,0 +1,57 @@
+{
+ "schema_version": 1,
+ "model_key": "whisper-large-v3",
+ "model_id": "openai/whisper-large-v3",
+ "model_version": "06f233fe06e710322aca913c1bc4249a0d71fce1",
+ "model_family": "whisper",
+ "model_licence": "Apache-2.0",
+ "licence_status": "clear",
+ "model_note": "The floor. No Igbo or Pidgin token.",
+ "weights": [
+  {
+   "repo_id": "openai/whisper-large-v3",
+   "revision": "06f233fe06e710322aca913c1bc4249a0d71fce1",
+   "file": "model.safetensors",
+   "bytes": 3087130976,
+   "sha256": "a8e94b85976e5864ba3e9525c7e6c83b2a1eca42d4b797a0c7c24d778e40fd95"
+  }
+ ],
+ "source": "testset",
+ "language": "ig",
+ "variant": "clean",
+ "decode_language": null,
+ "decoding": "greedy, 30 s windows",
+ "device": "cuda",
+ "gpu": "NVIDIA GeForce RTX 5070 Laptop GPU",
+ "precision": "float16",
+ "load_seconds": 2.83,
+ "peak_vram_mb": 3300,
+ "peak_vram_reserved_mb": 3564,
+ "limit": null,
+ "seed": 20261130,
+ "versions": {
+  "python": "3.15.0",
+  "torch": "2.14.1+cu130",
+  "transformers": "5.24.1"
+ },
+ "clips": [
+  {
+   "clip_id": "ig-001",
+   "audio_seconds": 14.187,
+   "seconds": 1.2818,
+   "char_edits": 70,
+   "char_ref": 164,
+   "word_edits": 35,
+   "word_ref": 35
+  },
+  {
+   "clip_id": "ig-003",
+   "audio_seconds": 35.06,
+   "seconds": 2.9698,
+   "char_edits": 195,
+   "char_ref": 497,
+   "word_edits": 98,
+   "word_ref": 120
+  }
+ ]
+}

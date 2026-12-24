@@ -2,7 +2,7 @@
 
 Read the tables with these in mind.
 
-- **Public clips only.** The team's own test set held no recording on 30 Nov 2026, and no clip came through a phone. Each number here comes from a public corpus. Bunmi is collecting the team's clips (`data/testset/README.md`); the same command scores them once they exist.
+- **Public clips decide.** The proposed winner and the bar use public clips only. The team's clips (source `testset`) are two or three per language, and no native speaker has checked their references. They show how far read speech overstates the models, and they are too few to rank two close models.
 - **Read speech, not reports.** FLEURS holds people reading encyclopaedia sentences in a quiet place. The Pidgin corpus holds a small group of young speakers reading news sentences. An observer speaks freely, under stress, outdoors, about queues and ballot boxes. Expect higher error rates in use.
 - **English is American English here.** No Nigerian-accented English test set passed the licence rule. The English rows show that a model handles English. They overstate what a Nigerian speaker will get.
 - **Possible overlap between training and test data.** The two Pidgin fine-tunes trained on the training split of the same corpus the test clips come from: same domain, same kind of speaker. Their lead over the general models is real on this corpus and may shrink on other Pidgin speech. Whisper and Omnilingual ASR may have seen FLEURS. Treat each number as an upper bound.
@@ -14,6 +14,7 @@ Read the tables with these in mind.
 - **Whisper repeats itself.** On some Hausa, Yorùbá and Igbo clips, Whisper large-v3-turbo fell into a loop and wrote one word or letter hundreds of times. That is why its error rates pass 100% and its intervals are wide. The runs used plain greedy decoding with no repetition guard, the same for each Whisper model.
 - **No language hint for Omnilingual ASR.** The CTC models take none. The smaller one wrote part of a Pidgin clip with Igbo letters, and the larger one wrote one Hausa clip in Arabic script.
 - **Speed is single-clip speed on this laptop.** No batching. Load time is from the local cache and includes reading the weights from disk.
+- **Hausa hooked letters.** The stricter Hausa score counts ƙ against k as an error. The second score folds hooked letters, diacritics and apostrophes on both sides. The gap between the two is the share of errors that are spelling marks alone. The stricter score stays the main one.
 - **Models not run.** `CANDIDATES.md` lists each one and the reason: licence, size, or time.
 
 ## 6. Proposed bar for "good enough for voice"
