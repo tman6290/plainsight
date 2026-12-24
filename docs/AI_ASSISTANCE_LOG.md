@@ -624,11 +624,11 @@ The hackathon code of conduct asks each team to disclose AI-tool assistance: whi
 - Checks run by the tool:
   - `npm run typecheck` and `npm run lint`: passed.
   - `npx vitest run`, by project: 567 tests in 28 files passed (API 395; shared, observer and dashboard 172).
-  - `pytest eval/bakeoff/tests eval/tests`: 53 passed. `ruff check services/ai eval`: passed.
+  - `pytest eval/bakeoff/tests eval/tests services/ai/tests`: 117 passed (26, 27 and 64). `ruff check services/ai eval`: passed.
   - The generated documents, rebuilt from the stored results with no model run: no difference left, and the number check reports no problem.
   - `npm run docs:check`: 2 of 16 documents open, `docs/SECURITY.md` (112 rows) and this log. Both need Tofa's sign-off.
   - `GET /v1/health` on both names of the hosted demo: 200, version 0.1.0.
-- Not done or not verified: no evaluation was rerun, so each number is the stored one. `services/ai/tests` did not run in this session. Nothing on the hosted demo was tested beyond the health route. No result of the CI workflow on GitHub was read. No phone was used.
+- Not done or not verified: no evaluation was rerun, so each number is the stored one. Nothing on the hosted demo was tested beyond the health route. No result of the CI workflow on GitHub was read. No phone was used.
 - Later, not done here:
   - The note in `packages/shared/data/languages.json` still asks for a native speaker's sign-off before the submission.
   - LLM 1B v2 has a licence line in `docs/MODEL_CARD.md` and none in `scripts/licence-manifest.json`, so `docs/THIRD_PARTY_LICENCES.md` leaves it out.
