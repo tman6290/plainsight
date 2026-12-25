@@ -123,7 +123,7 @@ ALTER TABLE audit_log ENABLE TRIGGER audit_log_no_update_or_delete;
 COMMIT;
 ```
 
-Press **Run check now**: "The audit log is broken at entry #2". The receipt check now fails as well, which is right: the public log no longer matches the receipt. Put the row back with `+ interval '1 hour'` in the same block, and the check passes again.
+Press **Run check now**: "The audit log is broken at entry #2". The receipt from step 5 still passes: its check covers the log from the receipt's own entry to the checkpoint, and entry 2 lies before that. Edit the receipt's own entry the same way, and its check fails. Put the row back with `+ interval '1 hour'` in the same block, and the check passes again.
 
 ## 8. What this moment does not show
 
