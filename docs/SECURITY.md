@@ -145,6 +145,8 @@ For Tofa and Bunmi as the named authors.
 - A stolen unlocked phone can file reports until an admin revokes it.
 - The coordinator knows who received each invite.
 - No outside party has tested the system.
+- The public log links reports from one phone to each other, for a reader who recovers the key from a signature (`docs/final-audit.md`, finding 1).
+- The tamper check does not see a revoked device switched back on, a coordinator's role changed, or a recording's path cleared with no log entry.
 
 ## 14. Proof
 
@@ -264,6 +266,14 @@ Fill one row per requirement as the work lands.
 | S7.3, S10.1 | 11, part | `deploy/azure`: Caddy (Ubuntu's package, 2.6.2) in front of the web container, built with `HSTS=true`. On a local copy of that setup with Caddy's own test certificates (18 Dec): both apps answered over HTTPS with `Strict-Transport-Security`, the CSP, `nosniff`, `no-referrer` and `Permissions-Policy`; plain HTTP redirected to HTTPS; no `Server` header. Open: the same checks on the hackathon's Azure once deployed (`npm run azure -- status`). | Claude Code (manual run). Tofa: PENDING | 18 Dec 2026 |
 | S2.3, S2.4, S3.6 | 11, re-checked | Probes through the HTTPS copy (18 Dec): sign-in from a foreign origin `403 bad_origin`; the cookie is `__Host-ps_session` with `HttpOnly; Secure; SameSite=Strict`; a state-changing call without the CSRF token, or with it from a foreign origin or no origin, `403`; audio and exports without a session `401`; a 7 MB body `413`; `TRACE` `405`; a cookie used after sign-out `401`. Finding, not fixed: dashboard routes accept the observer app's origin too, since both are allowed origins; the CSRF token and the host-bound cookie still block a request from there. | Claude Code (manual run). Tofa: PENDING | 18 Dec 2026 |
 | S7.3, S10.1, S10.3 | 11 | The live hosted demo, 22 Dec 2026. Both names answer over HTTPS and plain HTTP redirects (308). All six headers of `packages/shared/src/headers.ts` match value for value on both apps, and no `Server` header is sent. Ports 4000, 5432, 5433, 8000, 8080 and 8081 refuse from outside; SSH has no allow rule after the deploy. A report altered after signing got 401 `bad_signature`. Synthetic data only. Open: the teardown after the Grand Finale. | Claude Code. Tofa: PENDING | 22 Dec 2026 |
+| S1.7, S2.3, S3.5 | 14 | `/v1/session/`, with a slash at the end, passed the limits per address. nginx now counts each path in any letter case and with a trailing slash. `apps/api/test/web.test.ts`: "limits sign-in, enrolment and uploads per client address". Live on the composed stack: 14 posts to `/v1/session/` after a burst got `429`. Still open: no limit per session exists (S3.5). | Claude Code (test run). Tofa: PENDING | 25 Dec 2026 |
+| S10.2, S4.5 | 14 | The API container held the database owner's password. Now only the one-off steps get it. `apps/api/test/config.test.ts`: "starts the API with the restricted login alone"; `services/ai/tests/test_compose.py`: "only the one off steps hold the owner login". The composed stack ran on the restricted login through every browser flow. | Claude Code (test run). Tofa: PENDING | 25 Dec 2026 |
+| S5.5 | 14 | Masking caught no name in capitals of up to five letters, after an initial, a colon, a quote or a bracket. `apps/api/test/masking.test.ts`: "names written another way" (ten cases). Checked in a CSV and a JSON export. The evaluation set scores the same before and after. The rule "never masks an acronym of two to five capitals" gave way to a short list of acronyms. | Claude Code (test run). Tofa: PENDING | 25 Dec 2026 |
+| S6.5 | 14 | The LoRA adapter could fall back to a pickle file. `services/ai/tests/test_supply_chain.py`: "a lora adapter without safetensors weights does not load". This corrects the row of prompt 02. | Claude Code (test run). Tofa: PENDING | 25 Dec 2026 |
+| S9.1 | 14 | `pytest`, `ruff`, `pyyaml` and `pip-audit` had no version. `test_supply_chain.py`: "each requirement carries an exact version". Packages that these pull in stay unpinned. | Claude Code (test run). Tofa: PENDING | 25 Dec 2026 |
+| S9.2 | 14 | `npm audit`: one low advisory, `minimatch`, a development dependency. `pip-audit` 2.10.1 on the development environment and on the service image: `transformers` 5.24.1 (CVE-2026-145808, high), `filelock` 4.2.4 (30 advisories, moderate and low), `setuptools` 78.1.0 (5 entries, one high) and `pip` 25.0.1 in the image. Justified: the `transformers` fault is in its `serve` command, which nothing here runs; the `filelock` faults need another user on the same machine, and the container has one; `setuptools` and `pip` install packages and do not run in the service. `torch` 2.14.1: none known. | Claude Code (test run). Tofa: PENDING | 25 Dec 2026 |
+| S6.6 | 14 | Correction to the row of prompt 03: the Azure speech provider ran live once, on 22 Dec 2026, with public clips only (`docs/AI_ASSISTANCE_LOG.md`). | Claude Code (test run). Tofa: PENDING | 25 Dec 2026 |
+| S1.1 to S11.8 | 14 | Independent review and re-run of each requirement: `docs/final-audit.md`, section 5, gives the result for each one, or "not re-run". | Claude Code (test run). Tofa: PENDING | 25 Dec 2026 |
 
 ## 15. Which prompt covers what
 
@@ -314,6 +324,6 @@ Each route the API serves, who may call it, the check on the server and the test
 What the review found:
 
 - No route lacks its check, and no route deletes a report (`desk.test.ts`: "no route deletes a report, and the API role could not").
-- Five routes answer without sign-in by design: health, the polling-unit list and the three public trust reads. None returns report content or anything that names a device beside a report.
+- Five routes answer without sign-in by design: health, the polling-unit list and the three public trust reads. None returns report content or a device id beside a report. Corrected on 25 Dec 2026: the device id can be computed from an audit entry (`docs/final-audit.md`, finding 1).
 - The model service trusts its network. Any container on the Compose network could call it. Only the API, the web server and the database share that network.
 - Residual: the public trust reads show when each report arrived.

@@ -640,3 +640,20 @@ The hackathon code of conduct asks each team to disclose AI-tool assistance: whi
   3. Fill in the sign-offs of this log, the "Checked by" cells of `docs/SECURITY.md` and the four compliance boxes of `docs/SAFETY_AND_LIMITATIONS.md`.
   4. Agree to the cost of the hosted demo until 27 Jan 2027: about US$235 at list price, on the organisers' subscription (`deploy/azure/README.md`).
 - Sign-off: PENDING
+
+### 2026-12-25: prompt 14, final audit
+- Asked for by Tofa. Tool: Claude Code (Opus 5.6), with a second agent, blind to earlier sessions, for the security review. Branch: `chore/14-final-audit`, off `chore/13-close-out` (45b3fa6). Nothing pushed, nothing changed on Azure.
+- AI wrote: `docs/final-audit.md`; seven code fixes with tests (thread count of the CPU models, invite links on changed ports, limits per address for each form of a path, the owner's database login out of the API container, wider name masking, safetensors for the speech adapter, pinned Python tools); corrections in `docs/SECURITY.md`, `docs/ARCHITECTURE.md`, `docs/SAFETY_AND_LIMITATIONS.md`, `docs/DEMO_SCRIPT.md`, `docs/demo/moment-2.md` and one command in `README.md`.
+- Human wrote or decided: Tofa set the scope, the fix rule and the limits. No human has read the diff.
+- Checks run by the tool:
+  - `npx vitest run`, by project: 581 tests in 29 files passed (API 409; shared, observer and dashboard 172). `pytest`: 123 passed (96 and 27). `ruff`, lint, type checks, build and licence audit: passed.
+  - Both quick starts of `README.md` from empty folders, the first with the model image and weights from the local cache.
+  - Browser flows at 320, 390 and 1280 px, demo moments 1 and 2, the hosted demo by read-only requests, gitleaks and the history search. Results: `docs/final-audit.md`.
+- Not done or not verified: section 7 of `docs/final-audit.md`. The hosted demo runs older code without these fixes.
+- Checks for Tofa by hand:
+  1. Decide finding 1 before the repository goes public: the public audit log links each report to its phone.
+  2. Decide findings 10, 11 and 12. They touch the signed payload and sign-in.
+  3. Read the diffs of 2318569 (database login) and f991a6f (limits on the sign-in path) with care.
+  4. Decide whether the hosted demo gets the fixes before judging, or stays as it is until the finale.
+  5. Push branches by name only. Commit 5afc996 is still in older local branches.
+- Sign-off: PENDING

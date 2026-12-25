@@ -28,6 +28,7 @@ An automated browser session (Playwright) drove the running prototype with synth
 ## Live demo at the judging days and the finale
 
 - Hosted, live since 22 Dec 2026: the observer app (https://plainsight-observer.southafricanorth.cloudapp.azure.com) and the dashboard (https://plainsight-dashboard.southafricanorth.cloudapp.azure.com) on the hackathon's Azure (`deploy/azure/README.md`). It runs the CPU models: the AI step took about 12 seconds for a voice report of 9.5 seconds in English. No Hausa, Yorùbá, Igbo or Pidgin voice report has been timed there. A judge signs in to the dashboard as `demo-admin`, creates an invite, and opens its link on a phone.
+- On the CPU models, which the hosted demo runs, the Hausa clip of the video got a transcript, a poor translation and no category (laptop stack, 25 Dec 2026). To show a suggestion live, type a report or speak an English one: "Voting materials arrived two hours late at the polling unit" got logistics delay, severity 2.
 - Laptop fallback: `docker compose up --build` (README, quick start A). Do the first run the day before: it downloads about 5 GB of model weights.
 - A phone needs HTTPS for the microphone, Web Crypto and the service worker. The hosted demo has it; on a laptop, use a tunnel (`docs/IOS_NOTES.md`, section 2). `adb reverse` keeps working in airplane mode and would fake moment 1.
 - `AUDIO_RETENTION_HOURS=0` shows audio deletion within the demo. The hosted demo sets it.

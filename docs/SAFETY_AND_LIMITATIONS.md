@@ -82,14 +82,17 @@ Likelihood and impact assume a pilot run by one observer group, with the safegua
 - The software decides nothing. The queue ranks, the rule links and the AI suggests; a coordinator confirms, corrects, merges or rejects each report. The one action no person triggers is audio deletion, and it runs only on a report a person has already reviewed.
 - A link between two reports is a hint to look. Two reports that agree prove nothing by themselves; several observers can be wrong together, and one observer could file twice.
 - The rule links reports only once both have a category. A report the AI gave no suggestion for links to nothing until a coordinator categorises it.
-- Name masking catches a name that follows a title (Alhaji, Chief, Mr, Hon, Mallam, Oga and others, 79 in all) or a phrase such as "named" or "called". It misses a bare name ("Musa told voters to leave"), a name written in lower case, and a name the speech model misspelt. It masks only the English text. Read an export before sharing it. The masking scores come from invented names. A native speaker's check of those names: Not run. The team had no participants and recruits none before submission. So nobody has confirmed that they are typical, or that no pair matches a known person.
+- Name masking catches a name that follows a title (Alhaji, Chief, Mr, Hon, Mallam, Oga and others, 79 in all) or a phrase such as "named" or "called". It misses a bare name ("Musa told voters to leave"), a name written in lower case, a name after a comma or on the line below its title, and a name the speech model misspelt. It masks only the English text. Read an export before sharing it. The masking scores come from invented names. A native speaker's check of those names: Not run. The team had no participants and recruits none before submission. So nobody has confirmed that they are typical, or that no pair matches a known person.
 - The tool publishes nothing. An export is a file a coordinator downloads; what happens to it next is the observer group's decision.
 - An unmasked export can name people. Only an admin can make one, and the log records that it was made.
 - A coordinator sees report text unmasked on the review desk, because the review needs it.
 - Audio of a report nobody reviews stays on the server. Until it goes, the recording identifies its speaker.
 - A review records which coordinator decided. Shared coordinator accounts defeat that.
+- The public audit log lets a technical reader work out which reports came from the same phone, and when. It names no person and no polling unit. Someone who also holds a masked export can add the polling unit. The team found this on 25 Dec 2026 and has not fixed it (`docs/final-audit.md`, finding 1).
+- A recording can outlast the retention window in two cases: its AI check never finished, or the server failed while it stored the report.
+- An enrolled phone with altered software can file a report whose capture time sets off a tamper alarm that never clears. The app itself never sends such a time.
 - The observer sees the kind of reason for a rejection, from a list of six, and never the coordinator's own words.
-- The queue ranks the 5,000 most recent reports in the API's memory. A deployment with more needs ranking in the database.
+- The queue ranks the 5,000 most recent reports in the API's memory. An older report then opens as "not found" and is missing from exports, with no notice, although the database keeps it. A deployment with more reports needs ranking in the database.
 - The category list is the team's draft (`packages/shared/data/categories.json`); no partner observer group has confirmed it.
 
 ### Phones and offline use
@@ -119,7 +122,7 @@ Likelihood and impact assume a pilot run by one observer group, with the safegua
 ### Operations
 
 - No independent security review and no load test.
-- `pip-audit` on 2 Dec 2026 reported the build tool `setuptools` in the development Python environment and could not audit the GPU build of PyTorch (`docs/SECURITY.md`, section 14). `npm audit` on 18 Dec 2026: no advisory in a production dependency, one low advisory in a development dependency (`minimatch`).
+- `pip-audit` on 25 Dec 2026 reported `transformers`, `filelock`, `setuptools` and `pip`. By their descriptions, none of the faults can be reached through this service (`docs/SECURITY.md`, section 14, prompt 14). `npm audit` on 25 Dec 2026: no advisory in a production dependency, one low advisory in a development dependency (`minimatch`).
 - A CI workflow that runs the tests, the audits and a secrets scan on each push is written, and nobody has recorded a result from it. Until someone does, count only the runs made by hand.
 - The GPU container setup builds and has not been run end to end. The hosted demo runs the CPU models.
 - The dashboard's session cookie is marked `Secure`. Chrome, Edge and Firefox accept it on `http://localhost`; Safari does not, so the dashboard on a laptop needs one of the first three.
