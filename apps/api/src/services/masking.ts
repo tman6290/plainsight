@@ -4,8 +4,9 @@
  * The limit, stated plainly: the rules catch a name that follows a title
  * ("Alhaji Musa Bello") or an introducing phrase ("named Musa Bello",
  * "one man called Musa"). They miss a bare name ("Musa told voters to
- * leave"), a name written in lower case, and a name the speech model
- * misspelt. Masking is a help for a human who checks an export. The tool
+ * leave"), a name written in lower case, a name on the line after its title,
+ * and a name the speech model misspelt. When in doubt after a title they mask
+ * a word too many, not one too few. Masking is a help for a human who checks an export. The tool
  * publishes nothing itself.
  *
  * The code is a tokeniser and a single left-to-right pass, so run time grows
@@ -214,7 +215,19 @@ interface Token {
 const TOKEN_PATTERN = /\[name\]|[\p{L}\p{M}\p{N}'’-]+|\s+|[^\s]/gu;
 const NAME_WORD_PATTERN = /^\p{Lu}[\p{L}\p{M}'’-]*$/u;
 const LINE_BREAK_PATTERN = /[\p{Zl}\p{Zp}]/u;
-const ACRONYM_PATTERN = /^\p{Lu}{2,5}$/u;
+/** A letter that stands for a name: the "A" of "Mr A. Bello". */
+const INITIAL_PATTERN = /^\p{Lu}\p{M}*$/u;
+/** What may stand between a title and its name: `Officer: Musa`, `Chief "Musa"`. */
+const OPENERS: ReadonlySet<string> = new Set([":", "(", "[", '"', "“", "‘"]);
+/**
+ * Election and service acronyms that are no name. Any other word in capitals
+ * after a title counts as one: people write "Chief MUSA BELLO".
+ */
+const ACRONYMS: ReadonlySet<string> = new Set(
+  "INEC BVAS IREV PU PUS PVC PVCS LGA LGAS SPO PO APO RO ARO RAC NYSC NPF DPO DSS NSCDC EFCC ICPC FCT NGO CSO ID SIM TV CCTV SMS OK".split(
+    " ",
+  ),
+);
 
 function tokenise(text: string): Token[] {
   const tokens: Token[] = [];
@@ -242,9 +255,9 @@ function tokenise(text: string): Token[] {
 
 function isNameWord(token: Token | undefined): boolean {
   if (token === undefined || token.kind !== "word") return false;
-  const word = token.text;
+  const word = token.text.replace(/^['’]/u, "");
   if (!NAME_WORD_PATTERN.test(word)) return false;
-  if (ACRONYM_PATTERN.test(word)) return false;
+  if (ACRONYMS.has(word)) return false;
   return !STOP_WORDS.has(word.toLowerCase());
 }
 
@@ -263,6 +276,27 @@ function skipSpace(tokens: readonly Token[], index: number): number {
     return token.newline ? -1 : index + 1;
   }
   return index;
+}
+
+/** Index after spacing and the opening punctuation that may precede a name. */
+function skipOpeners(tokens: readonly Token[], index: number): number {
+  let at = skipSpace(tokens, index);
+  while (at >= 0 && OPENERS.has(tokens[at]?.text ?? "")) {
+    at = skipSpace(tokens, at + 1);
+  }
+  return at;
+}
+
+/** Index of the name word after one or more initials ("A. B. Bello"), or -1. */
+function nameAfterInitials(tokens: readonly Token[], index: number): number {
+  let at = index;
+  while (at >= 0) {
+    const token = tokens[at];
+    if (token?.kind !== "word" || !INITIAL_PATTERN.test(token.text)) break;
+    if (tokens[at + 1]?.text !== ".") break;
+    at = skipSpace(tokens, at + 2);
+  }
+  return at > index && isNameWord(tokens[at]) ? at : -1;
 }
 
 /** Index of the word after exactly one same-line space, or -1. */
@@ -318,7 +352,7 @@ function maskNameAt(tokens: Token[], from: number): number {
     }
   }
 
-  let first = skipSpace(tokens, position);
+  let first = skipOpeners(tokens, position);
   // An office after the title ("Chief Electoral Officer") is no name; a name
   // may still follow it.
   while (
@@ -328,14 +362,22 @@ function maskNameAt(tokens: Token[], from: number): number {
   ) {
     first = wordAfterSpace(tokens, first);
   }
-  if (first < 0 || !isNameWord(tokens[first])) return -1;
+  if (first < 0) return -1;
+  const afterInitials = nameAfterInitials(tokens, first);
+  if (afterInitials < 0 && !isNameWord(tokens[first])) return -1;
 
-  let last = first;
+  let last = Math.max(first, afterInitials);
   let words = 1;
   while (words < MAX_NAME_WORDS) {
     const next = wordAfterSpace(tokens, last);
     if (next < 0) break;
     const candidate = tokens[next];
+    const initialled = nameAfterInitials(tokens, next);
+    if (initialled >= 0) {
+      last = initialled;
+      words += 1;
+      continue;
+    }
     if (isNameWord(candidate)) {
       last = next;
       words += 1;

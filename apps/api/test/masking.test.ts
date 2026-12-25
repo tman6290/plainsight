@@ -184,6 +184,23 @@ describe("maskNames: introducer rule", () => {
   });
 });
 
+describe("maskNames: names written another way (S5.5, final audit)", () => {
+  it.each([
+    ["Chief MUSA BELLO took a box.", "Chief [name] took a box."],
+    ["CHIEF MUSA told voters to go.", "CHIEF [name] told voters to go."],
+    ["Mr Musa BELLO left.", "Mr [name] left."],
+    ["Mr A. Bello left.", "Mr [name] left."],
+    ["Dr. M.K. Bello left.", "Dr. [name] left."],
+    ["Mr Musa A. Bello left.", "Mr [name] left."],
+    ["Presiding officer: Musa Bello", "Presiding officer: [name]"],
+    ['Chief "Musa Bello" left.', 'Chief "[name]" left.'],
+    ["The agent (Mr 'Musa Bello') left.", "The agent (Mr [name]) left."],
+    ["A man named (Musa) left.", "A man named ([name]) left."],
+  ])("masks %j", (text, expected) => {
+    expect(maskNames(text)).toEqual({ text: expected, masked: 1 });
+  });
+});
+
 describe("maskNames: exclusions", () => {
   it("never masks a polling unit code", () => {
     expect(maskNames("Chief SIM-12345 was open.").text).toBe(
@@ -194,7 +211,7 @@ describe("maskNames: exclusions", () => {
     );
   });
 
-  it("never masks an acronym of two to five capitals", () => {
+  it("never masks an election or service acronym", () => {
     expect(maskNames("Officer INEC said no.").masked).toBe(0);
     expect(maskNames("Mr BVAS failed.").masked).toBe(0);
     expect(maskNames("Dr PU five.").masked).toBe(0);
