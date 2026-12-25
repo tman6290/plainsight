@@ -16,6 +16,21 @@
 
 name: plainsight
 
+# What the API, its setup step and the demo seed share. The owner's database
+# login is not here: only the two one-off steps get it (S10.2).
+x-api-environment:
+  &api-environment # The API's own login, with no right to change the audit log (S10.2).
+  API_DATABASE_URL: postgres://plainsight_app:${API_DB_PASSWORD:-}@db:5432/${POSTGRES_DB:-plainsight}
+  API_DB_PASSWORD: ${API_DB_PASSWORD:-}
+  CORS_ORIGINS: http://localhost:${OBSERVER_PORT:-5173},http://localhost:${DASHBOARD_PORT:-5174}
+  AI_SERVICE_URL: http://ai:8000
+  AI_WORKER: ${AI_WORKER:-true}
+  AI_TIMEOUT_MS: ${AI_TIMEOUT_MS:-180000}
+  INVITE_TTL_HOURS: ${INVITE_TTL_HOURS:-24}
+  AUDIO_RETENTION_HOURS: ${AUDIO_RETENTION_HOURS:-24}
+  CHECKPOINT_INTERVAL_MINUTES: ${CHECKPOINT_INTERVAL_MINUTES:-15}
+  TAMPER_CHECK_INTERVAL_MINUTES: ${TAMPER_CHECK_INTERVAL_MINUTES:-15}
+
 services:
   db:
     # pgvector/pgvector:pg17 on 2 Dec 2026.
@@ -89,19 +104,9 @@ services:
     depends_on:
       db:
         condition: service_healthy
-    environment: &api-environment
+    environment: &owner-environment
+      <<: *api-environment
       DATABASE_URL: postgres://${POSTGRES_USER:-plainsight}:${POSTGRES_PASSWORD}@db:5432/${POSTGRES_DB:-plainsight}
-      # The API's own login, with no right to change the audit log (S10.2).
-      API_DATABASE_URL: postgres://plainsight_app:${API_DB_PASSWORD:-}@db:5432/${POSTGRES_DB:-plainsight}
-      API_DB_PASSWORD: ${API_DB_PASSWORD:-}
-      CORS_ORIGINS: http://localhost:${OBSERVER_PORT:-5173},http://localhost:${DASHBOARD_PORT:-5174}
-      AI_SERVICE_URL: http://ai:8000
-      AI_WORKER: ${AI_WORKER:-true}
-      AI_TIMEOUT_MS: ${AI_TIMEOUT_MS:-180000}
-      INVITE_TTL_HOURS: ${INVITE_TTL_HOURS:-24}
-      AUDIO_RETENTION_HOURS: ${AUDIO_RETENTION_HOURS:-24}
-      CHECKPOINT_INTERVAL_MINUTES: ${CHECKPOINT_INTERVAL_MINUTES:-15}
-      TAMPER_CHECK_INTERVAL_MINUTES: ${TAMPER_CHECK_INTERVAL_MINUTES:-15}
     volumes:
       - api-data:/data
     command:
@@ -177,7 +182,7 @@ services:
       api:
         condition: service_healthy
     environment:
-      <<: *api-environment
+      <<: *owner-environment
       DEMO_API_URL: http://api:4000
       DEMO_OBSERVER_URL: http://localhost:${OBSERVER_PORT:-5173}
       DEMO_DASHBOARD_URL: http://localhost:${DASHBOARD_PORT:-5174}

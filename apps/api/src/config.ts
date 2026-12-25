@@ -22,9 +22,12 @@ export function loadEnvFile(): void {
 }
 
 const envSchema = z.object({
+  // The owner's login. The API server runs without it when API_DATABASE_URL is
+  // set, so a container that faces requests need not hold it (S10.2).
   DATABASE_URL: z
     .string()
-    .regex(/^postgres(ql)?:\/\//, "DATABASE_URL must be a postgres:// URL"),
+    .regex(/^postgres(ql)?:\/\//, "DATABASE_URL must be a postgres:// URL")
+    .optional(),
   // The API's own login, with fewer rights than the owner (S10.2).
   API_DATABASE_URL: z
     .string()
@@ -71,7 +74,7 @@ export interface Config {
   version: string;
   /** The API's connection: API_DATABASE_URL, or the owner's when that is unset. */
   databaseUrl: string;
-  /** The owner's connection. Migrations and the command-line tools use it. */
+  /** The owner's connection, for migrations and command-line tools. Reading it throws when DATABASE_URL is unset. */
   ownerDatabaseUrl: string;
   /** False when the API runs as the owner: fine on a laptop, never on a host. */
   apiRoleSeparate: boolean;
@@ -132,6 +135,13 @@ export function readEnv(): z.infer<typeof envSchema> {
   return parsed.data;
 }
 
+function ownerUrl(url: string | undefined): string {
+  if (url !== undefined) return url;
+  throw new Error(
+    "Invalid or missing environment variables: DATABASE_URL. See .env.example.",
+  );
+}
+
 export function loadConfig(): Config {
   const env = readEnv();
   const origins = env.CORS_ORIGINS.split(",")
@@ -141,8 +151,10 @@ export function loadConfig(): Config {
     throw new Error("CORS_ORIGINS must list exact origins, not *");
   return {
     version: packageJson.version,
-    databaseUrl: env.API_DATABASE_URL ?? env.DATABASE_URL,
-    ownerDatabaseUrl: env.DATABASE_URL,
+    databaseUrl: env.API_DATABASE_URL ?? ownerUrl(env.DATABASE_URL),
+    get ownerDatabaseUrl() {
+      return ownerUrl(env.DATABASE_URL);
+    },
     apiRoleSeparate:
       env.API_DATABASE_URL !== undefined &&
       env.API_DATABASE_URL !== env.DATABASE_URL,
@@ -179,7 +191,7 @@ export function loadConfig(): Config {
 export function testDatabaseUrl(): string {
   const env = readEnv();
   if (env.TEST_DATABASE_URL) return env.TEST_DATABASE_URL;
-  const url = new URL(env.DATABASE_URL);
+  const url = new URL(ownerUrl(env.DATABASE_URL));
   url.pathname = `${url.pathname}_test`;
   return url.toString();
 }

@@ -89,7 +89,7 @@ Notes:
 - The demo reports are the organisers' synthetic sentences, which the triage model trained on, so its confident suggestions on them show the flow, not accuracy. Type your own report to see an honest one.
 - If port 5432, 5173 or 5174 is taken, set `POSTGRES_PORT`, `OBSERVER_PORT` or `DASHBOARD_PORT` in `.env`.
 - Safari refuses the dashboard's `Secure` session cookie on plain `http://localhost`. Use Chrome, Edge or Firefox.
-- More invites: sign in, open "Invites and devices", create an invite. More accounts: `docker compose run --rm api node --import tsx src/cli/createAdmin.ts <username>`.
+- More invites: sign in, open "Invites and devices", create an invite. More accounts: `docker compose run --rm setup node --import tsx src/cli/createAdmin.ts <username>`.
 - A phone needs HTTPS, because browsers allow the microphone in a secure context only. `docs/IOS_NOTES.md`, section 2, has the steps.
 
 ### B. Development setup (Node on the machine)

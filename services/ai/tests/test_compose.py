@@ -25,6 +25,17 @@ def test_invite_links_follow_the_observer_port() -> None:
     assert "127.0.0.1:${OBSERVER_PORT:-5173}:8080" in services["web"]["ports"]
 
 
+def test_only_the_one_off_steps_hold_the_owner_login() -> None:
+    """S10.2: the API answers requests, so its container gets the restricted login alone."""
+    services = yaml.safe_load((ROOT / "docker-compose.yml").read_text(encoding="utf-8"))["services"]
+    api = services["api"]["environment"]
+    assert "plainsight_app:" in api["API_DATABASE_URL"]
+    assert "DATABASE_URL" not in api
+    assert not any("POSTGRES_PASSWORD" in str(value) for value in api.values())
+    for one_off in ("setup", "demo"):
+        assert "DATABASE_URL" in services[one_off]["environment"], one_off
+
+
 def test_ai_service_starts_as_many_threads_as_it_has_cpus() -> None:
     """Final audit: PyTorch counted the host's 16 cores inside a 4-CPU limit."""
     service = _ai("docker-compose.yml")
