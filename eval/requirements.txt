@@ -10,8 +10,8 @@ peft==0.22.0
 numpy==2.5.5
 pyarrow==26.0.1
 huggingface_hub==2.5.0
-pytest
-ruff
+pytest==9.2.0
+ruff==0.17.6
 # Prompt 03: the model service, its tests and the translation and triage comparisons.
 # Licences: MIT (fastapi), BSD-3-Clause (uvicorn, scikit-learn, httpx), Apache-2.0 (the rest).
 sentencepiece==0.2.3

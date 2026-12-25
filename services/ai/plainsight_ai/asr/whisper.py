@@ -44,8 +44,14 @@ class WhisperAdapter(SpeechAdapter):
             trust_remote_code=False,
         )
         if self.spec.family == "whisper-lora":
+            from huggingface_hub import hf_hub_download
             from peft import PeftModel
 
+            # PEFT takes a pickle file when the repository holds no safetensors
+            # one. This call fails first, so a pickle never loads (S6.5).
+            hf_hub_download(
+                self.spec.repo_id, "adapter_model.safetensors", revision=self.spec.revision
+            )
             model = PeftModel.from_pretrained(model, self.spec.repo_id, revision=self.spec.revision)
             if self._merge:
                 model = model.merge_and_unload()
