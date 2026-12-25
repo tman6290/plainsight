@@ -122,9 +122,29 @@ describe("the web container's nginx configuration", () => {
 
   it("limits sign-in, enrolment and uploads per client address (S1.7, S2.3, S3.5)", () => {
     const conf = render(false);
-    expect(conf).toContain('"POST:/v1/session" $binary_remote_addr;');
-    expect(conf).toContain('"POST:/v1/devices" $binary_remote_addr;');
-    expect(conf).toContain('"POST:/v1/reports" $binary_remote_addr;');
+    // Each pattern as nginx reads it. Express also answers "/v1/session/" and
+    // "/V1/Session", which an exact match let past the limit (final audit).
+    const limited = (variable: string, request: string): boolean => {
+      const block = conf.split(`$request_method:$uri $${variable} {`)[1] ?? "";
+      const patterns = [
+        ...(block.split("}")[0] ?? "").matchAll(
+          /"~\*([^"]+)" \$binary_remote_addr;/g,
+        ),
+      ];
+      expect(patterns).toHaveLength(1);
+      return new RegExp(patterns[0]?.[1] ?? "", "i").test(request);
+    };
+    for (const path of ["/v1/session", "/v1/devices"]) {
+      for (const form of [path, `${path}/`, path.toUpperCase()]) {
+        expect(limited("sign_in_key", `POST:${form}`)).toBe(true);
+      }
+      expect(limited("sign_in_key", `GET:${path}`)).toBe(false);
+    }
+    expect(limited("sign_in_key", "POST:/v1/devices/abc/revoke")).toBe(false);
+    for (const form of ["/v1/reports", "/v1/reports/", "/V1/Reports"]) {
+      expect(limited("upload_key", `POST:${form}`)).toBe(true);
+    }
+    expect(limited("upload_key", "POST:/v1/reports/status")).toBe(false);
     expect(conf).toContain("limit_req_status 429;");
     expect(conf).toContain("client_max_body_size 6m;");
   });

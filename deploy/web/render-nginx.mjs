@@ -148,15 +148,15 @@ http {
 
   # Limits per client address (S1.7, S2.3, S3.5). The counters live in this
   # process's memory, keyed on the binary address, and reach no log or table.
-  # An empty key means "not counted".
+  # An empty key means "not counted". Express answers a path in any letter case
+  # and with a slash at the end, so the patterns match those forms too.
   map $request_method:$uri $sign_in_key {
     default "";
-    "POST:/v1/session" $binary_remote_addr;
-    "POST:/v1/devices" $binary_remote_addr;
+    "~*^POST:/v1/(session|devices)/*$" $binary_remote_addr;
   }
   map $request_method:$uri $upload_key {
     default "";
-    "POST:/v1/reports" $binary_remote_addr;
+    "~*^POST:/v1/reports/*$" $binary_remote_addr;
   }
   limit_req_zone $binary_remote_addr zone=per_address:10m rate=20r/s;
   limit_req_zone $sign_in_key zone=sign_in:10m rate=10r/m;
