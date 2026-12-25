@@ -25,6 +25,16 @@ def test_invite_links_follow_the_observer_port() -> None:
     assert "127.0.0.1:${OBSERVER_PORT:-5173}:8080" in services["web"]["ports"]
 
 
+def test_ai_service_starts_as_many_threads_as_it_has_cpus() -> None:
+    """Final audit: PyTorch counted the host's 16 cores inside a 4-CPU limit."""
+    service = _ai("docker-compose.yml")
+    environment = service["environment"]
+    assert isinstance(environment, dict)
+    assert environment["OMP_NUM_THREADS"] == service["cpus"] == "${AI_CPUS:-4}"
+    # The hosted overlay sets its limit from the same variable.
+    assert _ai("deploy/azure/compose.azure.yml")["cpus"] == service["cpus"]
+
+
 def test_ai_service_publishes_no_port() -> None:
     for name in ("docker-compose.yml", "docker-compose.gpu.yml"):
         service = _ai(name)

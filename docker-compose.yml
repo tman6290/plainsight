@@ -49,13 +49,16 @@ services:
     restart: unless-stopped
     environment:
       PLAINSIGHT_AI_MODE: cpu
+      # As many threads as CPUs. PyTorch counts the machine's cores, not the
+      # limit below, and too many threads on 4 CPUs slow each other down.
+      OMP_NUM_THREADS: ${AI_CPUS:-4}
       TRIAGE_CONFIDENCE_THRESHOLD: ${TRIAGE_CONFIDENCE_THRESHOLD:-0.6}
     expose:
       - "8000"
     volumes:
       - ai-models:/models
     # S6.4: limits on the process that decodes uploaded media.
-    cpus: 4
+    cpus: ${AI_CPUS:-4}
     mem_limit: 12g
     pids_limit: 512
     cap_drop:
