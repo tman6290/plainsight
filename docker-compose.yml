@@ -146,6 +146,10 @@ services:
     build:
       context: .
       dockerfile: deploy/web/Dockerfile
+      args:
+        # Where the dashboard's invite links point. It follows OBSERVER_PORT, so
+        # a changed port still opens the observer app (deploy/azure sets its own).
+        OBSERVER_ORIGIN: http://localhost:${OBSERVER_PORT:-5173}
     image: plainsight-web
     restart: unless-stopped
     depends_on:

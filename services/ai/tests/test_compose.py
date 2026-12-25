@@ -1,4 +1,4 @@
-"""S6.1: Docker Compose publishes no host port for the model service."""
+"""S6.1: Docker Compose publishes no host port for the model service. Also: invite links follow the ports."""
 
 from __future__ import annotations
 
@@ -11,6 +11,18 @@ ROOT = Path(__file__).resolve().parents[3]
 
 def _ai(name: str) -> dict[str, object]:
     return yaml.safe_load((ROOT / name).read_text(encoding="utf-8"))["services"]["ai"]
+
+
+def test_invite_links_follow_the_observer_port() -> None:
+    """Final audit: with OBSERVER_PORT or DASHBOARD_PORT changed, as the README allows,
+    the dashboard's invite links opened the dashboard itself."""
+    compose = yaml.safe_load((ROOT / "docker-compose.yml").read_text(encoding="utf-8"))
+    services = compose["services"]
+    origin = services["web"]["build"]["args"]["OBSERVER_ORIGIN"]
+    assert origin == "http://localhost:${OBSERVER_PORT:-5173}"
+    # The same address as the seeded invites, and one the web container publishes.
+    assert origin == services["demo"]["environment"]["DEMO_OBSERVER_URL"]
+    assert "127.0.0.1:${OBSERVER_PORT:-5173}:8080" in services["web"]["ports"]
 
 
 def test_ai_service_publishes_no_port() -> None:
