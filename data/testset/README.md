@@ -55,7 +55,7 @@ Audio stays out of git. Share recordings with Tofa through a private folder, and
 
 ## Consent
 
-The seven clips (corrected 26 Dec 2026): each speaker agreed verbally before recording, to evaluation by the team only. The team holds no written record. Step 2 below was not followed.
+The seven clips (corrected 26 Dec 2026): each speaker agreed verbally before recording, to evaluation by the team only. The team holds no written record. Step 2 below was not followed. The clips are voice notes that the speakers sent over WhatsApp.
 
 The rule, as planned and as a pilot should follow it: a voice recording is personal data under the Nigeria Data Protection Act 2023. Before a volunteer records:
 
