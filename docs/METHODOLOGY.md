@@ -18,7 +18,7 @@ The team built in thin vertical slices, one task prompt per milestone (`prompts/
 | Synthetic paraphrases and dev set | Written for this project | With the repo | Triage training and tuning |
 | Synthetic harness sets (party swap, name masking, paraphrases) | Written for this project | With the repo | Neutrality, masking and robustness tests |
 | FLEURS; Nigerian Pidgin ASR corpus 1.0 | Public corpora | CC BY 4.0 | Scoring speech models only; nothing copied into the repo |
-| Our multilingual test set | Team Farinu, consenting volunteers | Unpublished: consent covers evaluation only | Held-out evaluation only. Seven recorded clips, final for the submission; recordings and reference text stay off the repo. |
+| Our multilingual test set | Team Farinu, volunteers | Unpublished: each speaker agreed verbally, to evaluation by the team only; no written record | Held-out evaluation only. Seven recorded clips, final for the submission; recordings and reference text stay off the repo. |
 
 No voter data, no real election data, no data from any live system. `DATASHEET.md` answers the datasheet questions for each dataset.
 

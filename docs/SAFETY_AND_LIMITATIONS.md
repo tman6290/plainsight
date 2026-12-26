@@ -15,7 +15,7 @@ The evidence behind each box:
 | Box | Evidence in the repo | What a person checks before ticking |
 | --- | --- | --- |
 | No live or institutional system accessed or tested | The code calls its own API and its own model service only. No INEC endpoint, portal or dataset appears in code, tests or docs (`docs/RED_LINES.md`, general rule 2). Model weights and public test clips come from the Hugging Face model hub. | The list of outside addresses the code contacts (model hub, PyTorch and package indexes): none is an electoral system. |
-| Only synthetic, public or authorised data | Polling units, training reports and demo reports are the organisers' fictional starter pack. The harness's own sets are synthetic. Speech models were scored on two public corpora under CC BY 4.0. The team's test set holds volunteers' recordings under written consent for evaluation, and none of it is published. `docs/THIRD_PARTY_LICENCES.md` lists each dataset. | Each volunteer's written consent, and that no recording names a real person, party or polling unit (one that did, `ig-002`, was withdrawn). |
+| Only synthetic, public or authorised data | Polling units, training reports and demo reports are the organisers' fictional starter pack. The harness's own sets are synthetic. Speech models were scored on two public corpora under CC BY 4.0. The team's test set holds volunteers' recordings. Each speaker agreed verbally before recording, to evaluation by the team only; the team holds no written record. No recording is published. `docs/THIRD_PARTY_LICENCES.md` lists each dataset. | That each volunteer agreed verbally to evaluation by the team, which no written record shows, and that no recording names a real person, party or polling unit (one that did, `ig-002`, was withdrawn). |
 | Nonpartisan; no persuasion or microtargeting | Categories describe process events. Test data uses fictional parties. The party-swap test changed no output (`eval/results/neutrality.json`). No sentence from the public Pidgin news corpus, which names real politicians, is in the repo. | The red-line sweep of `docs/submission-gap-report.md`, section 3, run again on the released commit. |
 | Human oversight for consequential decisions | A coordinator confirms, corrects, merges or rejects each report; nothing exports before review; no delete; the API logs each decision (`docs/ARCHITECTURE.md`, section 5). | A walk through the review desk. |
 
@@ -42,7 +42,7 @@ Likelihood and impact assume a pilot run by one observer group, with the safegua
 - **Retention and deletion.** Audio goes 24 hours after the first review by default (`AUDIO_RETENTION_HOURS`; the hosted demo sets 0, so audio goes at the next sweep after review), and the API logs the deletion. The phone deletes a report's text and audio once the server confirms it. Reports and the audit log stay for the life of a deployment; there is no delete.
 - **Access controls.** Two roles. Coordinators review and make masked exports. Admins also issue invites, revoke devices and make unmasked exports. Sessions end after 30 idle minutes.
 - **Where processing happens.** On the operator's own machine: the laptop, or the hosted demo's machine on the hackathon's Azure, where the models run beside the API. By default, no hosted model or API receives speech or text. The optional Azure speech provider (off by default; section 4) is the one exception.
-- **Lawful basis and consent.** Not settled for a pilot: the lawful basis under the NDPA 2023, the consent wording for observers, and who the data controller would be. The test set rests on each volunteer's written consent to evaluation by the team. A legal review is a condition in section 5.
+- **Lawful basis and consent.** Not settled for a pilot: the lawful basis under the NDPA 2023, the consent wording for observers, and who the data controller would be. The test set rests on each volunteer's verbal agreement, given before recording, to evaluation by the team only. The team holds no written record of it. A legal review is a condition in section 5.
 
 ## 4. Known limitations
 
@@ -121,6 +121,7 @@ Likelihood and impact assume a pilot run by one observer group, with the safegua
 
 ### Operations
 
+- The volunteers who recorded the test-set clips agreed verbally, before recording, to evaluation by the team only. The team holds no written record, so it cannot show a third party what each speaker agreed to. Until 26 Dec 2026 these documents said the agreement was in writing. That was wrong.
 - No independent security review and no load test.
 - `pip-audit` on 25 Dec 2026 reported `transformers`, `filelock`, `setuptools` and `pip`. By their descriptions, none of the faults can be reached through this service (`docs/SECURITY.md`, section 14, prompt 14). `npm audit` on 25 Dec 2026: no advisory in a production dependency, one low advisory in a development dependency (`minimatch`).
 - A CI workflow that runs the tests, the audits and a secrets scan on each push is written, and nobody has recorded a result from it. Until someone does, count only the runs made by hand.
@@ -134,7 +135,7 @@ Before any pilot:
 
 - Written authorisation from the observer group running it, and no contact with any electoral system.
 - An independent security review.
-- A data-protection review under the NDPA 2023: lawful basis, consent wording and the data controller.
+- A data-protection review under the NDPA 2023: lawful basis, consent wording, a written record of each speaker's consent, and the data controller.
 - A partner observer group's sign-off on the category list.
 
 The team also planned the checks below, and each needs people. Status of every one on 24 Dec 2026, final for the submission: Not run. The team had no participants and recruits none before submission. The harness for them is in the repository (`eval/README.md`).

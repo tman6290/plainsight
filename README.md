@@ -148,7 +148,7 @@ npm run tamper:check        # recompute the audit chain and check each stored re
 - **Organisers' synthetic starter pack** (`data/starter/`, CC BY 4.0, all fictional): the 900 polling units, the triage model's training reports and the demo reports.
 - **Synthetic sets written for this project**: paraphrases that train the triage model, a dev set, and the evaluation harness's party-swap, name-masking and paraphrase sets. Fictional parties and names only.
 - **Public speech corpora**, used only to score speech models: FLEURS and the Nigerian Pidgin ASR corpus 1.0 (both CC BY 4.0). No clip and no sentence from them is in the repo.
-- **The team's multilingual test set** (`data/testset/`), recorded by consenting volunteers: it holds seven clips (two Hausa, three Yorùbá, two Igbo) and gets no more before the submission. The recordings and their reference text stay out of the repository, because the speakers agreed to evaluation and not to publication; the manifest keeps the labels.
+- **The team's multilingual test set** (`data/testset/`), recorded by volunteers: it holds seven clips (two Hausa, three Yorùbá, two Igbo) and gets no more before the submission. Each speaker agreed verbally before recording, to evaluation by the team only. The team holds no written record of that. The recordings and their reference text stay out of the repository; the manifest keeps the labels.
 
 **No personal voter data and no live-system data.** See `docs/DATASHEET.md` and `docs/THIRD_PARTY_LICENCES.md`.
 
@@ -271,7 +271,7 @@ The hackathon's code of conduct asks teams to say which parts AI tools wrote and
 | Observer app, dashboard, API, database migrations, trust layer | Wrote the code and the tests | Tofa gave the go-ahead for each trust-layer plan and format change, and ran the iPhone checks recorded in `docs/IOS_NOTES.md` |
 | Speech bake-off, model service, evaluation harness | Wrote the runners, ran them, wrote up the results | Tofa approved the larger model download and set the rule "nothing that could disqualify the team" for licence calls |
 | Synthetic data (paraphrases, dev set, harness sets) | Wrote all of it | None. Native-speaker review of the Pidgin lines: Not run. The team had no participants and recruits none before submission. |
-| Test set | Drafted or reconciled the reference transcripts and translations and wrote the labels. Native-speaker check and second labeller: Not run. The team had no participants and recruits none before submission. | The team collected the volunteers' recordings and their consent |
+| Test set | Drafted or reconciled the reference transcripts and translations and wrote the labels. Native-speaker check and second labeller: Not run. The team had no participants and recruits none before submission. | The team collected the volunteers' recordings and asked for their agreement, which each speaker gave verbally. No written record exists |
 | Usability sessions | Templates and the harness | Not run. The team had no participants and recruits none before submission. |
 | Problem statement, methodology, datasheet, safety statement, demo script | Drafted each from the team's notes and decisions, with sources | Tofa and Bunmi set what each records; Tofa approved the final text |
 | Docker setup, licence audit, security pass, this README | Wrote and ran them | Tofa's review is open |

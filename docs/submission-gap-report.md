@@ -81,7 +81,7 @@ The parts a tool can run, run today. Each must run again on the day, after the m
 | 7 | History holds public-corpus sentences | **Open.** See section 3. |
 | 8 | Largest files in the history | Under 350 KB each (result files and design images). No weight file, no archive. |
 
-S11.1 to S11.8, for Tofa and Bunmi, since a tool cannot see them: two-factor sign-in on both GitHub accounts (S11.1); the participant agreement and IP terms read (S11.4); consent records kept outside the repository (S11.6); a trade mark look at the name before any launch (S11.8).
+S11.1 to S11.8, for Tofa and Bunmi, since a tool cannot see them: two-factor sign-in on both GitHub accounts (S11.1); the participant agreement and IP terms read (S11.4); consent records kept outside the repository (S11.6; correction of 26 Dec 2026: none exists, because the speakers agreed verbally); a trade mark look at the name before any launch (S11.8).
 
 ## 5. The demo script against the app as built
 

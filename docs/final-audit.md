@@ -193,7 +193,7 @@ R: the independent reviewer's run on the local stack, or the named tests read by
 | S10.3 | Part | Synthetic data by design; the stored data was not seen. The demo stays up until the finale |
 | S10.4 | Passed (R) | |
 | S11.1, S11.4, S11.8 | Not re-run | Account settings, the participant agreement and the trade mark search are for Tofa and Bunmi |
-| S11.2, S11.3, S11.5, S11.6 | Passed (A) | On the tracked files and the commit addresses |
+| S11.2, S11.3, S11.5, S11.6 | Passed (A) | On the tracked files and the commit addresses. Added 26 Dec 2026, for S11.6: the check found no consent record in the repository. None exists outside it either, because the test-set speakers agreed verbally |
 | S11.7 | Part | The log is complete; sign-offs are open |
 
 **Rows of section 14 not re-run:** checks on a real phone or in Safari, `docker compose` with the GPU, the local copy of the HTTPS setup of 18 Dec, `caddy validate` and `shellcheck`, the evaluation harness, and the key-service calls that need an Azure key.

@@ -2,7 +2,7 @@
 
 The team's own hard test set. Owner: Bunmi. The plan for v1 was 25 reports per language in Hausa, Yorùbá, Igbo, Pidgin and English, with labels.
 
-Status, final for the submission (24 Dec 2026): seven recorded clips (two Hausa, three Yorùbá, two Igbo), none in Pidgin or English. Each row has one labeller, an AI tool, and a reference that no native speaker has checked. More clips, the native-speaker check, translation ratings (`adequacy.csv`) and the second labeller: Not run. The team had no participants and recruits none before submission. The rules below describe how the set was planned, and what a pilot should follow. The public manifest leaves the reference transcript and translation empty: the speakers agreed to evaluation by the team and not to publication.
+Status, final for the submission (24 Dec 2026): seven recorded clips (two Hausa, three Yorùbá, two Igbo), none in Pidgin or English. Each row has one labeller, an AI tool, and a reference that no native speaker has checked. More clips, the native-speaker check, translation ratings (`adequacy.csv`) and the second labeller: Not run. The team had no participants and recruits none before submission. The rules below describe how the set was planned, and what a pilot should follow. The public manifest leaves the reference transcript and translation empty: each speaker agreed verbally before recording, to evaluation by the team only.
 
 The organisers' starter reports are too easy and English only. This set gives the per-language accuracy table its meaning.
 
@@ -55,7 +55,9 @@ Audio stays out of git. Share recordings with Tofa through a private folder, and
 
 ## Consent
 
-A voice recording is personal data under the Nigeria Data Protection Act 2023. Before a volunteer records:
+The seven clips (corrected 26 Dec 2026): each speaker agreed verbally before recording, to evaluation by the team only. The team holds no written record. Step 2 below was not followed.
+
+The rule, as planned and as a pilot should follow it: a voice recording is personal data under the Nigeria Data Protection Act 2023. Before a volunteer records:
 
 1. Explain the project and the use of the recording in plain words.
 2. Get written agreement (a signed form or a message you keep) to: evaluation by the team; and, as a separate choice, publication in the public repo.

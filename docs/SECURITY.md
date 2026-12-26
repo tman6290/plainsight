@@ -133,7 +133,7 @@ For Tofa and Bunmi as the named authors.
 - S11.3 The licence disclaims warranty and liability. The README and the safety statement say the prototype is not approved for real use and that winning grants no such approval.
 - S11.4 The team reads the organisers' participant agreement and IP terms before the repo goes public.
 - S11.5 The repo holds no real election data, no real party name in test data and no content that favours a party. The red-line sweep in prompt 09 checks it.
-- S11.6 Volunteer consent records stay outside the repo. Volunteers appear by code.
+- S11.6 Volunteers appear by code. A consent record, if one exists, stays outside the repo. None exists for the seven test-set clips: each speaker agreed verbally before recording, to evaluation by the team only (corrected 26 Dec 2026).
 - S11.7 `docs/AI_ASSISTANCE_LOG.md` records each AI-assisted change with a human sign-off, so the team can answer for the code.
 - S11.8 "Plain Sight" is a working name with known namesakes abroad. A trade mark search comes before any launch.
 
@@ -145,6 +145,7 @@ For Tofa and Bunmi as the named authors.
 - A stolen unlocked phone can file reports until an admin revokes it.
 - The coordinator knows who received each invite.
 - No outside party has tested the system.
+- The test-set speakers agreed verbally. The team holds no written record of what each one agreed to.
 - The public log links reports from one phone to each other, for a reader who recovers the key from a signature (`docs/final-audit.md`, finding 1).
 - The tamper check does not see a revoked device switched back on, a coordinator's role changed, or a recording's path cleared with no log entry.
 
