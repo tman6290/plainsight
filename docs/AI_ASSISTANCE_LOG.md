@@ -657,3 +657,18 @@ The hackathon code of conduct asks each team to disclose AI-tool assistance: whi
   4. Decide whether the hosted demo gets the fixes before judging, or stays as it is until the finale.
   5. Push branches by name only. Commit 5afc996 is still in older local branches.
 - Sign-off: PENDING
+
+### 2026-12-26: prompt 15, prose sweep
+- Asked for by Tofa. Tool: Claude Code (Opus 5.6). Five Claude Sonnet subagents swept the documents, one set of files each. Four Opus 5.6 subagents then looked for changed facts. Branch: `chore/15-prose-and-finish`, off `chore/14-final-audit` (58efcb8). Nothing pushed, nothing changed on Azure.
+- AI wrote: new wording for sentences in 29 Markdown files (three of them rebuilt by their scripts) and for 25 English UI strings (`apps/observer/src/i18n/en.ts`, `apps/dashboard/src/messages.ts`, one label in `packages/shared/src/review.ts`), two table notes in `eval/harness/report.py`, and one test that quotes a UI string. No behaviour, format, threshold or result changed.
+- Human wrote or decided: Tofa set the list of patterns to remove and the content to keep. No human has read the diff.
+- Checks run by the tool:
+  - A script compared each number, date, hash, link, code span, quotation, heading, requirement id and table row with 58efcb8. Two differences stay, each on purpose: `docs/submission-gap-report.md` names the post of 9 Dec that restated the deadline, and `docs/MODEL_CARD.md` names Tofa for the skipped 6.55 GB download, as `eval/bakeoff/CANDIDATES.md` already did.
+  - The four checkers reported eight problems. The main session read the whole diff, fixed all but one and made eight more corrections. The one left: a clause cut from `docs/PROBLEM_STATEMENT.md`, "it matters most when it is urgent".
+  - The generated documents, rebuilt from the stored results with no model run: the number check reports no problem.
+  - `npx vitest run` for shared, observer and dashboard: 172 passed. `pytest eval/tests eval/bakeoff/tests`: 53 passed. Lint, type checks, build, `ruff` and the licence audit: passed.
+  - `npm run docs:check`: 2 of 16 open, `docs/SECURITY.md` and this log. Both wait for Tofa's sign-offs.
+- Not done or not verified: the API tests did not run, because Docker was off; the API uses none of the changed strings. The changed strings were not looked at in a browser. `docs/THIRD_PARTY_LICENCES.md`, `docs/RED_LINES.md`, `docs/IOS_NOTES.md`, `docs/SPRINT_PLAN.md`, `eval/results/failures.md` and `eval/results/design_bugs.md` needed no change. The files under `eval/results/history` are snapshots and stay as they were.
+- Found and not fixed: `docs/SAFETY_AND_LIMITATIONS.md`, line 59, says that the log holds no link between a report and a device. Line 91 of the same file and finding 1 of `docs/final-audit.md` say that a reader can work one out.
+- Checks for Tofa by hand: read the diff of the UI strings and of `docs/SAFETY_AND_LIMITATIONS.md`.
+- Sign-off: PENDING
