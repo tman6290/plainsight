@@ -18,7 +18,7 @@ Prepared on Mon 14 Dec 2026 by Claude Code for Tofa; last updated on 24 Dec. The
 
 ## Fallback sentence for the deployment URL
 
-The deployment is live since 22 Dec 2026. Use this only if it is down when the form opens and cannot be brought back in time:
+The deployment is live since 22 Dec 2026. Use this only if it is down when the form opens and you cannot bring it back in time:
 
 > The deployment on the hackathon's Azure has run since 22 December 2026 and is down for repair (`deploy/azure` in the repository holds the setup). Meanwhile the repository's Docker setup runs the whole prototype with one command (README, quick start A).
 

@@ -22,7 +22,7 @@ npm run dev
 - `.env` needs `API_DATABASE_URL` (see `.env.example`). Without it the API runs as the database owner, and step 6 proves less.
 - `npm run key:generate` writes the server signing key once. It refuses to replace a key.
 - On a database that held reports before prompt 05, run `npm run audit:backfill` once after the migration.
-- The model service is not needed for this moment. Set `AI_WORKER=false` to keep the log quiet.
+- This moment does not need the model service. Set `AI_WORKER=false` to keep the log quiet.
 - Open the dashboard (`http://localhost:5174`), sign in as the admin, and open **Integrity**.
 - Open a database prompt in a second terminal. Use your own database name if it differs:
 
@@ -128,7 +128,7 @@ Press **Run check now**: "The audit log is broken at entry #2". The receipt from
 ## 8. What this moment does not show
 
 - The check detects an edit. It does not prevent one.
-- An owner who rewrites the whole log and recomputes each hash passes test 1. A checkpoint or a receipt held outside the server is what catches that: a phone that kept an earlier checkpoint shows a warning, and `npm run checkpoint:export` writes the latest checkpoint to a file the team can publish.
+- An owner who rewrites the whole log and recomputes each hash passes test 1. A checkpoint or a receipt held outside the server catches that: a phone that kept an earlier checkpoint shows a warning, and `npm run checkpoint:export` writes the latest checkpoint to a file the team can publish.
 - Before the first checkpoint leaves the server, such a rewrite goes unseen.
 
 ## 9. Rehearsal record

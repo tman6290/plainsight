@@ -110,7 +110,7 @@ After five wrong passwords the page reads "Too many attempts. Wait a few minutes
 ### Dependencies
 
 - `npm audit`: one low advisory, `minimatch`, a development dependency. The CI step at level high passes.
-- `pip-audit` 2.10.1: `transformers` (one, high), `filelock` (30, moderate and low), `setuptools`, and `pip` in the image. By their descriptions none can be reached through this service. The reasons are in `docs/SECURITY.md`, section 14, prompt 14. `transformers` 5.25.0 has the fix. The upgrade was not made: it would need the models measured again.
+- `pip-audit` 2.10.1: `transformers` (one, high), `filelock` (30, moderate and low), `setuptools`, and `pip` in the image. By their descriptions none can be reached through this service. The reasons are in `docs/SECURITY.md`, section 14, prompt 14. `transformers` 5.25.0 has the fix. The audit did not make the upgrade: it would need the models measured again.
 - Models: each revision is a full commit hash, `trust_remote_code=False` throughout, safetensors forced since finding 7.
 - The result of the CI workflow on GitHub: **not checked**, `gh` is not installed here.
 
@@ -144,7 +144,7 @@ Plain requests on 25 Dec at 17:42 UTC. No password, no report, no load. Both add
 | Reports, audio, devices, integrity, export with no session | `401` each |
 | `/.env`, `/.git/config` | The app's own page, no file |
 
-Findings 1, 4, 5 and 6 are in the code it was built from. They were **not tested there**. The deployed commit was not confirmed.
+Findings 1, 4, 5 and 6 are in the code it was built from. They were **not tested there**. The audit did not confirm the deployed commit.
 
 ## 5. Each requirement of `docs/SECURITY.md`
 

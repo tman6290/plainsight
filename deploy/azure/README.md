@@ -31,9 +31,9 @@ On the machine: Docker, the Compose plugin and Caddy, all from Ubuntu's own arch
 
 **Size in use.** The subscription has no quota for `Standard_D4s_v5` (22 Dec 2026), so the live machine is a `Standard_D4as_v7`. Add `--size Standard_D4as_v7` to `create` if you run it again.
 
-**Cost to the organisers' subscription.** Azure's retail price list gives US$0.254 an hour for a Linux `Standard_D4s_v5` in South Africa North (read 18 Dec 2026). With the disk and the two addresses, about US$6.50 a day, about US$45 for a week. From 22 Dec 2026 to the Grand Finale on 27 Jan 2027 that comes to about US$235 (36 days). The machine in use is slightly cheaper, at US$0.243 an hour. A burstable `Standard_B4ms` costs US$0.217 an hour, but the CPU speech models would use up its credits and slow voice reports during judging (`--size Standard_B4ms` if Labs prefers it). Stopping the machine (deallocate) stops the compute charge; the disk and addresses stay.
+**Cost to the organisers' subscription.** Azure's retail price list gives US$0.254 an hour for a Linux `Standard_D4s_v5` in South Africa North (read 18 Dec 2026). With the disk and the two addresses, about US$6.50 a day, about US$45 for a week. From 22 Dec 2026 to the Grand Finale on 27 Jan 2027 that comes to about US$235 (36 days). The machine in use is cheaper, at US$0.243 an hour. A burstable `Standard_B4ms` costs US$0.217 an hour, but the CPU speech models would use up its credits and slow voice reports during judging (`--size Standard_B4ms` if Labs prefers it). Stopping the machine (deallocate) stops the compute charge; the disk and addresses stay.
 
-**Why one machine and not managed services.** It is the same stack the fresh-clone test proved (`docs/fresh-clone-test.md`), so nothing new can break on the day. It keeps the model service and the database off the internet. It waits on no capacity request: PostgreSQL Flexible Server in South Africa North was refused for lack of capacity to another team on 15 Dec. And it costs less than the managed parts would.
+**Why one machine and not managed services.** It is the same stack the fresh-clone test proved (`docs/fresh-clone-test.md`), so nothing new can break on the day. It keeps the model service and the database off the internet. It waits on no capacity request: another team's PostgreSQL Flexible Server in South Africa North failed for lack of capacity on 15 Dec. And it costs less than the managed parts would.
 
 ## Steps
 
@@ -53,7 +53,7 @@ npm run azure -- ssh-close                 # closes port 22 again
 
 `--dry-run` on any command prints the commands without running them. `--size` picks another size if `create` reports the default refused. On a mobile connection the address Azure sees can differ from the one this laptop learns; if SSH times out, pass the network's range, such as `--ssh-from 102.89.0.0/16`.
 
-**The email.** Let's Encrypt limits certificates per registered domain, and every Azure customer's `cloudapp.azure.com` name counts against the same one. When that limit is reached, Caddy falls back to ZeroSSL, which needs an email for the account. `--email` passes it to the machine's Caddy configuration only; it goes into no file in the repository.
+**The email.** Let's Encrypt limits certificates per registered domain, and every Azure customer's `cloudapp.azure.com` name counts against the same one. Once the domain reaches that limit, Caddy falls back to ZeroSSL, which needs an email for the account. `--email` passes it to the machine's Caddy configuration only; it goes into no file in the repository.
 
 The first `ship` builds the images on the machine and downloads about 5 GB of model weights there, not over the laptop's connection: about 15 to 30 minutes. The install runs under systemd on the machine, so a dropped SSH connection stops only the view of it; `follow` picks it up again. Its log, root only, is `/var/log/plainsight-bootstrap.log`. The observer app and the dashboard answer before the model service is ready; voice reports wait in the queue until it is.
 

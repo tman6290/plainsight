@@ -26,7 +26,7 @@ Run on 1 Dec 2026 on the development laptop (RTX 5070 Laptop GPU, 8 GB). Device 
 `services/ai/plainsight_ai/translate/hf.py`. Two steps beyond the library default, both needed to reach 3.2 GB:
 
 - The parts that stay unquantised load in half precision.
-- `transformers` holds T5's `wo` layers at full precision to guard against overflow in half precision (2.2 GB in this model). The loader halves them. The scores above were measured with that in place.
+- `transformers` holds T5's `wo` layers at full precision to guard against overflow in half precision (2.2 GB in this model). The loader halves them. The scores above include that change.
 
 ## Limits
 

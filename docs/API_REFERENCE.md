@@ -240,7 +240,7 @@ Needs a coordinator session. One report for the review desk, with `Cache-Control
 
 Needs a coordinator session (coordinator or admin), the CSRF token and an allowed `Origin`. Writes one row to `reviews` and one audit entry, in one transaction. Nothing changes the report itself.
 
-Each body names the newest review the coordinator saw, `expected_latest_review_id` (null for none). If another coordinator decided in the meantime, the answer is `409 review_conflict` and nothing is written.
+Each body names the newest review the coordinator saw, `expected_latest_review_id` (null for none). If another coordinator decided in the meantime, the answer is `409 review_conflict` and the API writes nothing.
 
 ```json
 { "action": "confirm", "expected_latest_review_id": null }
@@ -258,7 +258,7 @@ Response `201`: `{"review": {"review_id", "report_id", "action", "reviewed_by", 
 
 The audit entry (`review.confirmed`, `review.corrected`, `review.merged` or `review.rejected`) holds the review id, the coordinator's row id, the review's SHA-256 and the time. No category, reason or text.
 
-There is no route that changes or deletes a review or a report.
+No route changes or deletes a review or a report.
 
 ### `GET /v1/reports/status`
 
@@ -548,10 +548,10 @@ Response `200`
 
 - `transcript` is null for typed text. A silent clip gives a transcript with empty text.
 - `translation_en` is null when the language passes through (English, Pidgin). It is also null when the service withholds a translation that failed its checks (it looped, ran far longer than its source, invented numbers or left 40% or more of the words untranslated), and when the translator handed the source back unchanged.
-- When the transcript or the translation fails its checks, `triage` abstains with confidence 0 and a `reason` that names the stage: "The transcript failed its checks and may be wrong. A coordinator must listen to the recording." or "The translation failed its checks and may be wrong. A coordinator must read the original text."
-- A clip sent with no `language_hint` is read in the language Whisper detects among Hausa, Yorùbá and English. Detection is weak on natural speech. Send the hint.
+- `triage` abstains with confidence 0 if the transcript or the translation fails its checks. Its `reason` then names the stage: "The transcript failed its checks and may be wrong. A coordinator must listen to the recording." or "The translation failed its checks and may be wrong. A coordinator must read the original text."
+- The service reads a clip sent with no `language_hint` in the language Whisper detects among Hausa, Yorùbá and English. Detection is weak on natural speech. Send the hint.
 - `triage.category` is an id from `packages/shared/data/categories.json` or null. `severity` is 0 to 4 or null. Confidence under `TRIAGE_CONFIDENCE_THRESHOLD` (default 0.6) sets `abstained: true` and clears both.
-- `triage.reason` is written by the service from the category's own description. No model writes it, so it repeats no word of the report.
+- The service writes `triage.reason` from the category's own description. No model writes it, so it repeats no word of the report.
 
 | Status | `error.code` | When |
 | --- | --- | --- |

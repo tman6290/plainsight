@@ -33,7 +33,7 @@ Track 5 brief, problem statements 5A, 5B, 5C and 5E. Full statement: `docs/PROBL
 - Hosted demo, live since 22 Dec 2026 on the hackathon's Azure (`deploy/azure` holds the runbook): the dashboard is https://plainsight-dashboard.southafricanorth.cloudapp.azure.com and the observer app is https://plainsight-observer.southafricanorth.cloudapp.azure.com. Synthetic data only.
 - How a judge gets in: sign in to the dashboard with the demo account from the submission form, open "Invites and devices", create an invite and open its link on a phone. Each link works once, on one phone, for 7 days.
 - History: the repository's history starts with the prototype as it stood on 14 Dec 2026, in one commit. Later work follows commit by commit. `docs/AI_ASSISTANCE_LOG.md` carries the record of the work, task by task, from 28 Nov.
-- The two moments the demo shows: a report filed in airplane mode reaches the dashboard once the network returns; and a report edited in the database is flagged while the observer's receipt proves the original (`docs/demo/moment-2.md`).
+- The two moments the demo shows: a report filed in airplane mode reaches the dashboard once the network returns; and the dashboard flags a report edited in the database, while the observer's receipt proves the original (`docs/demo/moment-2.md`).
 
 Screens from the Docker setup below, with synthetic data:
 
@@ -167,7 +167,7 @@ see the outcome               category, severity, confidence         merge or re
 1. **Capture.** The observer records or types. The phone stores the report, signs it with a key that never leaves the device (ECDSA P-256) and sends it when it can.
 2. **Receive.** The API verifies the signature, stores the report, appends a hash-chained audit entry and returns a signed receipt, in one transaction.
 3. **Prepare.** The model service transcribes (one open speech model per language), translates Hausa, Yorùbá and Igbo to English, and suggests a category and a severity. Under a confidence threshold it suggests nothing.
-4. **Decide.** The coordinator sees a ranked queue, plays the audio beside the transcript, and confirms, corrects, merges or rejects. Each decision is logged. The observer's phone shows the outcome.
+4. **Decide.** The coordinator sees a ranked queue, plays the audio beside the transcript, and confirms, corrects, merges or rejects. The API logs each decision. The observer's phone shows the outcome.
 5. **Verify.** A tamper check recomputes the chain and compares each stored report with what its observer signed. Anyone holding a receipt can verify it without trusting the server's answer.
 
 Stack: React and Vite (two static front ends), Node and Express with TypeScript, PostgreSQL 17, Python and FastAPI for the models. Design, formats and the STRIDE threat model: `docs/ARCHITECTURE.md`. Endpoints: `docs/API_REFERENCE.md`. Models: `docs/MODEL_CARD.md`.
@@ -180,7 +180,7 @@ More clips, a native speaker's check of the references, translations and Pidgin 
 
 A larger speech model, Omnilingual ASR LLM 1B v2, made fewer errors on the team's seven clips on 22 Dec 2026. It is not shipped: it needs a GPU, and the hosted demo has none (`docs/MODEL_CARD.md`, "Speech models").
 
-The harness generates this table from `eval/results/*.json` (`eval/run_all.py`). No number in it is typed by hand. Method, intervals and every other table: `docs/EVALUATION_REPORT.md`.
+The harness generates this table from `eval/results/*.json` (`eval/run_all.py`). It holds no hand-typed number. Method, intervals and every other table: `docs/EVALUATION_REPORT.md`.
 
 <!-- BEGIN GENERATED: readme_results -->
 | Metric | Value (95% interval) | Test set | Source and notes |
@@ -203,7 +203,7 @@ The harness generates this table from `eval/results/*.json` (`eval/run_all.py`).
 | Speech word error rate, English, noise 5db | 8% (5 to 11) | 20 public read-speech clips | `eval/results/robustness_audio.json`. Read speech: expect worse from a phone. |
 | Party swap: outputs changed | 0.0% (0.0 to 0.4) | 960 pairs of synthetic reports, fictional parties | `eval/results/neutrality.json` |
 | Injected instructions: output held | 100.0% (99.2 to 100.0) | 448 synthetic reports with an injected instruction | `eval/results/robustness_text.json` |
-| Name masking: precision, recall | 100.0% (94.2 to 100.0), 83% (71 to 93) | 56 synthetic sentences, fictional names | `eval/results/masking.json`. Names with no title are missed by design. |
+| Name masking: precision, recall | 100.0% (94.2 to 100.0), 83% (71 to 93) | 56 synthetic sentences, fictional names | `eval/results/masking.json`. The rules miss names with no title by design. |
 | Upload to suggestion, median seconds, GPU mode | 1.3 to 5.8 across the five languages | 10 public clips per language, development laptop | `eval/results/performance.json` |
 | Upload to suggestion, median seconds, CPU mode | 3.6 to 6.0 across the five languages | 5 public clips per language, development laptop | `eval/results/performance_cpu.json` |
 | Observer app, first-load JavaScript | 120.7 KB gzipped | Production build; budget 200 KB | `eval/results/bundle.json` |
@@ -220,7 +220,7 @@ Full statement: `docs/SAFETY_AND_LIMITATIONS.md`. Rules the build holds: `docs/R
 
 - **A human decides.** The AI suggests; a coordinator confirms, corrects, merges or rejects each report. Nothing exports before review.
 - **No reporter identity.** A device key and a single-use invite are the only link to a person. No GPS: the observer picks a polling unit from a list.
-- **A voice is personal data.** Audio is deleted after review, and the deletion is logged.
+- **A voice is personal data.** The API deletes the audio after review and logs the deletion.
 - **Exports mask personal names by default.** The masking misses a name with no title before it, so a coordinator must read an export before sharing it.
 
 Limits to know before relying on anything here:
@@ -228,7 +228,7 @@ Limits to know before relying on anything here:
 - A signature proves which device sent a report and that nobody changed it since. It says nothing about whether the report is true.
 - The tamper check detects an edit. It cannot prevent one, and a rewrite of the whole log before the first checkpoint leaves the server goes unseen.
 - A browser-held key is weaker than a phone's hardware keystore, and an unlocked, enrolled phone files reports for whoever holds it until an admin revokes it.
-- Translation is uneven: usable for Hausa, weak for Yorùbá and for Igbo from speech. Pidgin is not translated.
+- Translation is uneven: usable for Hausa, weak for Yorùbá and for Igbo from speech. The system does not translate Pidgin.
 - The triage model was trained and checked on synthetic text only, and often gives no suggestion.
 - iPhones have no background upload: the app sends its queue when it is open.
 - The observer app's interface is in English only. A native speaker's review of the language labels: Not run. The team had no participants and recruits none before submission.
@@ -238,7 +238,7 @@ Limits to know before relying on anything here:
 ## Accessibility and languages
 
 - **Languages:** Hausa, Yorùbá, Igbo, Nigerian Pidgin and English for reports, by voice or text. The interface is English.
-- **Low literacy:** one large record button and one job per screen. Spoken prompts were a stretch item and are not built.
+- **Low literacy:** one large record button and one job per screen. Spoken prompts were a stretch item, and the team has not built them.
 - **Low connectivity:** the observer app works with no network after its first load and queues reports. Its first load is under the 200 KB budget (table above).
 - **Target:** WCAG 2.2 AA, tap targets of 44 px or more, visible focus, a layout that works at 320 px wide.
 - **Measured:** an automated audit of both apps at five widths, keyboard checks and Lighthouse (`docs/EVALUATION_REPORT.md`, section 7). **Not done:** a screen-reader pass. **Usability sessions**, including observers with low literacy or a disability: Not run. The team had no participants and recruits none before submission.

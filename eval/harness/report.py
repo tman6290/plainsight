@@ -937,7 +937,7 @@ def block_model_card() -> str:
                 pct(p),
                 pct(r_),
                 f"{f1:.2f}" if f1 is not None else "n/a",
-                "Word level. Bare and lower-case names are missed by design.",
+                "Word level. The rules miss bare and lower-case names by design.",
             ]
         )
     neutral = _r("neutrality")
@@ -1078,7 +1078,7 @@ def block_readme() -> str:
                 "Name masking: precision, recall",
                 f"{pct(o['word_precision'])}, {pct(o['word_recall'])}",
                 f"{o['cases']} synthetic sentences, fictional names",
-                "`eval/results/masking.json`. Names with no title are missed by design.",
+                "`eval/results/masking.json`. The rules miss names with no title by design.",
             ]
         )
     for name in ("performance", "performance_cpu"):

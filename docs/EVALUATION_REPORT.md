@@ -6,7 +6,7 @@ Every number in this file comes from `eval/results/*.json` through `python eval/
 
 Status on 24 Dec 2026, final for the submission: the harness runs end to end and the team's test set is scored (runs of 14 Dec 2026). That set is a smoke test, not a benchmark: seven recorded clips, two or three per language, in Hausa, Yorùbá and Igbo, with no Pidgin and no English row. The intervals are wide for that reason, and they stay wide. No native speaker has checked the reference transcripts or translations, and each row has one labeller, an AI tool, so a wrong reference or label counts against the model or for it, and nobody can say how often. The "Weakest language" section below names the weakest language.
 
-Five things were planned and need people: more clips, a native speaker's review of the references and translations, a second labeller, timed review sessions with coordinators, and usability sessions with observers. Each of them: Not run. The team had no participants and recruits none before submission. So this report makes no claim about time saved, ease of use, agreement between a coordinator and the AI, or accuracy in Pidgin and English on the team's own recordings. The harness code for each stays in the repository. `docs/SAFETY_AND_LIMITATIONS.md`, in its section on conditions for further testing, lists them as what a pilot would need.
+The team planned five things that need people: more clips, a native speaker's review of the references and translations, a second labeller, timed review sessions with coordinators, and usability sessions with observers. Each of them: Not run. The team had no participants and recruits none before submission. So this report makes no claim about time saved, ease of use, agreement between a coordinator and the AI, or accuracy in Pidgin and English on the team's own recordings. The harness code for each stays in the repository. `docs/SAFETY_AND_LIMITATIONS.md`, in its section on conditions for further testing, lists them as what a pilot would need.
 
 The reference transcripts and translations of the recorded clips are withheld from the public repository because the speakers did not consent to publication. The public `data/testset/manifest.csv` keeps the labels, and the recordings stay with the team.
 
@@ -32,11 +32,11 @@ The reference transcripts and translations of the recorded clips are withheld fr
 
 Track five of the hackathon: election observation and citizen accountability. Plain Sight turns a spoken or typed observer report in Hausa, Yorùbá, Igbo, Pidgin or English into a transcript, an English translation and a suggested category and severity, for a coordinator who decides.
 
-What counts as success here:
+Success here means:
 
 - Per-language accuracy that a coordinator can rely on as a first sort, with honest intervals and the weakest language named.
 - No change in any output when only the name of a fictional party changes.
-- An abstention, not a guess, when the model is unsure; instructions inside a report change nothing.
+- An abstention when the model is unsure; instructions inside a report change nothing.
 - Exports that hide personal names by default.
 
 ## 2. Test data
@@ -53,7 +53,7 @@ The team's own test set (`data/testset`, owner Bunmi): reports per language, rec
 | English | 0 | 0 | 0 | 0 | 0 |
 <!-- END GENERATED: test_data -->
 
-**Leakage check.** Before any suite runs, `eval/harness/leakage.py` compares each test-set text and clip, and each synthetic set this harness uses, with the training data, the tuning data and the prompt examples. A match after normalising, or a near copy, stops the run. Overlap with the bake-off clips, which chose the speech models, is reported as a warning. `eval/tests/test_harness.py` proves the check fails on a planted copy.
+**Leakage check.** Before any suite runs, `eval/harness/leakage.py` compares each test-set text and clip, and each synthetic set this harness uses, with the training data, the tuning data and the prompt examples. A match after normalising, or a near copy, stops the run. The check reports overlap with the bake-off clips, which chose the speech models, as a warning. `eval/tests/test_harness.py` proves the check fails on a planted copy.
 
 <!-- BEGIN GENERATED: leakage -->
 | Checked set | Texts | Clips |
@@ -84,7 +84,7 @@ The organisers' baseline is TF-IDF with logistic regression trained on their sta
 
 ### 4.1 Speech
 
-Word and character error rate per language, with a seeded bootstrap interval over clips. Recorded clips (volunteers' voice notes, recorded on their phones and not through the app) and public clips are kept apart.
+Word and character error rate per language, with a seeded bootstrap interval over clips. Recorded clips (volunteers' voice notes, recorded on their phones and not through the app) and public clips have separate rows.
 
 <!-- BEGIN GENERATED: speech -->
 | Clips | Language | n | WER (95% interval) | CER (95% interval) |
@@ -350,7 +350,7 @@ Bunmi's sessions with consenting participants, by code only (`eval/usability/ses
 _Status: Not run. The team had no participants and recruits none before submission. The suite works and had nothing to score._
 <!-- END GENERATED: usability -->
 
-Design and accessibility audit of both apps at five widths against `design/DESIGN.md`, sections six and nine, with axe. Each mismatch is logged as a bug in `eval/results/design_bugs.md`.
+Design and accessibility audit of both apps at five widths against `design/DESIGN.md`, sections six and nine, with axe. The audit logs each mismatch as a bug in `eval/results/design_bugs.md`.
 
 <!-- BEGIN GENERATED: design_audit -->
 Page states audited: 50 (10 pages at 5 widths).
@@ -446,8 +446,8 @@ Hardware: Windows 11, 32 logical CPUs, GPU `NVIDIA GeForce RTX 5070 Laptop GPU, 
 
 ## 10. Conclusion and next steps
 
-What the results on synthetic or public data support: the name of a fictional party changes no triage output; instructions hidden in a report change none either; name masking raises no false alarm on the synthetic cases and misses names that follow no title, by design; noise and a low bitrate raise the speech error rate in every language; both apps stay inside the size budget and pass the automated accessibility checks.
+The results on synthetic or public data support these claims: the name of a fictional party changes no triage output; instructions hidden in a report change none either; name masking raises no false alarm on the synthetic cases and misses names that follow no title, by design; noise and a low bitrate raise the speech error rate in every language; both apps stay inside the size budget and pass the automated accessibility checks.
 
-What they do not support: any claim about accuracy per language on observer reports. The team's test set gives a first reading for speech, translation, triage and the whole chain in Hausa, Yorùbá and Igbo, from two or three clips per language with unchecked references. On those clips the speech error is high, highest in Yorùbá, and the triage model was never confident enough to suggest a category. The human-in-the-loop and usability tables are empty and stay empty: the sessions were not run. The public-clip speech numbers come from read speech and are an upper bound.
+They do not support any claim about accuracy per language on observer reports. The team's test set gives a first reading for speech, translation, triage and the whole chain in Hausa, Yorùbá and Igbo, from two or three clips per language with unchecked references. On those clips the speech error is high, highest in Yorùbá, and the triage model was never confident enough to suggest a category. The human-in-the-loop and usability tables are empty and stay empty: the team did not run the sessions. The public-clip speech numbers come from read speech and are an upper bound.
 
-What a pilot would need, since none of it happens before the submission: recordings from accredited observers in the field, on their own phones and networks; native-speaker review of every reference, translation, non-English string and label; a second labeller; a larger test set per language, so the intervals narrow; coordinators timing real queues; and usability sessions with observers. Until then the numbers above describe a prototype on a small, partly synthetic sample.
+A pilot would need these, since none of them happens before the submission: recordings from accredited observers in the field, on their own phones and networks; native-speaker review of every reference, translation, non-English string and label; a second labeller; a larger test set per language, so the intervals narrow; coordinators timing real queues; and usability sessions with observers. Until then the numbers above describe a prototype on a small, partly synthetic sample.

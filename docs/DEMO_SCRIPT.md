@@ -27,7 +27,7 @@ An automated browser session (Playwright) drove the running prototype with synth
 
 ## Live demo at the judging days and the finale
 
-- Hosted, live since 22 Dec 2026: the observer app (https://plainsight-observer.southafricanorth.cloudapp.azure.com) and the dashboard (https://plainsight-dashboard.southafricanorth.cloudapp.azure.com) on the hackathon's Azure (`deploy/azure/README.md`). It runs the CPU models: the AI step took about 12 seconds for a voice report of 9.5 seconds in English. No Hausa, Yorùbá, Igbo or Pidgin voice report has been timed there. A judge signs in to the dashboard as `demo-admin`, creates an invite, and opens its link on a phone.
+- Hosted, live since 22 Dec 2026: the observer app (https://plainsight-observer.southafricanorth.cloudapp.azure.com) and the dashboard (https://plainsight-dashboard.southafricanorth.cloudapp.azure.com) on the hackathon's Azure (`deploy/azure/README.md`). It runs the CPU models: the AI step took about 12 seconds for a voice report of 9.5 seconds in English. Nobody has timed a Hausa, Yorùbá, Igbo or Pidgin voice report there. A judge signs in to the dashboard as `demo-admin`, creates an invite, and opens its link on a phone.
 - On the CPU models, which the hosted demo runs, the Hausa clip of the video got a transcript, a poor translation and no category (laptop stack, 25 Dec 2026). To show a suggestion live, type a report or speak an English one: "Voting materials arrived two hours late at the polling unit" got logistics delay, severity 2.
 - Laptop fallback: `docker compose up --build` (README, quick start A). Do the first run the day before: it downloads about 5 GB of model weights.
 - A phone needs HTTPS for the microphone, Web Crypto and the service worker. The hosted demo has it; on a laptop, use a tunnel (`docs/IOS_NOTES.md`, section 2). `adb reverse` keeps working in airplane mode and would fake moment 1.
@@ -35,8 +35,8 @@ An automated browser session (Playwright) drove the running prototype with synth
 
 ## Questions judges may ask
 
-- **Who can read the audio?** A signed-in coordinator, on the review desk, until the recording is deleted after review. The observer's phone deletes its copy once the server confirms receipt. No one else: the audio route needs a session.
-- **What stops a coordinator from burying a report?** There is no delete. A rejection needs a reason, is logged with the coordinator's id, and the observer's phone shows "not accepted" with the kind of reason. The observer holds a signed receipt that proves the report arrived.
+- **Who can read the audio?** A signed-in coordinator, on the review desk, until the API deletes the recording after review. The observer's phone deletes its copy once the server confirms receipt. No one else: the audio route needs a session.
+- **What stops a coordinator from burying a report?** There is no delete. A rejection needs a reason. The API logs the rejection with the coordinator's id, and the observer's phone shows "not accepted" with the kind of reason. The observer holds a signed receipt that proves the report arrived.
 - **What does a signature prove, and what does it leave open?** Which enrolled device sent the report, and that nobody changed it since. Not that the report is true, and not who held the phone.
 - **How did the team verify the AI-written code?** Tests beside each feature, a security requirement list with a named proof per row, and a log of each AI-assisted change with the checks run (`docs/AI_ASSISTANCE_LOG.md`). Each entry there says whether a person has signed it off.
 - **How accurate is it?** Point to the per-language table in `docs/EVALUATION_REPORT.md` and name the weakest language. On the team's seven recorded clips Hausa is the strongest and Yorùbá the weakest; say that the sample is two or three clips per language and that no native speaker checked the references.

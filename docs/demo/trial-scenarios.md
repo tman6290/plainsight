@@ -1,6 +1,6 @@
 # Trial scenarios: try the app before the video
 
-For Tofa, Mon 14 Dec 2026. Written by the Claude app from the README, `docs/DEMO_SCRIPT.md` and `docs/demo/moment-2.md`. Nobody ran these steps on 14 Dec, so each "expect" line is what the documents promise. Where the app does something else, write it down: that is a bug or a wrong document, and both matter today.
+For Tofa, Mon 14 Dec 2026. Written by the Claude app from the README, `docs/DEMO_SCRIPT.md` and `docs/demo/moment-2.md`. Nobody ran these steps on 14 Dec, so each "expect" line is what the documents promise. If the app does something else, write it down: that is a bug or a wrong document.
 
 Budget: 45 minutes. Stop at scenario 6 if time runs short.
 

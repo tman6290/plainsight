@@ -49,7 +49,7 @@ No candidate sends audio to a hosted API. Each runs on the laptop.
 | NaijaVoices | https://huggingface.co/datasets/naijavoices/naijavoices-dataset | CC-BY-NC-SA-4.0 | Gated | ha, yo, ig | **Out: non-commercial and gated.** |
 | FLEURS `en_us` | As FLEURS | CC-BY-4.0 | Open | en (`en_us`), American accent: test split, 100 clips | **In, as a stand-in.** It shows a model handles English. It does not measure Nigerian-accented English. |
 | Our clips (`data/testset`) | Bunmi's recordings | Speaker consent, see `data/testset/README.md`. No row allows publication. | Local | ha (2), yo (3), ig (2) | **In since 22 Dec, for local models only.** `--testset` names the folder with the full manifest: the public copy withholds the reference transcripts. A native speaker's check of them, and more clips: Not run. The team had no participants and recruits none before submission. |
-| Capture-path clips | Tofa, through the observer app | Team's own | Local | Five per language planned | **None, final:** no more clips are recorded before the submission. Stand-in: each public clip re-encoded as WebM/Opus at 24 kbit/s, the app's own setting. |
+| Capture-path clips | Tofa, through the observer app | Team's own | Local | Five per language planned | **None, final:** the team records no more clips before the submission. Stand-in: each public clip re-encoded as WebM/Opus at 24 kbit/s, the app's own setting. |
 
 No Nigerian-accented English test set passed the licence rule. The English rows in `RESULTS.md` come from American-accented FLEURS clips and overstate what observers will get. The team has no English clip to close that gap. More clips: Not run. The team had no participants and recruits none before submission.
 

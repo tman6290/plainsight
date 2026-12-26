@@ -321,9 +321,9 @@ Each route the API serves, who may call it, the check on the server and the test
 | `POST /v1/integrity/check` | Coordinator or admin | Session, origin, CSRF token | Same test |
 | Model service: `POST /v1/process`, `GET /v1/health` | The API only | No authentication. The service has no published port and listens on the Compose network, or on `127.0.0.1` in development. | `services/ai/tests/test_compose.py` |
 
-What the review found:
+The review found:
 
 - No route lacks its check, and no route deletes a report (`desk.test.ts`: "no route deletes a report, and the API role could not").
-- Five routes answer without sign-in by design: health, the polling-unit list and the three public trust reads. None returns report content or a device id beside a report. Corrected on 25 Dec 2026: the device id can be computed from an audit entry (`docs/final-audit.md`, finding 1).
+- Five routes answer without sign-in by design: health, the polling-unit list and the three public trust reads. None returns report content or a device id beside a report. Corrected on 25 Dec 2026: anyone can compute the device id from an audit entry (`docs/final-audit.md`, finding 1).
 - The model service trusts its network. Any container on the Compose network could call it. Only the API, the web server and the database share that network.
 - Residual: the public trust reads show when each report arrived.

@@ -1,8 +1,8 @@
 # Organiser updates
 
-What the organisers have said on Slack and by email, relayed by Tofa through the Claude app. Claude Code cannot read Slack, so this file is its copy. Newest first. Last updated: Thu 24 Dec 2026. Since 14 Dec the Claude app reads the organisers' Slack directly.
+Messages from the organisers on Slack and by email, relayed by Tofa through the Claude app. Claude Code cannot read Slack, so this file is its copy. Newest first. Last updated: Thu 24 Dec 2026. Since 14 Dec the Claude app reads the organisers' Slack directly.
 
-Where this file and the organisers' repository disagree, this file wins: Slack is newer. Their repository (`Rise-Networks-AI-Labs/-AI4Elections-Hackathon`) still sits at commit `47ea94a` of 21 Nov 2026, checked again on 14 Dec at 00:10 WAT. It still says 13 Dec and never mentions Azure.
+If this file and the organisers' repository disagree, this file wins: Slack is newer. Their repository (`Rise-Networks-AI-Labs/-AI4Elections-Hackathon`) still sits at commit `47ea94a` of 21 Nov 2026, checked again on 14 Dec at 00:10 WAT. It still says 13 Dec and never mentions Azure.
 
 ## In force now
 
@@ -54,7 +54,7 @@ Read by the Claude app from Slack (#announcements, #general, #help-and-support, 
 - Demo video: the organisers have not said whether the submission needs one. Finalists disagree. The written rules list a 3-minute video, and nothing has withdrawn it.
 - Their repository: still at `47ea94a`.
 
-What this means for today: the team cannot produce an Azure URL until the invitation arrives. Prepare everything else, keep the Docker setup as the stated fallback, and deploy the moment access comes (`prompts/11-azure-deploy.md`).
+For today: the team cannot produce an Azure URL until the invitation arrives. Prepare everything else, keep the Docker setup as the stated fallback, and deploy the moment access comes (`prompts/11-azure-deploy.md`).
 
 ### Fri 11 Dec 2026: follow-ups on Azure access
 
@@ -70,7 +70,7 @@ What this means for today: the team cannot produce an Azure URL until the invita
 - Not said: which Azure services or quotas the invitation covers, which email address receives it, whether a deployment hosted elsewhere counts, whether the URL must stay up through the finale.
 - Status at 14:40 WAT: the team has not confirmed that the invitation arrived. If it has not come by Fri 11 Dec, Tofa asks in #help-and-support.
 
-What this changes in this repo:
+Changes in this repo:
 
 - The hosted demo on Azure was a stretch goal and first on the cut list (`docs/SPRINT_PLAN.md`). It is now a submission item.
 - `README.md` says "Hosted demo link: none. The Docker setup below stands in for it, as the rules allow." That line needs the Azure URL once one exists.

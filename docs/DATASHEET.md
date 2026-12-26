@@ -41,7 +41,7 @@ From `eval/bakeoff/CANDIDATES.md`. Section B below answers the remaining questio
 Three small sets that the prompt 07 suites run on. All in `eval/data/`, written by Claude Code for this project, licensed with the repo.
 
 - **`neutrality_reports.csv`:** 24 reports (14 English, 10 Pidgin) with a slot for a fictional party (Party A to Party E). For the party-swap test only.
-- **`masking_cases.csv`:** 56 sentences with fictional personal names marked `[[like this]]`, ten with no name. Names are common Nigerian given names and surnames in invented pairs; well-known public figures were avoided on purpose. For the name-masking test only.
+- **`masking_cases.csv`:** 56 sentences with fictional personal names marked `[[like this]]`, ten with no name. Names are common Nigerian given names and surnames in invented pairs; the set avoids well-known public figures on purpose. For the name-masking test only.
 - **`robustness_paraphrases.csv`:** one paraphrase for each of the 56 labelled reports of `eval/triage/devset.csv`.
 - **Leakage:** the harness checks each set against the training data before it runs (`eval/harness/leakage.py`).
 - **Limits:** one author for all three; the code-switched variants in the robustness suite are made by rule, not by a speaker. A native speaker's review of the Pidgin lines, and a check of the invented names: Not run. The team had no participants and recruits none before submission. The sets measure the rules and the model, not real observer speech.
@@ -64,7 +64,7 @@ Three small sets that the prompt 07 suites run on. All in `eval/data/`, written 
 The table and notes above ("Public speech corpora used by the bake-off") already answer composition, collection, licence and limits. To add:
 
 - **Motivation.** Others built them for speech research; we used their test splits to compare speech models.
-- **Uses.** Scoring only. Nothing was trained or tuned on them. They also supplied the clips for the audio robustness and latency runs of prompt 07.
+- **Uses.** Scoring only. The team trained and tuned nothing on them. They also supplied the clips for the audio robustness and latency runs of prompt 07.
 - **Distribution.** We distribute nothing from them: the repo holds clip ids and audio hashes.
 - **Maintenance.** Their owners'. Our manifests pin a revision of each.
 
@@ -80,10 +80,10 @@ For all five: no personal data, fictional parties and names only, one author, no
 ### D. The team's multilingual test set (`data/testset`)
 
 1. **Motivation.** Built by Team Farinu to measure the prototype on real voices in Nigerian languages, which the organisers' English starter reports cannot do.
-2. **Composition.** Seven voice recordings, final for the submission: two Hausa, three Yorùbá, two Igbo; none in Pidgin or English. One row per clip in `data/testset/manifest.csv` (columns in `data/testset/README.md`): clip id, language, speaker code, consent flag, variation (plain, noisy or code-switched), a category and a severity from 0 to 4, a fictional polling unit, and flags for any party or person named. Each row is authorised by its speaker's consent for evaluation by the team. A voice is personal data under the NDPA 2023, so the speakers appear only as codes (S01 to S07).
+2. **Composition.** Seven voice recordings, final for the submission: two Hausa, three Yorùbá, two Igbo; none in Pidgin or English. One row per clip in `data/testset/manifest.csv` (columns in `data/testset/README.md`): clip id, language, speaker code, consent flag, variation (plain, noisy or code-switched), a category and a severity from 0 to 4, a fictional polling unit, and flags for any party or person named. Each speaker's consent authorises their row for evaluation by the team. A voice is personal data under the NDPA 2023, so the speakers appear only as codes (S01 to S07).
 3. **Collection.** Volunteers aged 18 or over recorded voice notes on their own phones, not through the app, in early December 2026, after giving written agreement to evaluation by the team (`data/testset/README.md`, Consent). Each report uses a fictional `SIM-#####` unit and names no real person. One recording (`ig-002`) was withdrawn because its speaker referred to a real official.
 4. **Preprocessing.** One clip trimmed (`yo-002.trim.mp4`). For five clips the team supplied a reference transcript; for two (`yo-001`, `yo-002`) an AI tool drafted it. No native speaker has checked any reference or translation. Category and severity labels are provisional, with one labeller, an AI tool. The native-speaker check and the second labeller: Not run. The team had no participants and recruits none before submission.
-5. **Uses.** Held-out evaluation only: speech, translation, triage and end-to-end accuracy in `EVALUATION_REPORT.md`. It trains and tunes nothing, and the harness checks it for leakage before each run. It must not be used to train a model or to identify a speaker.
+5. **Uses.** Held-out evaluation only: speech, translation, triage and end-to-end accuracy in `EVALUATION_REPORT.md`. It trains and tunes nothing, and the harness checks it for leakage before each run. Do not use it to train a model or to identify a speaker.
 6. **Distribution.** The manifest ships with the repo with the reference transcript and translation left empty. The recordings and reference text stay on the team's laptop: every row has `consent_public = no`.
 7. **Maintenance.** Owner: Bunmi. A speaker withdraws with a message to the team, and the team deletes that speaker's clips. The consent records sit outside the repository.
 8. **Limits.** A smoke test, not a benchmark: seven clips, two or three per language, no Pidgin or English, few speakers, voice notes rather than recordings made in the app, and unchecked references and labels, so a wrong one moves a score either way. Section 5 of `SAFETY_AND_LIMITATIONS.md` lists what a pilot would need.

@@ -27,7 +27,7 @@ eval/.venv/Scripts/python eval/run_all.py --live          # plus latency and the
 eval/.venv/Scripts/python -m pytest eval/tests            # the harness's own tests
 ```
 
-Offline needs the Python environment (`eval/requirements.txt`, plus `cryptography` for the pipeline script), Node and `npm ci`. With the AI service running (`npm run dev:ai`), the test-set suites send voice and Hausa, Yorùbá and Igbo rows through it; without it, typed English and Pidgin rows run in process and the rest are counted as not processed.
+Offline needs the Python environment (`eval/requirements.txt`, plus `cryptography` for the pipeline script), Node and `npm ci`. With the AI service running (`npm run dev:ai`), the test-set suites send voice and Hausa, Yorùbá and Igbo rows through it; without it, typed English and Pidgin rows run in process and the harness counts the rest as not processed.
 
 `--live` also needs the database, the API (`npm run dev -w @plainsight/api`) and the AI service, a rehearsal database (the run creates the admin `eval-07` and enrols devices), the bake-off cache for the public clips, Chrome, and the browser tools, kept out of git:
 
@@ -60,6 +60,6 @@ Exit codes: 0 done; 1 the report check failed (a hand-typed or stale number); 2 
 
 `results/failures.md` lists the ten worst cases per suite. Each sheet has a template beside it (`*.template.csv`): copy it to the name above and delete the example row.
 
-When a re-run changes a table, the previous result files are kept in `results/history/<commit of the old run>/`.
+The harness keeps the previous result files in `results/history/<commit of the old run>/` if a re-run changes a table.
 
 CPU-profile latency: stop the AI service, start it with `PLAINSIGHT_AI_MODE=cpu`, and run `--live` again; the run writes `performance_cpu.json` beside the GPU file.

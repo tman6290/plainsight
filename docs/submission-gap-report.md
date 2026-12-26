@@ -2,9 +2,9 @@
 
 Superseded: a record of 2 Dec 2026. Every item below was closed or restated by 18 Dec; `docs/submission-form-draft.md` holds the current state. Two items below asked for people: a native speaker's check of the invented names in the masking test data, and a person outside the team running the setup. Both, final on 24 Dec 2026: Not run. The team had no participants and recruits none before submission. The deadline is now Fri 8 Jan 2027.
 
-Prompt 09, steps 1 to 3, run early on 2 Dec 2026 by Claude Code. The prompt is planned for Sat 12 Dec. Run it again on that day: this file says what was true eleven days before the deadline.
+Prompt 09, steps 1 to 3, run early on 2 Dec 2026 by Claude Code. The plan puts the prompt on Sat 12 Dec. Run it again on that day: this file says what was true eleven days before the deadline.
 
-Update, 10 Dec 2026 (from Tofa, through the Claude app): this report predates two Slack posts. The deadline is confirmed as Mon 14 Dec 2026, 12:00 noon. The submission now needs an Azure deployment URL alongside the repository URL, which this report does not cover. `docs/ORGANISER_UPDATES.md` has the detail.
+Update, 10 Dec 2026 (from Tofa, through the Claude app): this report predates two Slack posts. The post of 9 Dec confirms the deadline as Mon 14 Dec 2026, 12:00 noon. The submission now needs an Azure deployment URL alongside the repository URL, which this report does not cover. `docs/ORGANISER_UPDATES.md` has the detail.
 
 Sources checked today: the organisers' public repository, which still sits at commit `47ea94a` (21 Nov 2026), the copy the team took. No new commit, so no new written rule. **Slack was not checked**: a tool cannot read it. The organisers' word there beats this file.
 
@@ -37,7 +37,7 @@ The organisers' written rule for the repository item reads: "Public repo forked 
 
 **Tofa's ruling, 2 Dec 2026:** the fork part of that line is void. The organisers confirmed in Slack, in the channel `#help-and-support`, on 27 Nov 2026, that teams need not fork the hackathon repository. The team builds and submits from its own repository. The rest of the line stands: a public repository with an open licence (Apache-2.0).
 
-Item 2 no longer counts as open on this point. What remains for it: the checks of section 4, the squash of the prompt 02 branch, and the flip to public.
+Item 2 no longer counts as open on this point. It still needs the checks of section 4, the squash of the prompt 02 branch, and the flip to public.
 
 Two notes, neither of which reopens the ruling:
 
@@ -46,7 +46,7 @@ Two notes, neither of which reopens the ruling:
 
 ## 3. Red-line sweep
 
-Each rule of `docs/RED_LINES.md`, against the tracked files on the branch `fix/08-followups`. Searches ran with `git grep`; the lockfile and the generated licence list were left out.
+Each rule of `docs/RED_LINES.md`, against the tracked files on the branch `fix/08-followups`. Searches ran with `git grep`; the searches left out the lockfile and the generated licence list.
 
 | Rule | Search or check | Hits | Finding |
 | --- | --- | --- | --- |
@@ -64,7 +64,7 @@ Each rule of `docs/RED_LINES.md`, against the tracked files on the branch `fix/0
 
 **One open hit, known since 1 Dec, in the history and not in the tree:** the commit `5afc996` on the prompt 02 branch holds a manifest with sentences from the public Pidgin news corpus, which name real politicians and parties. A later commit removed them from the tree. Publishing the history as it stands would publish them. The decision of 1 Dec stands: squash that branch on merge, then run the history checks of section 4 again.
 
-Tofa's ruling is needed on two points: the squash (how and when), and whether the invented names in the masking test data should get a native speaker's eye first.
+Two points need Tofa's ruling: the squash (how and when), and whether the invented names in the masking test data should get a native speaker's eye first.
 
 ## 4. Before the repository goes public
 

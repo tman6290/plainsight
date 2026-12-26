@@ -12,7 +12,7 @@ An accredited observer whom an observer group deploys to a polling unit, and the
 
 ## Which pain
 
-Structured checklists already travel well. In 2019 the same group's observers sent 33,000 coded text messages on election day [2]. An incident is harder: it does not fit a code, it arrives in the observer's own words, and it matters most when it is urgent. In 2023 observers reported late officials, delayed openings and shortages of materials [1]. Each such report asks three things of a coordinator under time pressure: is it complete, does it repeat another report, and does it need follow-up.
+Structured checklists already travel well. In 2019 the same group's observers sent 33,000 coded text messages on election day [2]. An incident is harder: it does not fit a code, and it arrives in the observer's own words. In 2023 observers reported late officials, delayed openings and shortages of materials [1]. Each such report asks three things of a coordinator under time pressure: is it complete, does it repeat another report, and does it need follow-up.
 
 Three assumptions shape the prototype. The team could not interview an observer group, so no source backs them yet, and we state them as assumptions:
 

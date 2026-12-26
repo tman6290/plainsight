@@ -4,9 +4,9 @@ Owners: Tofa and Bunmi. The rules ask for approach, data used and evaluation met
 
 ## 1. Approach
 
-Plain Sight treats a report as evidence that must survive three weak points: a weak network, a language gap and doubt about whether anyone changed it. The report path has seven steps (`ARCHITECTURE.md`, section 3). The phone captures voice or text, queues it offline, and signs it with a key that never leaves the device. The server verifies the signature, stores the report, writes an entry in a hash-chained log and returns a signed receipt. A model service on the same machine transcribes, translates and suggests a category and severity. Rules link reports from the same polling unit and rank the queue. A coordinator then confirms, corrects, merges or rejects each report, and each decision is logged.
+Plain Sight treats a report as evidence that must survive three weak points: a weak network, a language gap and doubt about whether anyone changed it. The report path has seven steps (`ARCHITECTURE.md`, section 3). The phone captures voice or text, queues it offline, and signs it with a key that never leaves the device. The server verifies the signature, stores the report, writes an entry in a hash-chained log and returns a signed receipt. A model service on the same machine transcribes, translates and suggests a category and severity. Rules link reports from the same polling unit and rank the queue. A coordinator then confirms, corrects, merges or rejects each report, and the API logs each decision.
 
-Two principles shaped each choice. First, the AI prepares and a person decides: each AI output is a labelled suggestion beside the original, and a low-confidence output is withheld. Second, verifiable by design: the system trusts no single actor, the team included, so anyone holding a receipt can check it against the log without trusting the server's answer.
+Two principles shaped each choice. First, the AI prepares and a person decides: each AI output is a labelled suggestion beside the original, and the system withholds a low-confidence output. Second, verifiable by design: the system trusts no single actor, the team included, so anyone holding a receipt can check it against the log without trusting the server's answer.
 
 The team built in thin vertical slices, one task prompt per milestone (`prompts/`), with tests written beside each feature and a security requirement list (`SECURITY.md`) that each prompt had to meet with a named proof.
 
@@ -24,14 +24,14 @@ No voter data, no real election data, no data from any live system. `DATASHEET.m
 
 ## 3. Model selection
 
-- **Speech.** A bake-off on public test clips compared open models that fit an 8 GB GPU and whose weights and training data carry a licence that allows commercial use. The winner per language was the lowest character error rate. A larger model scored on 22 Dec 2026, Omnilingual ASR LLM 1B v2, did better on the team's clips and on public Igbo; it is not shipped, because it needs a GPU and the hosted demo has none. Several stronger-looking models were left out because their licence chain could not be verified. Source: `eval/bakeoff/RESULTS.md`, `eval/bakeoff/CANDIDATES.md`.
+- **Speech.** A bake-off on public test clips compared open models that fit an 8 GB GPU and whose weights and training data carry a licence that allows commercial use. The winner per language was the lowest character error rate. A larger model scored on 22 Dec 2026, Omnilingual ASR LLM 1B v2, did better on the team's clips and on public Igbo; it is not shipped, because it needs a GPU and the hosted demo has none. The team left out several stronger-looking models because it could not verify their licence chain. Source: `eval/bakeoff/RESULTS.md`, `eval/bakeoff/CANDIDATES.md`.
 - **Translation.** Open models compared on public sentences, as clean text and as speech transcripts. Source: `eval/translation/RESULTS.md`.
 - **Triage.** The organisers' baseline design against two small open language models on a synthetic dev set. The baseline was right more often, could not follow injected instructions and needs no GPU memory, so it shipped. Source: `eval/triage/RESULTS.md`.
 - **Name masking, ranking, corroboration.** Rules in code, with no model, so a reader can check them.
 
 ## 4. Evaluation method
 
-- One command (`eval/run_all.py`) runs each suite with a fixed seed and writes a results file. The report's tables are generated from those files, and the run fails if a number in the report was typed by hand.
+- One command (`eval/run_all.py`) runs each suite with a fixed seed and writes a results file. The run generates the report's tables from those files, and it fails if someone typed a number in the report by hand.
 - A leakage check runs first and stops the run if test text or audio matches training, tuning or prompt-example data.
 - Rates carry 95% intervals. Small samples give wide intervals, and the report shows them.
 - Speech: word error rate and character error rate per language. Translation: an automatic score (chrF). Triage: category accuracy and severity error against labels, per language, against the organisers' baseline.
@@ -48,4 +48,4 @@ No voter data, no real election data, no data from any live system. `DATASHEET.m
 - Native-speaker review of transcripts, translations, language labels, the Pidgin synthetic lines and the invented names in the masking set, a second labeller, and more clips: Not run. The team had no participants and recruits none before submission. `SAFETY_AND_LIMITATIONS.md`, section 5, lists each as what a pilot would need.
 - No coordinator working a real queue under time pressure.
 - No independent security review, and no load test.
-- The offline flow, receipts and review desk were checked in desktop browsers and in a phone-sized browser window; no run on a real handset is recorded in the repo.
+- The offline flow, receipts and review desk were checked in desktop browsers and in a phone-sized browser window; the repo records no run on a real handset.

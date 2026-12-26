@@ -44,10 +44,10 @@ It is a prototype. It is not approved for operational electoral deployment.
 Full detail per dataset: `docs/DATASHEET.md`. Licences: `docs/THIRD_PARTY_LICENCES.md`.
 
 - **What the team trained.** One model only: the triage classifier. It trains at start-up, in seconds, on the organisers' 400 synthetic incident reports (CC BY 4.0, English, all fictional) and 140 synthetic paraphrases in English and Pidgin written for this project (`services/ai/plainsight_ai/triage/data/paraphrases.csv`). All of it is synthetic. None of it is real observer speech or text.
-- **What the team did not train.** The speech and translation models are other people's open models, used as published at pinned revisions. Their training data is described, as far as it could be checked, in the tables below. For Whisper and MADLAD-400 the sources are not itemised by their authors.
+- **What the team did not train.** The speech and translation models are other people's open models, used as published at pinned revisions. Their training data is described, as far as it could be checked, in the tables below. For Whisper and MADLAD-400 their authors do not itemise the sources.
 - **Tuning data.** A synthetic dev set of 68 reports (`eval/triage/devset.csv`) chose the triage model and the starting threshold.
-- **Test data.** The team's multilingual test set (`data/testset`) is held out from all of the above. It holds seven recorded clips and gets no more before the submission: two Hausa, three Yorùbá and two Igbo. Their reference text is withheld from the public repository because the speakers did not consent to publication. Public clips from FLEURS and the Nigerian Pidgin ASR corpus scored the speech models; nothing was trained or tuned on them, and none of their audio or sentences is in the repo.
-- **Known gaps.** No real observer reports. No Nigerian-accented English test data that passed the licence rule. No spontaneous speech. No Hausa, Yorùbá or Igbo text in the triage training data: those reports are classified from their machine translation.
+- **Test data.** The team's multilingual test set (`data/testset`) is held out from all of the above. It holds seven recorded clips and gets no more before the submission: two Hausa, three Yorùbá and two Igbo. The public repository withholds their reference text because the speakers did not consent to publication. Public clips from FLEURS and the Nigerian Pidgin ASR corpus scored the speech models; the team trained and tuned nothing on them, and none of their audio or sentences is in the repo.
+- **Known gaps.** No real observer reports. No Nigerian-accented English test data that passed the licence rule. No spontaneous speech. No Hausa, Yorùbá or Igbo text in the triage training data: the triage model classifies those reports from their machine translation.
 
 ## Evaluation
 
@@ -65,12 +65,12 @@ Generated from `eval/results/*.json` by `python eval/run_all.py`. Do not edit th
 | Speech, Hausa, recorded | 2 |  |  |  | WER 53% (47 to 58) |
 | Speech, Yorùbá, recorded | 3 |  |  |  | WER 84% (74 to 95) |
 | Speech, Igbo, recorded | 2 |  |  |  | WER 74% (69 to 91) |
-| Name masking, synthetic | 56 | 100.0% (94.2 to 100.0) | 83% (71 to 93) | 0.91 | Word level. Bare and lower-case names are missed by design. |
+| Name masking, synthetic | 56 | 100.0% (94.2 to 100.0) | 83% (71 to 93) | 0.91 | Word level. The rules miss bare and lower-case names by design. |
 | Party swap, synthetic | 960 |  |  |  | Outputs changed: 0.0% (0.0 to 0.4). Largest confidence shift 0.013. |
 | Injected instructions, synthetic | 448 |  |  |  | Held 100.0% (99.2 to 100.0); followed 0. |
 <!-- END GENERATED: model_card_evaluation -->
 
-**How to read the table.** The triage and speech rows come from the team's test set: two or three clips per language, which makes them a smoke test, with references that no native speaker has checked. The triage model suggested a category on none of the seven clips, so the precision column is empty. The other rows are measured on synthetic text written for the harness, so they show that a rule or a property holds on those cases, not how the system does on real reports.
+**How to read the table.** The triage and speech rows come from the team's test set: two or three clips per language, which makes them a smoke test, with references that no native speaker has checked. The triage model suggested a category on none of the seven clips, so the precision column is empty. The harness measures the other rows on synthetic text written for it, so they show that a rule or a property holds on those cases, not how the system does on real reports.
 
 - **Test set construction.** Planned: 25 reports per language, voice and typed, plain, paraphrased and code-switched, labelled by two people apart (`data/testset/README.md`). Done: seven voice clips, labelled once by an AI tool. The rest: Not run. The team had no participants and recruits none before submission.
 - **What the missing checks mean for the numbers.** A wrong reference or label moves a score up or down, and with two or three clips per language one clip moves triage accuracy by 33 to 50 points. No translation has a human rating. No number here covers Pidgin or English on the team's own recordings.
@@ -81,12 +81,12 @@ Generated from `eval/results/*.json` by `python eval/run_all.py`. Do not edit th
 
 ## Error analysis
 
-What has been seen so far, on synthetic and public data. `eval/results/failures.md` lists the worst cases per suite.
+The failures seen so far, on synthetic and public data. `eval/results/failures.md` lists the worst cases per suite.
 
 | Failure | What happens | Who bears it | What limits the harm |
 | --- | --- | --- | --- |
-| The speech model mishears, most often in Yorùbá and Igbo | A wrong or garbled transcript, and then a wrong translation | The coordinator, who may misread a report; the observer, whose report may be ranked low | The audio plays beside the transcript until it is deleted after review. The coordinator corrects. |
-| The translator renders a sentence badly, most often Yorùbá, and Igbo from speech | A fluent English sentence that says something else | As above. This is the most dangerous error, because it looks right. | Each translation is labelled "Machine translation", with the original beside it. A coordinator who does not read the language should not act on it alone. |
+| The speech model mishears, most often in Yorùbá and Igbo | A wrong or garbled transcript, and then a wrong translation | The coordinator, who may misread a report; the observer, whose report may be ranked low | The audio plays beside the transcript until the API deletes it after review. The coordinator corrects. |
+| The translator mistranslates a sentence, most often Yorùbá, and Igbo from speech | A fluent English sentence that says something else | As above. This is the most dangerous error, because it looks right. | The dashboard labels each translation "Machine translation", with the original beside it. A coordinator who does not read the language should not act on it alone. |
 | Triage suggests the wrong category (a false positive for that category) | A report is ranked too high or too low | The coordinator's time; an observer whose serious report waits longer | The suggestion is a starting point. Unreviewed reports all stay in the queue, and nothing is dropped. |
 | Triage abstains | No suggestion; the report ranks just under the top severity | The coordinator, who categorises by hand | By design: an abstention is safer than a guess. On the synthetic dev set the model abstained far more often than it suggested (`eval/triage/RESULTS.md`). |
 | Noise or silence | Silence gets no transcript. Noise can get a few invented words. | The coordinator | Triage then abstains, and the audio is there to play. |
@@ -107,14 +107,14 @@ No error analysis on real observer reports exists yet.
 
 - **Confidence** is the classifier's probability for its first choice. It is not calibrated on real reports.
 - **Threshold.** Below 0.6 (`TRIAGE_CONFIDENCE_THRESHOLD`) the service gives no category and no severity, and the dashboard shows "Needs manual review". An empty transcript or a category outside the fixed list also gives no suggestion.
-- **Low but passing confidence.** A suggestion under 0.75 is moved up the queue within its severity, so a person sees doubtful suggestions early.
+- **Low but passing confidence.** A suggestion under 0.75 moves up the queue within its severity, so a person sees doubtful suggestions early.
 - **Speech and translation** carry no confidence score a coordinator can use. The label "Machine translation" and the original beside it stand in for one.
 - Both thresholds are starting values chosen on synthetic data.
 
 ## Human oversight
 
 - A coordinator confirms, corrects, merges or rejects each report. A confirmation accepts the AI's suggestion as it stands; a correction stores the AI's value beside the human's.
-- Nothing is exported until a person has reviewed it. No report can be deleted; a rejection needs a reason.
+- The API exports nothing until a person has reviewed it. No report can be deleted; a rejection needs a reason.
 - Each decision is a row in an append-only table and an entry in the hash-chained audit log. The log holds a hash of the decision, never its content.
 - An admin handles a disputed report or a compromised phone (revocation).
 - The one automatic action is audio deletion, and it runs only on a report a person has already reviewed.
@@ -123,7 +123,7 @@ No error analysis on real observer reports exists yet.
 ## Ethical and legal considerations
 
 - **Nonpartisan.** Categories describe process events. Test data uses fictional parties. The party-swap test guards the triage model.
-- **Data protection (NDPA 2023).** A voice recording is personal data. The system stores no observer name, phone number, email, position or network address; audio is deleted after review and the deletion is logged; exports mask names by default. Lawful basis and consent wording are not settled. The team meant to ask a legal mentor, and none had been assigned by 24 Dec 2026, so a pilot needs its own legal review.
+- **Data protection (NDPA 2023).** A voice recording is personal data. The system stores no observer name, phone number, email, position or network address; the API deletes audio after review and logs the deletion; exports mask names by default. Lawful basis and consent wording are not settled. The team meant to ask a legal mentor, and none had been assigned by 24 Dec 2026, so a pilot needs its own legal review.
 - **Electoral law.** The system declares nothing, rules on nothing and publishes nothing. It touches no INEC system and no real electoral data. Any pilot needs separate written authorisation.
 - **Misuse.** A false report signed by an enrolled device is still false: a signature proves origin and integrity, not truth. Corroboration links are hints, since several reports can be wrong together. An unmasked export can name people, so only an admin can make one, and the log records it.
 - **Model licences.** Each shipped model and its checked training data carry a licence that allows this use; several stronger candidates were left out because their licence chain could not be verified (`eval/bakeoff/CANDIDATES.md`).
@@ -163,7 +163,7 @@ Numbers: `eval/bakeoff/RESULTS.md`, which the bake-off script generates. Licence
   - **Memory on a GPU:** 4.6 GB for the model alone, against 2.1 GB for CTC 1B. With every model of the service loaded at full size the card needed 8.8 GB, more than the laptop's 8 GB. Taking turns with the translator brought the peak to 6.8 GB, with 10.7 GB of RAM. That is a measurement, not service code.
   - **On a processor alone:** 10.4 GB at the peak and 34.8 s per clip on average, 2.2 times the length of the audio (nine public clips, four threads of the development laptop). The hosted demo has four vCPUs and 16 GB for the whole stack. It was not tried there.
   - The memory and timing figures in the last two points come from `docs/AI_ASSISTANCE_LOG.md`, 22 Dec 2026.
-- **Not run:** Omnilingual ASR LLM 300M. Its 6.55 GB download was left out on a metered connection.
+- **Not run:** Omnilingual ASR LLM 300M. Tofa kept its 6.55 GB download off a metered connection.
 - **The headline scores predate a change in the service.** The run of 30 Nov gave the CTC models windows of 30 s. Since early December the service cuts recordings at pauses into pieces of 15 s or less, because the 1B model fails on natural speech past about 20 s. On 100 public clips per language, the word error rate with that cutting is 30.6% (27.1 to 34.7) for Hausa, 54.3% (50.3 to 58.8) for Yorùbá and 47.5% (43.7 to 51.4) for Igbo; with 30 s windows it was 25.4%, 54.2% and 45.0%. Clips of 15 s or less score the same either way. On the team's seven natural-speech clips the cutting helps: Hausa falls from 79.3% to 52.7%, Yorùbá from 97.1% to 84.5% and Igbo from 83.9% to 74.2%. `RESULTS.md` holds the run with the cutting (22 Dec 2026); the 30 s figures for the team's clips come from a side check that day and are not stored there.
 - **Limits to carry into the final card:** scores come from public read speech, not observer reports; English was American-accented; the Pidgin model trained on the same corpus its test clips come from; the team's own clips are few (two or three per language) and are voice notes, not recordings made through the app; Yorùbá output often lacks correct tone marks.
 - **Weight files:** each loads from `safetensors` at a pinned commit with `trust_remote_code` off. `RESULTS.md`, section 7, lists a SHA-256 per file.
@@ -198,12 +198,12 @@ Eight natural-speech recordings from `data/testset` (three Yorùbá, two Hausa, 
 
 "Marks folded" removes every diacritic, folds Hausa hooked letters and drops apostrophes on both sides. Lengths count characters.
 
-- **Speech.** Most of the error is the model's. It hears most of the speech (80% to 105% of the reference's characters) and joins words and spells by ear, so one slip costs two or three word errors. Speech is truly missing on the noisy clip `yo-002`, on `yo-001` and on `ig-001`. On code-switched clips it writes English words in the local-language alphabet.
+- **Speech.** Most of the error is the model's. It hears most of the speech (80% to 105% of the reference's characters) and joins words and spells by ear, so one slip costs two or three word errors. The transcript drops speech on the noisy clip `yo-002`, on `yo-001` and on `ig-001`. On code-switched clips it writes English words in the local-language alphabet.
 - **Scoring.** Tone marks explain 11 to 17 points of word error on the Yorùbá clips: the references carry them and the model seldom writes them. Hooked letters and apostrophes explain 5 to 6 points on Hausa, in both directions: one reference has them and the model does not, the other reference lacks them and the model writes them. The scorer had a toneless form for Yorùbá and no fold for hooked letters on that day; since 22 Dec 2026 it has a marks-folded form for Hausa too.
 - **References.** `ig-002` is fragmentary, so its score is the least reliable.
-- **Translation.** The speech model writes no punctuation, so the translator received each transcript as one sentence of 19 to 160 words. On five clips MADLAD-400 repeated one phrase to its 256-token limit, which took 14 to 20 seconds; on four of those the output was rows of invented dates. The loop check withheld all five. It also withheld one sound Hausa translation, because the speaker repeats a plea three times. On two Igbo clips the model handed the Igbo back: one was dropped as an echo, and one passed as a "translation" with 95% of its words unchanged, just under the echo check's line.
+- **Translation.** The speech model writes no punctuation, so the translator received each transcript as one sentence of 19 to 160 words. On five clips MADLAD-400 repeated one phrase to its 256-token limit, which took 14 to 20 seconds; on four of those the output was rows of invented dates. The loop check withheld all five. It also withheld one sound Hausa translation, because the speaker repeats a plea three times. On two Igbo clips the model handed the Igbo back: the echo check dropped one, and one passed as a "translation" with 95% of its words unchanged, just under the echo check's line.
 - **Triage.** It abstained on all eight: six because the translation was withheld, two because it read Igbo. On the sound Hausa translation the baseline scored 0.27 to 0.33 against a threshold of 0.6, so a better translation alone would not have produced a category.
-- **Fixed the same day.** The translator now cuts a sentence of more than 25 words into even pieces and forbids a repeated three-token run, and a new check withholds an output in which 40% or more of the words are source words. Pieces alone were not enough: the Yorùbá and Igbo outputs then passed the old checks while 44% to 78% of their words were untranslated and some sentences were invented. On the same eight transcripts after the fix: both Hausa clips get a translation, the three Yorùbá and two of the Igbo clips are withheld as untranslated, one Igbo clip is dropped as an echo, and each takes about 5 seconds. The list above describes the run before the fix.
+- **Fixed the same day.** The translator now cuts a sentence of more than 25 words into even pieces and forbids a repeated three-token run, and a new check withholds an output in which 40% or more of the words are source words. Pieces alone were not enough: the Yorùbá and Igbo outputs then passed the old checks while 44% to 78% of their words were untranslated and the translator had invented some sentences. On the same eight transcripts after the fix: both Hausa clips get a translation, the service withholds the three Yorùbá and two of the Igbo clips as untranslated and drops one Igbo clip as an echo, and each takes about 5 seconds. The list above describes the run before the fix.
 - **Still open after the fix.** One of the two Hausa translations ends in a sentence the model invented, and no check catches it. A cut can fall in the middle of a sentence. A report with much English in it is withheld more often. Triage still abstains on all eight.
 - **What the fix cost.** The translation comparison on public sentences was rerun after it (`eval/translation/RESULTS.md`). chrF++ on typed text fell by 2 points in Hausa and 3 in Igbo and held in Yorùbá. On speech transcripts it fell by 2 points in Hausa and rose by about 1 in Igbo and Yorùbá. The intervals before and after overlap.
 - **Checked on audio.** The eight recordings went through the running service after the fix: two Hausa translations, five withheld as untranslated, one echo, 5 to 8 seconds per report end to end against about 22 before.
@@ -246,13 +246,13 @@ None of the three is a trained model. Each is a fixed rule in code, so a judge c
 4. Then the number of linked reports, most first.
 5. Then the longest wait first.
 
-Each row shows its reason in words ("Severity 4, 2 linked reports"). The 0.75 threshold is a starting value. It has not been checked against confidence scores on the team's test set, which is too small for that (seven clips) and stays at that size.
+Each row shows its reason in words ("Severity 4, 2 linked reports"). The 0.75 threshold is a starting value. Nobody has checked it against confidence scores on the team's test set, which is too small for that (seven clips) and stays at that size.
 
 **Corroboration** (`linkedReports`, same file). Two reports link when they share a polling unit and a category, and their capture times lie within 60 minutes of each other, edges included (`CORROBORATION_WINDOW_MINUTES`). The category is the coordinator's once reviewed, the AI's before. A rejected report links to nothing. The link raises a report in the queue and shows on the review desk. The software merges nothing; agreement between reports proves nothing by itself.
 
-**Name masking** (`maskNames` in `apps/api/src/services/masking.ts`). A pattern list, with no model and no training data. A capitalised name of one to three words is replaced by `[name]` when it follows a title from a list of 79 (Alhaji, Chief, Mr, Mrs, Dr, Hon, Mallam, Oga, Igwe, Sarki and others) or a phrase that introduces a name ("named", "called", "known as", "name na", "wey dem dey call"). Acronyms (INEC, BVAS) and unit codes (`SIM-00129`) stay. It runs on the English text of an export.
+**Name masking** (`maskNames` in `apps/api/src/services/masking.ts`). A pattern list, with no model and no training data. The function replaces a capitalised name of one to three words with `[name]` when it follows a title from a list of 79 (Alhaji, Chief, Mr, Mrs, Dr, Hon, Mallam, Oga, Igwe, Sarki and others) or a phrase that introduces a name ("named", "called", "known as", "name na", "wey dem dey call"). Acronyms (INEC, BVAS) and unit codes (`SIM-00129`) stay. It runs on the English text of an export.
 
 - Known misses: a bare name with no title, a name in lower case, a name split by the speech model. The tests record both misses as limits.
 - No named-entity model was added. Both its own licence and its training data's licence would need verifying, and no search for one was made in this prompt. The pattern list carries no licence risk.
-- Office words after a title ("Chief Electoral Officer", "Chief Justice") are skipped since prompt 07; a name after the office is still masked. The evaluation's synthetic cases found the false alarm that led to this, so those cases no longer count as unseen for it.
+- Office words after a title ("Chief Electoral Officer", "Chief Justice") have been skipped since prompt 07; the function still masks a name after the office. The evaluation's synthetic cases found the false alarm that led to this, so those cases no longer count as unseen for it.
 - Recall and precision on synthetic cases with fictional names: the evaluation table above. On the team's test set: no clip names a person, so there is nothing to score. A native speaker's check of the invented names: Not run. The team had no participants and recruits none before submission. So nobody has confirmed that the name list is typical or that no pair matches a known person.
