@@ -1,8 +1,11 @@
+import { createHmac } from "node:crypto";
 import type { Pool, PoolClient } from "pg";
 import {
   auditEntryHash,
   auditPayloadSchema,
   canonicalSha256Hex,
+  sha256Hex,
+  utf8Bytes,
   ZERO_HASH,
   type AuditEntry,
   type AuditEventType,
@@ -164,6 +167,38 @@ export async function inTransaction<T>(
 
 // --- What each event records ---
 
+/** Turns a device id into the name the log uses for that device. */
+export type DeviceNamer = (deviceId: string) => string;
+
+/**
+ * The namer for this database: HMAC-SHA-256 of the device id under the key
+ * from migration 010. The log is public, and a reader who holds a device id
+ * can test it against a report's hash, so the log never holds the id itself.
+ * Null when the key is gone.
+ */
+export async function readDeviceNamer(
+  db: Queryable,
+): Promise<DeviceNamer | null> {
+  const found = await db.query<{ secret: Buffer }>(
+    "SELECT secret FROM audit_device_key",
+  );
+  const secret = found.rows[0]?.secret;
+  if (!secret) return null;
+  return (deviceId) =>
+    createHmac("sha256", secret).update(deviceId, "utf8").digest("hex");
+}
+
+/** The same, for a writer: no key means no entry. */
+export async function requireDeviceNamer(db: Queryable): Promise<DeviceNamer> {
+  const namer = await readDeviceNamer(db);
+  if (!namer) throw new Error("audit_device_key is empty");
+  return namer;
+}
+
+/** The hash of a signature, as a `report.received` entry holds it. */
+export const signatureSha256 = (signature: string): Promise<string> =>
+  sha256Hex(utf8Bytes(signature));
+
 /** The columns of an AI output that its audit entry vouches for. */
 export const AI_OUTPUT_HASHED_COLUMNS = `report_id, transcript_text, transcript_language,
   transcript_model_id, transcript_model_version, translation_text, translation_model_id,
@@ -214,39 +249,41 @@ export function aiOutputSha256(row: AiOutputHashedRow): Promise<string> {
 }
 
 export const auditEvents = {
-  deviceEnrolled: (deviceId: string, enrolledAt: Date): AuditEvent => ({
+  /** `deviceName` comes from a DeviceNamer, never the device id itself. */
+  deviceEnrolled: (deviceName: string, enrolledAt: Date): AuditEvent => ({
     eventType: "device.enrolled",
-    subjectId: deviceId,
+    subjectId: deviceName,
     payload: { enrolled_at: enrolledAt.toISOString() },
   }),
   /** `revokedBy` is the coordinator's row id, never a username. */
   deviceRevoked: (
-    deviceId: string,
+    deviceName: string,
     revokedAt: Date,
     revokedBy: string,
   ): AuditEvent => ({
     eventType: "device.revoked",
-    subjectId: deviceId,
+    subjectId: deviceName,
     payload: {
       revoked_at: revokedAt.toISOString(),
       revoked_by: Number(revokedBy),
     },
   }),
   /**
-   * No device id here: the public log must not link a report to a device.
-   * The signature is checked against the device key in the reports table.
+   * Nothing here leads to a device: the public log must not link a report to
+   * one. The payload hash covers the device id. The signature goes in as a
+   * hash, because the signature itself gives away the public key that made it.
    */
-  reportReceived: (
+  reportReceived: async (
     reportId: string,
     payloadSha256: string,
     signature: string,
     receivedAt: string,
-  ): AuditEvent => ({
+  ): Promise<AuditEvent> => ({
     eventType: "report.received",
     subjectId: reportId,
     payload: {
       payload_sha256: payloadSha256,
-      signature,
+      signature_sha256: await signatureSha256(signature),
       received_at: receivedAt,
     },
   }),
@@ -295,47 +332,61 @@ export async function backfillAudit(pool: Pool): Promise<BackfillResult> {
       event: AuditEvent;
     }
     const pending: Pending[] = [];
-    // $1 is the event type. The column name is a constant from this file.
-    const missing = (column: "device_id" | "report_id::text") =>
-      `NOT EXISTS (SELECT 1 FROM audit_log a
-                    WHERE a.event_type = $1 AND a.subject_id = t.${column})`;
+    // $1 is the event type.
+    const missing = `NOT EXISTS (SELECT 1 FROM audit_log a
+                    WHERE a.event_type = $1 AND a.subject_id = t.report_id::text)`;
     const type = (eventType: AuditEventType) => [eventType];
+    const deviceName = await requireDeviceNamer(client);
+    // An entry from before migration 010 names the device by its plain id.
+    const logged = async (eventType: AuditEventType) => {
+      const found = await client.query<{ subject_id: string }>(
+        "SELECT subject_id FROM audit_log WHERE event_type = $1",
+        type(eventType),
+      );
+      const names = new Set(found.rows.map((row) => row.subject_id));
+      return (deviceId: string) =>
+        names.has(deviceId) || names.has(deviceName(deviceId));
+    };
 
     const devices = await client.query<{
       device_id: string;
       enrolled_at: Date;
-    }>(
-      `SELECT device_id, enrolled_at FROM devices t WHERE ${missing("device_id")}`,
-      type("device.enrolled"),
-    );
-    for (const row of devices.rows)
+    }>("SELECT device_id, enrolled_at FROM devices");
+    const enrolmentLogged = await logged("device.enrolled");
+    for (const row of devices.rows) {
+      if (enrolmentLogged(row.device_id)) continue;
       pending.push({
         at: row.enrolled_at,
         order: 0,
         kind: "devices",
-        event: auditEvents.deviceEnrolled(row.device_id, row.enrolled_at),
+        event: auditEvents.deviceEnrolled(
+          deviceName(row.device_id),
+          row.enrolled_at,
+        ),
       });
+    }
 
     const revoked = await client.query<{
       device_id: string;
       revoked_at: Date;
       revoked_by: string;
     }>(
-      `SELECT device_id, revoked_at, revoked_by FROM devices t
-        WHERE revoked_at IS NOT NULL AND ${missing("device_id")}`,
-      type("device.revoked"),
+      "SELECT device_id, revoked_at, revoked_by FROM devices WHERE revoked_at IS NOT NULL",
     );
-    for (const row of revoked.rows)
+    const revocationLogged = await logged("device.revoked");
+    for (const row of revoked.rows) {
+      if (revocationLogged(row.device_id)) continue;
       pending.push({
         at: row.revoked_at,
         order: 3,
         kind: "revocations",
         event: auditEvents.deviceRevoked(
-          row.device_id,
+          deviceName(row.device_id),
           row.revoked_at,
           row.revoked_by,
         ),
       });
+    }
 
     const reports = await client.query<{
       report_id: string;
@@ -344,7 +395,7 @@ export async function backfillAudit(pool: Pool): Promise<BackfillResult> {
       received_at: Date;
     }>(
       `SELECT report_id, payload_sha256, signature, received_at FROM reports t
-        WHERE ${missing("report_id::text")}`,
+        WHERE ${missing}`,
       type("report.received"),
     );
     for (const row of reports.rows)
@@ -352,7 +403,7 @@ export async function backfillAudit(pool: Pool): Promise<BackfillResult> {
         at: row.received_at,
         order: 1,
         kind: "reports",
-        event: auditEvents.reportReceived(
+        event: await auditEvents.reportReceived(
           row.report_id,
           row.payload_sha256,
           row.signature,
@@ -364,7 +415,7 @@ export async function backfillAudit(pool: Pool): Promise<BackfillResult> {
       AiOutputHashedRow & { created_at: Date }
     >(
       `SELECT ${AI_OUTPUT_HASHED_COLUMNS}, created_at FROM ai_outputs t
-        WHERE ${missing("report_id::text")}`,
+        WHERE ${missing}`,
       type("ai.output_attached"),
     );
     for (const row of outputs.rows)

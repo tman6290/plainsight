@@ -107,7 +107,7 @@ export async function logAndReceipt(
 ): Promise<SignedReceipt> {
   const entry = await appendAudit(
     client,
-    auditEvents.reportReceived(
+    await auditEvents.reportReceived(
       report.report_id,
       report.payload_sha256,
       signature,

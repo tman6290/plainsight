@@ -14,6 +14,8 @@ import {
   inTransaction,
   readAuditEntries,
   readAuditHead,
+  requireDeviceNamer,
+  signatureSha256,
 } from "../src/services/audit.js";
 import { createJobWorker } from "../src/services/jobs.js";
 import {
@@ -114,15 +116,16 @@ describe("S4.4: each event writes an entry with the change it records", () => {
       .expect(200);
 
     const entries = await allEntries();
+    const deviceName = await requireDeviceNamer(ctx.pool);
     // resetState enrolled the shared test device first.
     expect(
       entries.map((entry) => [entry.event_type, entry.subject_id]),
     ).toEqual([
-      ["device.enrolled", testDevice.deviceId],
-      ["device.enrolled", phone.deviceId],
+      ["device.enrolled", deviceName(testDevice.deviceId)],
+      ["device.enrolled", deviceName(phone.deviceId)],
       ["report.received", payload.report_id],
       ["ai.output_attached", payload.report_id],
-      ["device.revoked", phone.deviceId],
+      ["device.revoked", deviceName(phone.deviceId)],
     ]);
     expect(entries[0]?.prev_hash).toBe(ZERO_HASH);
     expect(await verifyChain(entries)).toMatchObject({ ok: true, count: 5 });
@@ -136,7 +139,7 @@ describe("S4.4: each event writes an entry with the change it records", () => {
     ]);
     expect(received?.payload).toEqual({
       payload_sha256: stored.rows[0]?.payload_sha256,
-      signature: stored.rows[0]?.signature,
+      signature_sha256: await signatureSha256(stored.rows[0]?.signature ?? ""),
       received_at: (filed.body as { report: { received_at: string } }).report
         .received_at,
     });
@@ -207,8 +210,15 @@ describe("S4.9: payloads hold ids and hashes", () => {
     const received = entries.find(
       (entry) => entry.event_type === "report.received",
     );
-    // The public log must not link a report to a device.
-    expect(JSON.stringify(received)).not.toContain(testDevice.deviceId);
+    // The public log must not link a report to a device: no entry holds a
+    // device id or a signature (unlinkable.test.ts repeats the attack).
+    expect(received).toBeDefined();
+    expect(text).not.toContain(testDevice.deviceId);
+    const stored = await ctx.pool.query<{ signature: string }>(
+      "SELECT signature FROM reports",
+    );
+    expect(stored.rows[0]?.signature).toHaveLength(86);
+    expect(text).not.toContain(stored.rows[0]?.signature);
     for (const entry of entries) {
       for (const value of Object.values(entry.payload)) {
         expect(["string", "number", "boolean"]).toContain(typeof value);

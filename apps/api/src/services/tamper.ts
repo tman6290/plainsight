@@ -22,6 +22,8 @@ import {
   appendAudit,
   inTransaction,
   readAuditEntriesAfter,
+  readDeviceNamer,
+  signatureSha256,
   type AiOutputHashedRow,
 } from "./audit.js";
 import { listCheckpoints } from "./checkpoints.js";
@@ -203,6 +205,13 @@ async function check(
       });
   };
 
+  // The log names a device by a keyed hash. An entry from before migration 010
+  // holds the plain id, and stays valid. Without the key, no hash matches.
+  const deviceName = await readDeviceNamer(client);
+  const isEnrolled = (deviceId: string): boolean =>
+    enrolled.has(deviceId) ||
+    (deviceName !== null && enrolled.has(deviceName(deviceId)));
+
   const seenReports = new Set<string>();
   let checked = 0;
   let after = "00000000-0000-0000-0000-000000000000";
@@ -218,7 +227,7 @@ async function check(
     for (const row of page.rows) {
       checked += 1;
       seenReports.add(row.report_id);
-      await checkReport(row, received.get(row.report_id), enrolled, fail);
+      await checkReport(row, received.get(row.report_id), isEnrolled, fail);
     }
     const last = page.rows[page.rows.length - 1];
     if (!last || page.rows.length < PAGE) break;
@@ -307,7 +316,7 @@ async function check(
 async function checkReport(
   row: ReportRow,
   entry: AuditEntry | undefined,
-  enrolled: ReadonlySet<string>,
+  isEnrolled: (deviceId: string) => boolean,
   fail: (
     kind: TamperFailure["kind"],
     reportId: string,
@@ -323,7 +332,6 @@ async function checkReport(
   }
   const seq = entry.seq;
   const loggedHash = entry.payload["payload_sha256"];
-  const loggedSignature = entry.payload["signature"];
   const loggedReceivedAt = entry.payload["received_at"];
 
   // The stored canonical payload must still have the hash the log recorded.
@@ -340,8 +348,13 @@ async function checkReport(
         typeof loggedHash === "string" ? shortFingerprint(loggedHash) : null,
       stored: shortFingerprint(row.payload_sha256),
     });
-  if (row.signature !== loggedSignature)
-    fail("report", id, "signature_changed", seq);
+  // An entry from before 26 Dec 2026 holds the signature, not its hash.
+  const signatureMatches =
+    "signature_sha256" in entry.payload
+      ? entry.payload["signature_sha256"] ===
+        (await signatureSha256(row.signature))
+      : entry.payload["signature"] === row.signature;
+  if (!signatureMatches) fail("report", id, "signature_changed", seq);
   if (
     typeof loggedReceivedAt !== "string" ||
     row.received_at.toISOString() !== loggedReceivedAt
@@ -369,8 +382,7 @@ async function checkReport(
     )
       fail("report", id, "signature_invalid", seq);
   }
-  if (!enrolled.has(row.device_id))
-    fail("report", id, "device_not_in_log", seq);
+  if (!isEnrolled(row.device_id)) fail("report", id, "device_not_in_log", seq);
 
   // Each column that mirrors a payload field must equal that field.
   let json: unknown;

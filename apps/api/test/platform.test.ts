@@ -97,6 +97,7 @@ describe("S5.1: the schema holds no observer identity", () => {
       "payload",
       "created_at",
     ],
+    audit_device_key: ["only_row", "secret"],
     ai_outputs: [
       "report_id",
       "transcript_text",

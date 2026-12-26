@@ -26,6 +26,7 @@ import {
   appendAudit,
   auditEvents,
   inTransaction,
+  requireDeviceNamer,
 } from "../src/services/audit.js";
 import type { ReportHooks } from "../src/services/reports.js";
 import {
@@ -163,9 +164,10 @@ export async function enrolDirectly(
     );
     const row = inserted.rows[0];
     if (!row) throw new Error("device insert returned no row");
+    const deviceName = await requireDeviceNamer(client);
     await appendAudit(
       client,
-      auditEvents.deviceEnrolled(device.deviceId, row.enrolled_at),
+      auditEvents.deviceEnrolled(deviceName(device.deviceId), row.enrolled_at),
     );
   });
 }

@@ -98,6 +98,7 @@ The migrations in `db/migrations` create these tables. Each is plain SQL.
 | `ai_outputs` | Per report: transcript, detected language, English translation, suggested category and severity, confidence, reason, model ids and versions |
 | `reviews` | Append-only coordinator actions: confirm, correct, merge, reject, with reason. Holds the AI value beside the human value. Migration 008. |
 | `audit_log` | Hash-chained, append-only event log |
+| `audit_device_key` | One random secret, made by migration 010. The log names a device by a hash under this key. |
 | `server_keys` | Each public key the server has signed with |
 | `receipts` | One signed receipt per report, stored whole |
 | `checkpoints` | Signed heads of the audit log |
@@ -160,7 +161,7 @@ entry_hash = SHA-256( prev_hash || UTF-8( canonical_json({seq, event_type, subje
 
 - `seq` is a whole number from 1, with no gap.
 - `prev_hash` is the `entry_hash` of the entry before, and enters the hash as 32 raw bytes. The first entry uses 32 zero bytes. Hashes are stored and served as lower-case hex.
-- `subject_id` is a string: a device id, a report id or a log position.
+- `subject_id` is a string: a device name, a report id or a log position. A device name is HMAC-SHA-256 of the device id, in lower-case hex, under the key in `audit_device_key`. The key never leaves the database and the API.
 - `payload` is a flat JSON object of ids, hashes, times and flags: strings, whole numbers, booleans and null. No report text, and nothing that names a person.
 - `created_at` is set by the API: ISO 8601, UTC, to the millisecond (`2026-12-03T09:21:07.412Z`).
 
@@ -168,9 +169,9 @@ The contents of each payload:
 
 | Event | `subject_id` | Payload |
 | --- | --- | --- |
-| `device.enrolled` | device id | `enrolled_at` |
-| `device.revoked` | device id | `revoked_at`, `revoked_by` (the coordinator's row id, never a username) |
-| `report.received` | report id | `payload_sha256`, `signature` (the device's), `received_at`. No device id: the log is public, and it must not link a report to a device. Known gap (25 Dec 2026): the signature and the hash together let a reader compute the device's key, and so its id (`docs/final-audit.md`, finding 1). |
+| `device.enrolled` | device name | `enrolled_at` |
+| `device.revoked` | device name | `revoked_at`, `revoked_by` (the coordinator's row id, never a username) |
+| `report.received` | report id | `payload_sha256`, `signature_sha256` (SHA-256 of the device's signature in its base64url form), `received_at`. No device id, no device name and no signature: the log is public, and it must not link a report to a device. The payload hash covers the device id. |
 | `ai.output_attached` | report id | `output_sha256` (SHA-256 of the canonical JSON of the stored output), `attached_at` |
 | `checkpoint.signed` | the checkpoint's `seq` | `seq`, `head_hash`, `issued_at`, `server_key_id`, `signature` |
 | `tamper_check.failed` | the first report flagged, or `log` | `chain_ok`, `broken_seq`, `checkpoints_ok`, `failed_reports` |
@@ -179,6 +180,8 @@ The contents of each payload:
 | `export.created` | SHA-256 of the exported file | `format`, `masked`, `report_count`, `exported_by` (row id), `checkpoint_seq`, `exported_at` |
 
 `review_sha256` is the SHA-256 of the canonical JSON of the stored review: `review_id`, `report_id`, `coordinator_id`, `action`, `category`, `severity`, `ai_category`, `ai_severity`, `translation_text`, `merged_into`, `reason_code`, `reason_note`, `supersedes`, `created_at`. The API reads the row back before it hashes, as it does for an AI output.
+
+Entries written before 26 Dec 2026 differ in two ways: `report.received` holds `signature`, the signature itself, and the two device events hold the plain device id. From those a reader can work out which phone filed a report (`docs/final-audit.md`, finding 1). The log is append-only, so those entries keep the link: start a demo database fresh. The tamper check accepts both forms.
 
 An entry written by the one-off backfill (`npm run audit:backfill`, for rows that existed before the log) also holds `backfilled: true`.
 
@@ -199,7 +202,7 @@ The signature covers the canonical form of the three fields inside `checkpoint`,
 **Tamper check.** Two tests, run at start, on a schedule (`TAMPER_CHECK_INTERVAL_MINUTES`, default 15), from the dashboard and from `npm run tamper:check`. The check reads one snapshot of the database.
 
 1. **Chain.** Recompute each `entry_hash` from the first entry. A mismatch names the first broken `seq`. Each stored checkpoint must also match the entry at its `seq` and carry a valid server signature.
-2. **Reports.** For each report: recompute the hash of the stored canonical payload and compare it with the hash in its `report.received` entry; compare the stored hash column, the stored signature and the received time with that entry; verify the device signature over the stored payload; check that the device key still hashes to the device id and that the log holds the device's enrolment; and compare each column that mirrors a payload field (`report_id`, `device_id`, `pu_id`, `captured_at`, `input_mode`, `language_hint`, `text`, `audio_sha256`, `audio_mime`) with the payload. The check also walks from the log to the tables: a `report.received` entry with no report row, a report or AI output with no entry, and an AI output that no longer has its logged hash all fail.
+2. **Reports.** For each report: recompute the hash of the stored canonical payload and compare it with the hash in its `report.received` entry; compare the stored hash column, the hash of the stored signature and the received time with that entry; verify the device signature over the stored payload; check that the device key still hashes to the device id and that the log holds the device's enrolment; and compare each column that mirrors a payload field (`report_id`, `device_id`, `pu_id`, `captured_at`, `input_mode`, `language_hint`, `text`, `audio_sha256`, `audio_mime`) with the payload. The check also walks from the log to the tables: a `report.received` entry with no report row, a report or AI output with no entry, and an AI output that no longer has its logged hash all fail.
 
 3. **Reviews** (prompt 06). Each stored review must still have the `review_sha256` its entry recorded. A review with no entry, and an entry whose review is gone, both fail.
 
@@ -321,7 +324,7 @@ Testable requirements for this section live in `docs/SECURITY.md` (S1 to S11).
 | Tampering: a compromised dependency or model file | All | Lockfile and `npm ci`, exact versions, install scripts blocked, images pinned by digest, model weights from pinned commits in `safetensors` form with `trust_remote_code` off, `npm audit` and `pip-audit` on 2 Dec 2026 | A pin trusts the upstream as it was on the day of the pin. The CI workflow that would gate this is written and has not yet run; until it has, the audits run by hand. `pip-audit` reported the build tool `setuptools` in the development environment (`docs/SECURITY.md`, section 14) and could not audit the GPU build of PyTorch. |
 | Repudiation: a coordinator denies an action | Dashboard, API | Each review, export, invite batch and revocation is tied to the coordinator's row id; reviews and the log are append-only | Shared coordinator accounts defeat it. |
 | Repudiation: an observer denies a report, or a server denies receiving one | Observer app, API | The device signature covers the report. The signed receipt, held on the phone, proves receipt of those exact bytes and verifies without the server's help. | A device row holds no link to an invite or a person, by design (red line 5). The system does not know who held the phone. |
-| Information disclosure: someone identifies a reporter | API, database, exports | No identity fields (a schema test pins the column list), no GPS, no address in any log or table, a `report.received` entry that names no device, name masking, audio deletion after review | A voice identifies its speaker until deletion. A small polling unit narrows the field. The coordinator knows who received each invite. |
+| Information disclosure: someone identifies a reporter | API, database, exports | No identity fields (a schema test pins the column list), no GPS, no address in any log or table, a public log that holds no device id and no signature, name masking, audio deletion after review | A voice identifies its speaker until deletion. A small polling unit narrows the field. The coordinator knows who received each invite. |
 | Information disclosure: someone reads a seized phone | Observer app | A confirmed report leaves the phone with its text and audio; the status and the receipt stay | A report still waiting to send sits on the phone in full. The device key signs for whoever holds the unlocked phone. |
 | Information disclosure: a named person appears in an export | Exports | Masking by default, an unmasked export for admins only and logged, review status on each row | The pattern list misses a bare name and a lower-case name (`eval/results/masking.json`). A coordinator must read an export before sharing it. |
 | Information disclosure: report content reaches a log, a cache or a third party | API, AI service, web server, service worker | Logs carry counts, ids and timings only (tests on the API and the model service); nginx writes no access log and logs errors at `crit` only; `Cache-Control: no-store` on report data; the service worker caches no report; no third-party request from either app; local models only | The public audit routes show when each report arrived, though not what it says or who sent it. Docker keeps container output on the host's disk. |
@@ -511,3 +514,4 @@ Built on 18 Dec 2026 for the hackathon's own Azure, which the organisers require
 | 24 Dec 2026 | The team recruits no more volunteers of any kind before the submission (Tofa's say). Every check that needs people is final as not run. | Keep the items open | The harness and the sheets stay for a pilot; `docs/SAFETY_AND_LIMITATIONS.md`, section 5, lists each. Cost: no usability result, no coordinator timing, no checked reference, one labeller. |
 | 25 Dec 2026 | In Compose, only the one-off steps `setup` and `demo` get the database owner's login. The API runs with `API_DATABASE_URL` alone, and `DATABASE_URL` is optional for it. | Give each container the same settings, as before | Someone who took over the API process held the owner's password, and with it the right to switch the audit log's triggers off (S10.2). |
 | 26 Dec 2026 | The signed payload's schema accepts at most three decimals of a second in `captured_at` (Tofa's say; audit finding 10). The format stays v1: the observer app has always sent three. | Leave it as a recorded limit | A finer time passed, read back from the database as another millisecond, and set off a tamper alarm that never cleared. |
+| 26 Dec 2026 | The public log holds a hash of each signature and a keyed hash of each device id, in place of the values (Tofa's say; audit finding 1). The key is one random secret in the database (migration 010). A `report.received` entry holds no hash of the device. | Put the keyed hash on `report.received`, as the audit first worded it; a key from the settings; a key derived from the server signing key | A signature gives away the public key that made it. A published device id can be tested against a payload hash. A keyed hash on each report would group the reports of one phone. A key made by the migration needs no new setting on any deployment. The signing key may be replaced, and each device would then raise a false alarm. Cost: with the key lost, the tamper check reports `device_not_in_log` for each report from a phone set up since the change. Receipts still verify. |

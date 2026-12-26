@@ -14,7 +14,12 @@ import {
   type DeviceInfo,
 } from "@plainsight/shared";
 import { HttpError } from "../http/errors.js";
-import { appendAudit, auditEvents, inTransaction } from "./audit.js";
+import {
+  appendAudit,
+  auditEvents,
+  inTransaction,
+  requireDeviceNamer,
+} from "./audit.js";
 import type { Submission } from "./reports.js";
 import type { WindowLimiter } from "./limits.js";
 
@@ -177,9 +182,10 @@ export function createDeviceService(deps: DeviceDeps): DeviceService {
         // This key is enrolled already. The invite stays unspent (rollback).
         if (!row) throw inviteRefused();
         // The entry commits with the device row, or neither does (S4.4).
+        const deviceName = await requireDeviceNamer(client);
         await appendAudit(
           client,
-          auditEvents.deviceEnrolled(deviceId, row.enrolled_at),
+          auditEvents.deviceEnrolled(deviceName(deviceId), row.enrolled_at),
         );
         await client.query("COMMIT");
         return {
@@ -211,11 +217,17 @@ export function createDeviceService(deps: DeviceDeps): DeviceService {
         );
         const row = revoked.rows[0];
         // Revoking twice keeps the first record and writes no second entry.
-        if (row)
+        if (row) {
+          const deviceName = await requireDeviceNamer(client);
           await appendAudit(
             client,
-            auditEvents.deviceRevoked(deviceId, row.revoked_at, coordinatorId),
+            auditEvents.deviceRevoked(
+              deviceName(deviceId),
+              row.revoked_at,
+              coordinatorId,
+            ),
           );
+        }
       });
       const rows = await pool.query<DeviceRow>(
         `${LIST_SQL} WHERE d.device_id = $1 GROUP BY d.device_id, c.username`,

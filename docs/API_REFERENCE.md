@@ -455,7 +455,7 @@ No sign-in. Audit log entries by position, so the holder of a receipt can recomp
       "subject_id": "0193f1c2-7a10-7c3e-9b1a-2f4e6d8a0b1c",
       "payload": {
         "payload_sha256": "<64 hex characters>",
-        "signature": "<the device's signature>",
+        "signature_sha256": "<64 hex characters>",
         "received_at": "2026-12-03T09:21:07.412Z"
       },
       "created_at": "2026-12-03T09:21:07.415Z"
@@ -464,7 +464,7 @@ No sign-in. Audit log entries by position, so the holder of a receipt can recomp
 }
 ```
 
-An entry holds ids, hashes, times and flags. It holds no report text and no polling unit, and a report's entry names no device.
+An entry holds ids, hashes, times and flags. It holds no report text and no polling unit, and a report's entry names no device. A device event's `subject_id` is a keyed hash of the device id. Entries written before 26 Dec 2026 hold the signature and the plain device id (`docs/ARCHITECTURE.md`, section 3.2).
 
 The four public routes above share one cap for the whole API (`PUBLIC_READS_PER_MINUTE`, default 600): `429 rate_limited` beyond it.
 
