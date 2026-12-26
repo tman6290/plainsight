@@ -156,7 +156,7 @@ describe("displayValue", () => {
 describe("time labels", () => {
   const now = at(11, 4);
   it("says how long ago", () => {
-    expect(agoLabel(at(11, 4).toISOString(), now)).toBe("just now");
+    expect(agoLabel(at(11, 4).toISOString(), now)).toBe("seconds ago");
     expect(agoLabel(at(11, 2).toISOString(), now)).toBe("2 minutes ago");
     expect(agoLabel(at(10, 3).toISOString(), now)).toBe("1 hour ago");
   });

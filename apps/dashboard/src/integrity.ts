@@ -130,7 +130,7 @@ export function whenLabel(iso: string, now: Date): string {
   return formatDayTime(iso);
 }
 
-/** "just now", "2 minutes ago", "3 hours ago", then a date. */
+/** "seconds ago", "2 minutes ago", "3 hours ago", then a date. */
 export function agoLabel(iso: string, now: Date): string {
   const then = Date.parse(iso);
   if (Number.isNaN(then)) return iso;

@@ -107,9 +107,10 @@ export const en = {
   "reports.voice": "Voice {time}",
   "reports.typed": "Typed",
   "reports.retry": "Try again",
-  "reports.lost": "This report could not be kept on this phone. File it again.",
+  "reports.lost": "This phone could not keep this report. File it again.",
   "reports.failedHelp": "The server did not accept this report yet.",
-  "reports.revoked": "This phone's access was withdrawn. Ask your coordinator.",
+  "reports.revoked":
+    "An admin withdrew this phone's access. Ask your coordinator.",
   "reports.conflict": "The server already holds a report under this number.",
   "reports.offline":
     "You are offline. Saved on this phone. Sends when you have network.",
@@ -145,14 +146,14 @@ export const en = {
     "This browser could not keep the phone's key. Leave private browsing, or use another browser.",
   "join.unsupportedTitle": "This browser cannot run Plain Sight",
   "join.unsupported.insecure":
-    "Open the invite link as it was sent to you. The address must start with https.",
+    "Open the invite link as you received it. The address must start with https.",
   "join.unsupported.crypto":
     "This browser cannot sign reports. Update it, or use Chrome or Safari.",
   "join.unsupported.storage":
     "This browser cannot store the phone's key. Leave private browsing, or use Chrome or Safari.",
   "join.doneTitle": "This phone is set up",
   "join.storageRefused":
-    "This browser may clear the app's storage if you do not open it for a while. Open the app at least once a week. If the key is lost, ask your coordinator for a new invite.",
+    "This browser may clear the app's storage if you do not open it for a while. Open the app at least once a week. If this phone loses its key, ask your coordinator for a new invite.",
   "join.alreadyTitle": "This phone is already set up",
   "join.alreadyHelp": "An invite sets up one phone, once. You can report now.",
   "join.iphone":
@@ -169,7 +170,7 @@ export const en = {
   "status.merged": "Confirmed, joined with another report",
   "status.rejected": "Not accepted",
 
-  "reason.duplicate": "The same report was sent twice.",
+  "reason.duplicate": "The same report arrived twice.",
   "reason.not_an_incident": "Not about the election process.",
   "reason.unclear": "Too unclear to use.",
   "reason.test_report": "A test or practice report.",
@@ -216,7 +217,7 @@ export const en = {
   "check.awaiting":
     "The next public checkpoint will cover it. Check again in a few minutes.",
   "check.keyFromServer":
-    "The server key came from the server just now, not from this phone's memory.",
+    "This phone held no copy of the server key. The server supplied the key during this check.",
   "check.noKey":
     "This phone has not seen the server's key yet. Connect to the network and check again.",
   "check.failed": "This receipt does not match the public log.",

@@ -104,7 +104,7 @@ export const messages = {
   inviteNote:
     "Each code shows once. Hand it over in person or by a private message.",
   createFailed:
-    "The invites were not created. Check the connection and try again.",
+    "The server did not create the invites. Check the connection and try again.",
   adminOnlyAction: "Only an admin can do this.",
   newInvitesTitle: "New invites",
   shownOnce: "· shown once",
@@ -145,7 +145,7 @@ export const messages = {
   revoking: "Revoking…",
   cancel: "Cancel",
   revokeFailed:
-    "The device was not revoked. Check the connection and try again.",
+    "The server did not revoke the device. Check the connection and try again.",
   revokeDone: (id: string): string => `Device ${id} revoked.`,
 
   navIntegrity: "Integrity",
@@ -210,7 +210,7 @@ export const messages = {
       : `The audit log is broken at entry #${seq}.`,
   checkpointsOkLine: (checked: number): string =>
     checked === 0
-      ? "No checkpoint has been signed yet."
+      ? "The server has signed no checkpoint yet."
       : `${checked} ${checked === 1 ? "checkpoint matches" : "checkpoints match"} the log.`,
   checkpointBadLine: (seq: number | null): string =>
     seq === null
@@ -247,11 +247,9 @@ export const messages = {
   testNotes: {
     no_log_entry: "This report has no entry in the audit log.",
     payload_changed:
-      "The stored report no longer has the hash that was logged when it arrived.",
-    stored_hash_changed:
-      "The stored hash differs from the hash that was logged.",
-    signature_changed:
-      "The stored signature differs from the one that was logged.",
+      "The stored report no longer has the hash that the log recorded when it arrived.",
+    stored_hash_changed: "The stored hash differs from the hash in the log.",
+    signature_changed: "The stored signature differs from the one in the log.",
     signature_invalid: "The device key does not verify the stored report.",
     device_key_changed:
       "The stored device key no longer matches the device it belongs to.",
@@ -262,13 +260,12 @@ export const messages = {
       "The stored time of receipt differs from the logged time.",
     report_missing:
       "The log holds this report, and the database no longer does.",
-    ai_output_changed:
-      "A stored AI output no longer has the hash that was logged.",
+    ai_output_changed: "A stored AI output no longer has the hash in the log.",
     ai_output_no_log_entry: "A stored AI output has no entry in the audit log.",
     ai_output_missing:
       "The log holds an AI output, and the database no longer does.",
     review_changed:
-      "A stored review no longer has the hash that was logged when the coordinator decided.",
+      "A stored review no longer has the hash that the log recorded when the coordinator decided.",
     review_no_log_entry: "A stored review has no entry in the audit log.",
     review_missing: "The log holds a review, and the database no longer does.",
   },
@@ -278,7 +275,7 @@ export const messages = {
   checkpointHead: (fingerprint: string): string => `Head ${fingerprint}`,
   checkpointCount: (count: number): string =>
     `${count} ${count === 1 ? "checkpoint" : "checkpoints"} signed so far.`,
-  checkpointNone: "No checkpoint has been signed yet.",
+  checkpointNone: "The server has signed no checkpoint yet.",
   checkpointNote:
     "Observer phones keep each checkpoint they see, so a rewritten log conflicts with a phone somewhere.",
   downloadCheckpoint: "Download checkpoint",
@@ -288,7 +285,7 @@ export const messages = {
     `Checkpoint signed for entries 1 to ${seq}.`,
   checkpointNothingNew: "Nothing new to sign since the last checkpoint.",
   checkpointSignFailed:
-    "The checkpoint was not signed. Check the connection and try again.",
+    "The server did not sign the checkpoint. Check the connection and try again.",
   recentTitle: "Recent log entries",
   recentEmpty: "The log has no entries yet.",
   eventLabels: {
@@ -309,7 +306,7 @@ export const messages = {
     `Log intact · checked ${ago} · ${entries} ${entries === 1 ? "entry" : "entries"}`,
   pillAlert: "Integrity alert",
   pillNotChecked: "Not checked yet",
-  agoJustNow: "just now",
+  agoJustNow: "seconds ago",
   agoMinutes: (n: number): string =>
     `${n} ${n === 1 ? "minute" : "minutes"} ago`,
   agoHours: (n: number): string => `${n} ${n === 1 ? "hour" : "hours"} ago`,
@@ -333,7 +330,7 @@ export const messages = {
   emptyWaiting:
     "Nothing is waiting. New reports appear here within a few seconds.",
   emptyManual: "No report needs a manual read right now.",
-  emptyReviewed: "No report has been reviewed yet.",
+  emptyReviewed: "No coordinator has reviewed a report yet.",
   emptyFiltered: "No report matches these filters.",
   queueFooter:
     "English text shown is a machine translation. Open a report to hear the audio and read the original.",
@@ -354,7 +351,7 @@ export const messages = {
   // --- Export dialog ---
   exportTitle: "Export reviewed reports",
   exportCount: (n: number): string =>
-    `${n} reviewed ${n === 1 ? "report" : "reports"} will be exported. Each row carries its review status.`,
+    `${n} reviewed ${n === 1 ? "report" : "reports"} in this export. Each row carries its review status.`,
   exportFormat: "Format",
   exportCsv: "CSV, for a spreadsheet",
   exportJson: "JSON, for a program",
@@ -372,7 +369,7 @@ export const messages = {
   exportFailed: "The export did not download. Try again.",
   exportDone: (n: number): string =>
     `Downloaded ${n} ${n === 1 ? "report" : "reports"}.`,
-  exportNone: "There is nothing to export yet: no report has been reviewed.",
+  exportNone: "Nothing to export yet: no coordinator has reviewed a report.",
   close: "Close",
 
   // --- Review desk ---
@@ -424,7 +421,7 @@ export const messages = {
   fixEnglish: "Fix the English text",
   fixEnglishLabel: "English text, corrected",
   fixEnglishHint:
-    "Your text is stored beside the machine translation. Neither replaces the original.",
+    "The server stores your text beside the machine translation. Neither replaces the original.",
   confirm: "Confirm",
   saveCorrection: "Save correction",
   merge: "Merge",
@@ -442,11 +439,11 @@ export const messages = {
     confirm: "Saved. The report is confirmed.",
     correct: "Saved. Your correction is on record beside the AI suggestion.",
     merge: "Saved. The two reports are joined. Both stay on record.",
-    reject: "Saved. The report is marked rejected and stays on record.",
+    reject: "Saved. The report stays on record, marked rejected.",
   },
   reviewConflict:
-    "Someone else reviewed this report a moment ago. Their decision is shown now. Decide again if you disagree.",
-  reviewFailed: "The decision was not saved. Try again.",
+    "Someone else reviewed this report a moment ago. You now see their decision. Decide again if you disagree.",
+  reviewFailed: "The server did not save the decision. Try again.",
   reviewedTitle: "Decision",
   reviewedBy: (who: string, when: string): string => `by ${who}, ${when}`,
   historyTitle: "Earlier decisions",

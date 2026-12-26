@@ -43,7 +43,7 @@ export const STATUS_OF_ACTION: Record<ReviewAction, ReportStatus> = {
 
 /** The short list a rejection picks from. The observer sees the code's label and no free text. */
 export const REJECT_REASONS = [
-  { code: "duplicate", label: "The same report was sent twice" },
+  { code: "duplicate", label: "The same report arrived twice" },
   { code: "not_an_incident", label: "Not about the election process" },
   { code: "unclear", label: "Too unclear to use" },
   { code: "test_report", label: "A test or practice report" },
