@@ -123,7 +123,7 @@ Likelihood and impact assume a pilot run by one observer group, with the safegua
 ### Operations
 
 - The volunteers who recorded the test-set clips agreed verbally, before recording, to evaluation by the team only. The team holds no written record, so it cannot show a third party what each speaker agreed to. Until 26 Dec 2026 these documents said the agreement was in writing. That was wrong.
-- The volunteers sent those clips as WhatsApp voice notes, so a third-party service carried them and copies may remain in the chats. The team sent no clip to a speech or AI service, put none in the repository and used none in the demo video.
+- The volunteers sent those clips as WhatsApp voice notes, so a third-party service carried them and copies may remain in the chats. The team sent no clip to a speech or AI service, put none in the repository and used none in the demo video. Claude Code, a cloud service, read the reference text of the clips to set the labels.
 - No independent security review and no load test.
 - `pip-audit` on 25 Dec 2026 reported `transformers`, `filelock`, `setuptools` and `pip`. By their descriptions, none of the faults can be reached through this service (`docs/SECURITY.md`, section 14, prompt 14). `npm audit` on 25 Dec 2026: no advisory in a production dependency, one low advisory in a development dependency (`minimatch`).
 - A CI workflow that runs the tests, the audits and a secrets scan on each push is written, and nobody has recorded a result from it. Until someone does, count only the runs made by hand.

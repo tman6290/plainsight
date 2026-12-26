@@ -672,3 +672,26 @@ The hackathon code of conduct asks each team to disclose AI-tool assistance: whi
 - Found and not fixed: `docs/SAFETY_AND_LIMITATIONS.md`, line 59, says that the log holds no link between a report and a device. Line 91 of the same file and finding 1 of `docs/final-audit.md` say that a reader can work one out.
 - Checks for Tofa by hand: read the diff of the UI strings and of `docs/SAFETY_AND_LIMITATIONS.md`.
 - Sign-off: PENDING
+
+### 2026-12-26: prompt 15, audit findings 1 and 10, and the consent record
+- Asked for by Tofa. Tool: Claude Code (Opus 5.6). Branch: `chore/15-prose-and-finish`. Nothing merged, pushed or shipped, and nothing changed on Azure.
+- AI wrote:
+  - Finding 1: migration `010_audit_device_key.sql`, the new entry format (`apps/api/src/services/audit.ts`), a tamper check and a backfill that accept both formats (`tamper.ts`, `audit.ts`), and `apps/api/test/unlinkable.test.ts`, which repeats the attack.
+  - Finding 10: the capture time takes at most three decimals of a second (`packages/shared/src/report.ts`), with two tests.
+  - Corrections to the documents for both findings, for the consent of the test-set speakers and for how their clips reached the team.
+- Human wrote or decided: Tofa asked for both fixes and told the tool to go ahead after it had set out its plan for finding 1. The plan differs from the audit's wording: the keyed hash of the device id sits on the two device events and not on `report.received`. Tofa stated that the speakers agreed verbally, that no written record exists, that the clips came as WhatsApp voice notes and that each volunteer is over 18. Findings 11 and 12 stay as recorded limits. No human has read the diff.
+- Checks run by the tool:
+  - The attack on 12 reports from 3 phones, by three routes: 12, 6 and 6 reports matched on the old format, 0 on the new one.
+  - `npx vitest run`, by project: 587 tests in 30 files passed (API 415; shared, observer and dashboard 172). `pytest`: 123 passed. `ruff`, lint, type checks, build and licence audit: passed.
+  - On a fresh scratch database, removed afterwards: ten migrations, the demo data, and the API on a restricted login. `tamper:check` passed on 9 entries and 7 reports. `receipt:verify` verified a receipt, before and after an edit to its report. `tamper:check` failed on that edit and passed after the restore. The public log held none of the 8 device ids and signatures in the tables.
+  - gitleaks 8.21.2, offline, over the commits since `origin/main`: no leaks.
+  - `npm run docs:check`: 2 of 16 open, `docs/SECURITY.md` and this log. Both wait for Tofa's sign-offs.
+- The test-set recordings, checked again:
+  - Not in git: the hash of each clip file matches no object on any local branch.
+  - Not in the demo video: no source file of the video has a clip's hash, and the scripts share no run of five words with the volunteers' words.
+  - Sent to no speech or AI service, as far as the records show: the 499 stored rows of the Azure run are all public FLEURS clips, and the voice tests on the hosted demo used a synthetic voice. WhatsApp did carry the clips, so "sent to no third-party service" would be false.
+  - Claude Code, a cloud service, read the reference text of the clips to set the labels.
+- Not done or not verified: the hosted demo runs older code, so finding 1 stays live there until a ship with a fresh database. Entries written before the fix keep the link. No phone and no browser was used. The tool cannot tell whether a person played a clip into the hosted demo by hand.
+- Found and not fixed: the withdrawn clip `ig-002` is still on the laptop, outside git.
+- Checks for Tofa by hand: read the diff of `audit.ts`, `tamper.ts` and migration 010.
+- Sign-off: PENDING
