@@ -6,6 +6,8 @@ Date: 25 Dec 2026. Branch: `chore/14-final-audit`, off `chore/13-close-out` (45b
 
 **Result.** Both demo moments run. Eight defects are fixed, each code fix with a test. Finding 1 is serious, open and Tofa's to decide before the repository goes public. The hosted demo runs older code, so it has none of these fixes.
 
+**Since then (26 Dec 2026).** Findings 1 and 10 are fixed on `chore/15-prose-and-finish`. The text below stays as found on 25 Dec, with each change dated. The hosted demo still runs the older code.
+
 ## 1. Findings
 
 ### Fixed on this branch
@@ -27,7 +29,7 @@ These touch the audit log, the signed payload or sign-in, where the brief says s
 
 | # | Severity | Defect | Smallest fix |
 | --- | --- | --- | --- |
-| 1 | **High** (red line 5, S4.9) | **The public audit log links each report to the phone that filed it.** Each `report.received` entry holds the signature and the hash it covers. From those two, anyone can compute the device's public key, and the device id is the hash of that key. Run twice, with no sign-in: 33 of 33 and 30 of 30 reports matched. The reader learns which reports share a phone, and when each was filed. With a masked export the reader also gets the polling units, by a second route through the payload hash. The log holds no name. | Log a hash of the signature in place of the signature, and a keyed hash of the device id. About 20 to 40 lines and tests. It changes the audit entry format. Entries already written keep the link, so a demo database needs a fresh start. Until then the documents state the gap |
+| 1 | **High** (red line 5, S4.9) | **The public audit log links each report to the phone that filed it.** Each `report.received` entry holds the signature and the hash it covers. From those two, anyone can compute the device's public key, and the device id is the hash of that key. Run twice, with no sign-in: 33 of 33 and 30 of 30 reports matched. The reader learns which reports share a phone, and when each was filed. With a masked export the reader also gets the polling units, by a second route through the payload hash. The log holds no name. | Log a hash of the signature in place of the signature, and a keyed hash of the device id. About 20 to 40 lines and tests. It changes the audit entry format. Entries already written keep the link, so a demo database needs a fresh start. Until then the documents state the gap. **Fixed 26 Dec 2026**, and wider than this row asked. The log holds a hash of the signature, and a keyed hash of the device id on `device.enrolled` and `device.revoked`. A `report.received` entry holds no hash of the device, because one value per phone would group its reports. **Correction:** the second route also needed no export for a voice report whose recording had been deleted, since the log then holds the recording's hash. It gave the polling unit too. A test repeats all three attacks: 0 of 12 reports matched, against 12, 6 and 6 on the old format. Entries written before the fix keep the link, so each demo database starts fresh (`docs/ARCHITECTURE.md`, section 9) |
 | 10 | Medium (S4.6) | A signed report whose capture time has more than three decimals of a second passes, and then sets off a tamper alarm that never clears. It takes an enrolled phone with altered software. | Accept at most three decimals. 1 to 3 lines, in the signed payload's schema. **Fixed 26 Dec 2026** that way (`docs/ARCHITECTURE.md`, section 9) |
 | 11 | Low (S3.5) | No limit per session exists. The requirement asks for one. | About 10 lines in the session guards, or change the requirement |
 | 12 | Low (S2.3) | Twenty password guesses sent at the same moment all get an answer before the account locks. In sequence it locks after five. | Count the attempt before the hash. About 5 lines |
@@ -123,7 +125,7 @@ Each rule of `docs/RED_LINES.md` against the tracked files, with `git grep`.
 | Nonpartisan | Names and initials of registered parties; names of well-known politicians | No party name. The initials matched only "WCAG 2.2 AA" and an audio format. "Obi" and "Yakubu" appear as common names in invented masking examples |
 | No live systems | INEC addresses and portals; each outside host in the code | None. The code contacts the model hub, the PyTorch index, a public service that returns the deployer's own address for the SSH rule, and Azure only when set |
 | Synthetic, public or authorised data | Voter card, identity and bank numbers; each dataset | None. The manifest holds seven rows with no text and `consent_public = no` |
-| No reporter identity | Phone numbers, email addresses, database columns | None. Two example addresses. The column test passes. **But see finding 1** |
+| No reporter identity | Phone numbers, email addresses, database columns | None. Two example addresses. The column test passes. **But see finding 1** (fixed 26 Dec 2026) |
 | No position that endangers observers | Coordinates, position calls, the shape of a real unit code | None in data or code. Unit codes are all `SIM-#####` |
 | No accusations against named people | Exports masked by default | Passed since finding 6, with the limits of finding 22 |
 | Humans decide; nothing is deleted | Each route; each `DELETE` | No route deletes a report. The one `DELETE` route is sign-out |
@@ -168,10 +170,10 @@ R: the independent reviewer's run on the local stack, or the named tests read by
 | S4.5 | Passed (R, A) | |
 | S4.6 | Part | Works in moment 2; findings 10 and 19 |
 | S4.7, S4.8 | Passed (R, A) | |
-| S4.9 | **Not met** in effect | No text and no name in the log; finding 1 |
+| S4.9 | **Not met** in effect | No text and no name in the log; finding 1. Met since 26 Dec 2026 for entries written after the fix |
 | S5.1 to S5.3 | Passed (R, A) | |
 | S5.4 | Part | Finding 15 |
-| S5.5 | Part | Findings 1 and 22 |
+| S5.5 | Part | Findings 1 (fixed 26 Dec 2026) and 22 |
 | S5.6, S5.7 | Passed (R) | |
 | S5.8 | Passed (A) | History search above. The demo video was not watched |
 | S6.1 to S6.3 | Passed (R, A) | |
@@ -205,7 +207,7 @@ The reviewer read each route and called it. No route lacks its check. Error bodi
 | Routes | Access | CSRF and origin | Limits and input |
 | --- | --- | --- | --- |
 | `GET` health, polling units | Public | Not needed | Per address |
-| `GET` keys, checkpoint, checkpoints, audit entries | Public | Not needed | Per address and for the API; finding 1 |
+| `GET` keys, checkpoint, checkpoints, audit entries | Public | Not needed | Per address and for the API; finding 1 (fixed 26 Dec 2026) |
 | `POST /v1/session` | Password | Origin | Per address, per name, for the API; findings 12 and 16 |
 | `POST /v1/devices` | Unused invite | Not needed: no cookie | Per address, for the API |
 | `POST /v1/reports` | Device signature | Not needed: no cookie | 64 KB of payload, 5 MB of audio, type by first bytes; per address, per device, for the API; findings 10, 15 to 18 |

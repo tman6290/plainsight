@@ -56,7 +56,7 @@ Likelihood and impact assume a pilot run by one observer group, with the safegua
 - A person who holds both the database and the server signing key can rewrite the log and sign it again. Only a checkpoint or a receipt kept elsewhere exposes that.
 - Entries removed from the end of the log, after the latest checkpoint, show only when someone checks a receipt for one of them.
 - A phone trusts the first server key it sees and keeps it. A phone that first met a false server would trust the false key.
-- The log's entries are readable without sign-in, so that the holder of a receipt can check it. They hold ids, hashes and times: no report text, no polling unit, and no link between a report and a device. The time each report arrived is visible to anyone who can reach the API.
+- The log's entries are readable without sign-in, so that the holder of a receipt can check it. They hold ids, hashes and times: no report text, no polling unit, no device id and no signature. Entries written before 26 Dec 2026 do hold signatures and device ids (section 4). The time each report arrived is visible to anyone who can reach the API.
 - Reports received before the audit log existed carry entries marked as backfilled, written on the day of the backfill. The log cannot vouch for what happened to them before that day.
 - The key file's permissions protect it on Linux. On the Windows development laptop the folder's own rights apply.
 
@@ -88,7 +88,9 @@ Likelihood and impact assume a pilot run by one observer group, with the safegua
 - A coordinator sees report text unmasked on the review desk, because the review needs it.
 - Audio of a report nobody reviews stays on the server. Until it goes, the recording identifies its speaker.
 - A review records which coordinator decided. Shared coordinator accounts defeat that.
-- The public audit log lets a technical reader work out which reports came from the same phone, and when. It names no person and no polling unit. Someone who also holds a masked export can add the polling unit. The team found this on 25 Dec 2026 and has not fixed it (`docs/final-audit.md`, finding 1).
+- Until 26 Dec 2026 the public audit log let a technical reader work out which reports came from the same phone, and when. For a voice report whose recording was deleted, the log also gave away the polling unit. The team fixed this on 26 Dec 2026 (`docs/final-audit.md`, finding 1). Entries written before the fix keep the link, because the log cannot change, so each demo database needs a fresh start. The hosted demo ran the older code on that date.
+- The log still shows when each report arrived, and a report id holds the time of capture. With few phones in use, those times alone can point to one.
+- Someone who already holds a device id, such as an admin or the holder of an old copy of the log, can still test it against a report's hash.
 - A recording can outlast the retention window in two cases: its AI check never finished, or the server failed while it stored the report.
 - The observer sees the kind of reason for a rejection, from a list of six, and never the coordinator's own words.
 - The queue ranks the 5,000 most recent reports in the API's memory. An older report then opens as "not found" and is missing from exports, with no notice, although the database keeps it. A deployment with more reports needs ranking in the database.
