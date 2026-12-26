@@ -74,7 +74,7 @@ Payload, v1 (`docs/ARCHITECTURE.md`, section 3.2):
 | `report_id` | string | UUIDv7, generated on the phone. Makes a repeated upload safe. |
 | `device_id` | string or null | Hex SHA-256 of the device public key. Null until prompt 04. |
 | `pu_id` | string | A `SIM-#####` id from the polling unit list |
-| `captured_at` | string | Phone clock, ISO 8601 UTC with `Z` |
+| `captured_at` | string | Phone clock, ISO 8601 UTC with `Z`, at most three decimals of a second |
 | `input_mode` | string | `voice` or `text` |
 | `language_hint` | string or null | `ha`, `yo`, `ig`, `pcm` or `en` |
 | `text` | string or null | The typed report, or a note beside a voice clip. 2,000 characters at most. Required for `text` mode. |

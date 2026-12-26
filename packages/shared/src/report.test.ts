@@ -89,6 +89,12 @@ describe("report payload v1", () => {
     expect(ok(voice({ pu_id: "SIM-1234" }))).toBe(false);
     expect(ok(voice({ captured_at: "3 Dec 2026" }))).toBe(false);
     expect(ok(voice({ captured_at: "2026-12-03T09:15:00+01:00" }))).toBe(false);
+    // A finer time can read back from the database as another millisecond and
+    // set off the tamper check for good (docs/final-audit.md, finding 10).
+    expect(ok(voice({ captured_at: "2026-12-03T09:15:00.1234Z" }))).toBe(false);
+    expect(ok(voice({ captured_at: "2026-12-03T09:15:00.123Z" }))).toBe(true);
+    // As the observer app writes it.
+    expect(ok(voice({ captured_at: new Date().toISOString() }))).toBe(true);
   });
 
   it("rejects a voice report with no audio hash", () => {

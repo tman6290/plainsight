@@ -90,7 +90,6 @@ Likelihood and impact assume a pilot run by one observer group, with the safegua
 - A review records which coordinator decided. Shared coordinator accounts defeat that.
 - The public audit log lets a technical reader work out which reports came from the same phone, and when. It names no person and no polling unit. Someone who also holds a masked export can add the polling unit. The team found this on 25 Dec 2026 and has not fixed it (`docs/final-audit.md`, finding 1).
 - A recording can outlast the retention window in two cases: its AI check never finished, or the server failed while it stored the report.
-- An enrolled phone with altered software can file a report whose capture time sets off a tamper alarm that never clears. The app itself never sends such a time.
 - The observer sees the kind of reason for a rejection, from a list of six, and never the coordinator's own words.
 - The queue ranks the 5,000 most recent reports in the API's memory. An older report then opens as "not found" and is missing from exports, with no notice, although the database keeps it. A deployment with more reports needs ranking in the database.
 - The category list is the team's draft (`packages/shared/data/categories.json`); no partner observer group has confirmed it.

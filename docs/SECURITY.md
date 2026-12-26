@@ -275,6 +275,7 @@ Fill one row per requirement as the work lands.
 | S9.2 | 14 | `npm audit`: one low advisory, `minimatch`, a development dependency. `pip-audit` 2.10.1 on the development environment and on the service image: `transformers` 5.24.1 (CVE-2026-145808, high), `filelock` 4.2.4 (30 advisories, moderate and low), `setuptools` 78.1.0 (5 entries, one high) and `pip` 25.0.1 in the image. Justified: the `transformers` fault is in its `serve` command, which nothing here runs; the `filelock` faults need another user on the same machine, and the container has one; `setuptools` and `pip` install packages and do not run in the service. `torch` 2.14.1: none known. | Claude Code (test run). Tofa: PENDING | 25 Dec 2026 |
 | S6.6 | 14 | Correction to the row of prompt 03: the Azure speech provider ran live once, on 22 Dec 2026, with public clips only (`docs/AI_ASSISTANCE_LOG.md`). | Claude Code (test run). Tofa: PENDING | 25 Dec 2026 |
 | S1.1 to S11.8 | 14 | Independent review and re-run of each requirement: `docs/final-audit.md`, section 5, gives the result for each one, or "not re-run". | Claude Code (test run). Tofa: PENDING | 25 Dec 2026 |
+| S3.1, S4.6 | 15 | The server refuses a capture time finer than a millisecond, which used to set off a tamper alarm that never cleared (audit finding 10). `packages/shared/src/report.test.ts`: "rejects a wrong version, id, polling unit or time". `apps/api/test/trust.test.ts`: "refuses a capture time finer than a millisecond". | Claude Code (test run). Tofa: PENDING | 26 Dec 2026 |
 
 ## 15. Which prompt covers what
 

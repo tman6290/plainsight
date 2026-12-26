@@ -128,6 +128,8 @@ Version each format. A change to any of them needs Tofa's go-ahead and a decisio
 }
 ```
 
+`captured_at` is UTC, to the millisecond at most: the server refuses a fourth decimal of a second (26 Dec 2026).
+
 Signature: ECDSA P-256 with SHA-256 over the UTF-8 bytes of the canonical form, base64url. Web Crypto emits the raw `r||s` form (IEEE P1363). Node defaults to DER, so the server verifies with `dsaEncoding: 'ieee-p1363'`.
 
 **Device key.** Generated on the phone at enrolment with `extractable: false`, stored as a `CryptoKey` in IndexedDB. The private key stays on the phone. A browser-held key is weaker than a hardware keystore; `docs/SAFETY_AND_LIMITATIONS.md` says so.
@@ -508,3 +510,4 @@ Built on 18 Dec 2026 for the hackathon's own Azure, which the organisers require
 | 24 Dec 2026 | No speech switch (Tofa's say). The service keeps Omnilingual ASR CTC 1B, and CTC 300M on a machine with no GPU. | Omnilingual ASR LLM 1B v2 for Hausa, Yorùbá and Igbo, which Tofa had picked on 22 Dec with no switch made | It needs a GPU, and the hosted demo has none: on four laptop threads it held 10.4 GB and took 34.8 s per clip. On the laptop GPU it would need the translator to take turns with it. Cost: higher word error rates on the team's clips and on public Igbo (`docs/MODEL_CARD.md`). |
 | 24 Dec 2026 | The team recruits no more volunteers of any kind before the submission (Tofa's say). Every check that needs people is final as not run. | Keep the items open | The harness and the sheets stay for a pilot; `docs/SAFETY_AND_LIMITATIONS.md`, section 5, lists each. Cost: no usability result, no coordinator timing, no checked reference, one labeller. |
 | 25 Dec 2026 | In Compose, only the one-off steps `setup` and `demo` get the database owner's login. The API runs with `API_DATABASE_URL` alone, and `DATABASE_URL` is optional for it. | Give each container the same settings, as before | Someone who took over the API process held the owner's password, and with it the right to switch the audit log's triggers off (S10.2). |
+| 26 Dec 2026 | The signed payload's schema accepts at most three decimals of a second in `captured_at` (Tofa's say; audit finding 10). The format stays v1: the observer app has always sent three. | Leave it as a recorded limit | A finer time passed, read back from the database as another millisecond, and set off a tamper alarm that never cleared. |

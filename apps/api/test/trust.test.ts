@@ -18,6 +18,7 @@ import {
 import { hashPassword, verifyPassword } from "../src/services/passwords.js";
 import { createFailureTracker } from "../src/services/limits.js";
 import { SESSION_COOKIE } from "../src/services/sessions.js";
+import { runTamperCheck } from "../src/services/tamper.js";
 import {
   adminSession,
   createTestContext,
@@ -691,6 +692,15 @@ describe("S4.3: the report's time", () => {
     const late = await postReport(ctx.app, at(-30 * 3600_000)).expect(201);
     const received = Date.parse(late.body.report.received_at as string);
     expect(Math.abs(received - Date.now())).toBeLessThan(60_000);
+  });
+
+  it("refuses a capture time finer than a millisecond", async () => {
+    const at = (captured_at: string) =>
+      postReport(ctx.app, typedPayload({ captured_at }));
+    const fine = await at("2026-11-30T09:15:00.1239Z").expect(400);
+    expect(fine.body.error.code).toBe("invalid_request");
+    await at("2026-11-30T09:15:00.123Z").expect(201);
+    expect((await runTamperCheck(ctx.apiPool)).ok).toBe(true);
   });
 });
 

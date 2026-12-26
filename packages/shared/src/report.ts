@@ -40,7 +40,8 @@ export const reportPayloadV1Schema = z
     // beside the payload, never inside it.
     device_id: sha256HexSchema,
     pu_id: z.string().regex(PU_ID_PATTERN),
-    captured_at: z.iso.datetime(), // UTC, with the trailing Z
+    // UTC, with the trailing Z, to the millisecond at most.
+    captured_at: z.iso.datetime().regex(/:\d{2}(\.\d{1,3})?Z$/),
     input_mode: inputModeSchema,
     language_hint: languageCodeSchema.nullable(),
     text: z.string().min(1).max(MAX_TEXT_CHARS).nullable(),
